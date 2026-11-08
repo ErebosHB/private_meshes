@@ -11,11 +11,11 @@ same pit mesh, so pit and flesh always fit. The fruit's size, neck and skin
 pebbling vary within a realistic Hass-type range.
 
 Outputs into --out: model.urdf and assets/*.glb (rigid parts), model.xml,
-mujoco_peel.json, produce_peeling.py and assets/mujoco/ (MuJoCo, with a peelable
-skin, flesh in slices that can be cut apart and a pit that collides with the
-flesh: collision *.stl, textured flesh *.obj and avocado_flesh.png, and one *.skn
-skin per strip and slice), model.blend, metadata.json and, unless --no-render is
-given, renders/rest.webp and renders/open.webp.
+mujoco_peel.json, produce_peeling.py and assets/mujoco/ (MuJoCo: skin tiles that
+peel off anywhere, flesh chunks that a knife plane can cut apart anywhere and a pit
+that collides with the flesh; one *.obj per tile and chunk, the flesh texture
+avocado_flesh.png and the pit's *.stl), model.blend, metadata.json and, unless
+--no-render is given, renders/rest.webp and renders/open.webp.
 """
 import argparse
 import json
@@ -198,7 +198,9 @@ def fruit_displacement(fruit, pebbles):
             v = Vector(p)
             radius = math.hypot(p[0], p[1])
             d = radius * fruit["irregularity"] * noise.noise(v * low_freq + off)
-            if pebbles:
+            if pebbles == "mean":
+                d += 0.5 * fruit["pebble_depth"]
+            elif pebbles:
                 dist, _ = noise.voronoi(v * pebble_freq + off, distance_metric="DISTANCE")
                 d += fruit["pebble_depth"] * min(1.0, (dist[1] - dist[0]) * 1.6)
             out[k] = d
@@ -337,18 +339,7 @@ def mass_properties(obj, density):
     mesh.calc_loop_triangles()
     co = np.array([v.co for v in mesh.vertices])
     tris = np.array([t.vertices for t in mesh.loop_triangles])
-    a, b, c = co[tris[:, 0]], co[tris[:, 1]], co[tris[:, 2]]
-    det = np.einsum("ij,ij->i", a, np.cross(b, c))
-    volume = det.sum() / 6
-    com = ((a + b + c) * det[:, None]).sum(axis=0) / (24 * volume)
-    s = a + b + c
-    cov = (det[:, None, None] / 120 * (
-        np.einsum("ni,nj->nij", a, a) + np.einsum("ni,nj->nij", b, b)
-        + np.einsum("ni,nj->nij", c, c) + np.einsum("ni,nj->nij", s, s))).sum(axis=0)
-    cov = density * (cov - volume * np.outer(com, com))
-    inertia = np.trace(cov) * np.eye(3) - cov
-    return {"volume": float(volume), "mass": float(density * volume),
-            "com": com.tolist(), "inertia": inertia.tolist()}
+    return mesh_mass(co, tris, density)
 
 
 # ----------------------------------------------------------------- the model
@@ -382,9 +373,9 @@ def build(params):
         boolean(flesh, box, "INTERSECT")
         bpy.data.objects.remove(box)
         parts[f"skin_{side}"], parts[f"flesh_{side}"] = skin, flesh
-    for helper in (outer, inner, flesh_solid):
+    for helper in (outer, inner, shell):
         bpy.data.objects.remove(helper)
-    shell.name = "skin_full"  # kept for cutting MuJoCo skin tiles
+    flesh_solid.name = "flesh_full"  # kept for cutting the MuJoCo flesh chunks
     parts["pit"] = pit_obj
 
     skin_mat = material("avocado_skin", (0.018, 0.035, 0.008), 0.45)
@@ -399,7 +390,7 @@ def build(params):
             poly.use_smooth = True
         if key.startswith("flesh"):
             paint_flesh(obj, fruit, pit_obj)
-    return parts, shell
+    return parts, flesh_solid
 
 
 def export_glb(obj, path):
@@ -446,96 +437,246 @@ def write_urdf(path, props):
 
 # ------------------------------------------------------------ MuJoCo export
 #
-# The skin is cut into strips running from stem to base, each strip into tiles.
-# Tiles of a strip are chained by springy hinges, so a strip curls like real peel.
-# Every tile is held to its flesh half by an equality constraint; the runtime
-# helper (produce_peeling.py) releases a tile once it is pulled off hard enough.
-# MuJoCo collides meshes by their convex hull, so each flesh half is split into
-# nearly convex pieces around the pit cavity.
+# In MuJoCo every part is a free body and welds hold them together:
+#
+# - The flesh is cut into chunks: FLESH_SLABS slabs across the long axis, each split
+#   into FLESH_SECTORS wedges around it. Neighbouring chunks are welded together.
+# - The skin is cut into tiles: rows from stem to base, each split into columns around
+#   the fruit. Each tile is welded to the flesh chunk under it, so the skin is as firm
+#   as the flesh. Neighbouring tiles are linked by welds that are switched on once one
+#   of the two has been peeled.
+#
+# produce_peeling.py switches the welds: it peels tiles that are pulled off, tears the
+# links between tiles that are stretched, and releases every weld a knife plane passes
+# between. Every body's frame is parallel to the fruit's frame and sits at the body's
+# centre of mass, so at rest any two bodies differ by a translation only. Tiles are
+# built straight from the skin's surfaces. The flesh collides as convex hulls of a fine
+# grid of points inside each chunk.
 
-STRIPS_PER_HALF = 8
-TILES_PER_STRIP = 20
-# The flesh collides as a copy shrunk by this much (m), so attached skin tiles, whose
-# convex hulls dip slightly below the skin, rest clear of it but cannot sink into it.
-FLESH_COLLISION_INSET = 0.0012
-# The flesh's collision cavity is cut from the pit grown by this much (m): the convex
-# collision pieces bridge the curved cavity wall with flat faces, which would otherwise
-# reach into the pit, which collides with the flesh at all times.
+SKIN_ROWS = 32
+SKIN_COLUMNS = 24
+SKIN_COLUMNS_NARROW = 12      # near the stem and the base, where the fruit is narrow
+NARROW_RADIUS = 0.011         # rows whose middle radius (m) is below this use fewer columns
+FLESH_SECTORS = 12            # multiple of 2, dividing SKIN_COLUMNS_NARROW: tiles nest in chunks
+FLESH_SLABS = 14
+VISUAL_STEP = 0.0009          # vertex spacing (m) of the skin tiles' visual meshes
+# The flesh collides as a copy shrunk by this much (m) under the skin, so a peeled tile
+# lies on it where it came off.
+FLESH_COLLISION_INSET = 0.0005
+# The flesh's collision pieces keep this far (m) from the pit, which collides with the
+# flesh at all times: convex pieces bridge the curved cavity with flat faces.
 PIT_CLEARANCE = 0.0015
-# Each flesh half is cut across its length into this many slices, each a body of its
-# own welded to its neighbours, so the flesh can be split into smaller pieces.
-SLICES_PER_HALF = 4
-TILES_PER_SLICE = TILES_PER_STRIP // SLICES_PER_HALF
-# Gap (m) left between the collision pieces of neighbouring slices, and of the two halves,
-# so welded pieces do not push on each other (and the solver has fewer contacts).
-SLICE_COLLISION_GAP = 0.0003
-# contype / conaffinity bits: world and robots use bit 1 (MuJoCo's default). Flesh
-# slices take turns between two bits per half, so neighbouring slices collide.
-BIT_WORLD, BIT_SKIN, BIT_PIT = 1, 2, 8
-BIT_FLESH = {("left", 0): 4, ("left", 1): 16, ("right", 0): 32, ("right", 1): 64}
-BIT_FLESH_ALL = sum(BIT_FLESH.values())
+INTRUSION_TOLERANCE = 0.0002  # how far a collision piece may still reach into the pit (m)
+CHUNK_GAP = 0.0003            # gap (m) between the collision pieces of neighbouring chunks
+COLLISION_GRID = 0.0006       # spacing (m) of the points the collision hulls are taken from
+HULL_POINTS = 32              # points kept per flesh collision hull
+# Peeled skin tears easily between columns and hardly along a column, so a peel runs
+# from stem to base. The runtime multiplies its tear strength by these.
+TOUGHNESS = {"across": 1.0, "along": 4.0}
+# contype / conaffinity bits. World and robots use bit 1 (MuJoCo's default). Each piece of
+# flesh gets a bit of its own once the fruit is cut, so pieces collide with each other but
+# not with themselves; before any cut, the whole fruit is one piece.
+BIT_WORLD, BIT_SKIN, BIT_PIT = 1, 2, 4
+BIT_PIECES = [8 << k for k in range(24)]
+BIT_FLESH_ALL = sum(BIT_PIECES)
 
 
-def convex_object(name, points):
-    bm = bmesh.new()
-    for p in points:
-        bm.verts.new(tuple(p))
-    hull = bmesh.ops.convex_hull(bm, input=bm.verts)
-    loose = {g for g in hull["geom_interior"] + hull["geom_unused"] if isinstance(g, bmesh.types.BMVert)}
-    bmesh.ops.delete(bm, geom=list(loose), context="VERTS")
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    return obj
+def fruit_surface(fruit, theta, z, inset=0.0, pebbles=False):
+    """Points at azimuth theta and height z (broadcast arrays) on the fruit's outline shrunk
+    by inset metres: 0 is the outside of the skin, the skin thickness its inside, which is
+    also the outside of the flesh. pebbles is True, False or "mean" (smooth, raised by half
+    the pebble depth)."""
+    theta, z = np.broadcast_arrays(np.asarray(theta, float), np.asarray(z, float))
+    shape = theta.shape
+    theta, z = theta.ravel(), z.ravel()
+    length, width = fruit["length"] - 2 * inset, fruit["width"] - 2 * inset
+    t = np.clip((z - inset) / length, 0.0, 1.0)
+    r = width * profile_scale(fruit["peak_shift"], fruit["neck"]) * profile(
+        t, fruit["peak_shift"], fruit["neck"])
+    dirs = np.stack([np.cos(theta), np.sin(theta)], axis=-1)
+    pts = np.concatenate([dirs * r[:, None], (inset + t * length)[:, None]], axis=-1)
+    pts[:, :2] += dirs * fruit_displacement(fruit, pebbles)(pts, dirs, t)[:, None]
+    return pts.reshape(*shape, 3)
 
 
-def intersect_copy(source, cutter, name):
-    """source cut down to what lies inside cutter, or None if nothing does."""
-    cutter_co = np.array([cutter.matrix_world @ v.co for v in cutter.data.vertices])
-    lo, hi = cutter_co.min(axis=0) - 1e-5, cutter_co.max(axis=0) + 1e-5
-
-    def inside(obj):
-        co = np.array([v.co for v in obj.data.vertices])
-        return len(obj.data.polygons) >= 4 and bool(np.all((co >= lo) & (co <= hi)))
-
-    # EXACT occasionally drops a valid piece, or keeps more than it should; then try
-    # the other solver.
-    for solver in ("EXACT", "MANIFOLD"):
-        obj = duplicate(source, name)
-        boolean(obj, cutter, "INTERSECT", solver=solver)
-        if inside(obj):
-            return obj
-        empty = len(obj.data.polygons) < 4
-        bpy.data.objects.remove(obj)
-    if empty:
-        return None
-    raise RuntimeError(f"Cutting {name} out of {source.name} failed with both solvers")
+def surface_radius(fruit, theta, z, inset=0.0):
+    """Distance from the long axis of fruit_surface at one azimuth and height."""
+    p = fruit_surface(fruit, theta, z, inset)
+    return float(math.hypot(p[0], p[1]))
 
 
-def slab_bounds(fruit, n):
-    """n+1 heights splitting the skin into n bands of equal surface arc length."""
+def surface_normals(fruit, theta, z, inset=0.0, pebbles=False):
+    """Outward unit normals of fruit_surface, by central differences."""
+    e = 2e-5
+    d_theta = (fruit_surface(fruit, theta + e, z, inset, pebbles)
+               - fruit_surface(fruit, theta - e, z, inset, pebbles))
+    d_z = fruit_surface(fruit, theta, z + e, inset, pebbles) - fruit_surface(fruit, theta, z - e, inset, pebbles)
+    n = np.cross(d_theta, d_z)
+    length = np.linalg.norm(n, axis=-1, keepdims=True)
+    pole = np.zeros_like(n)
+    pole[..., 2] = np.where(np.asarray(z) > fruit["length"] / 2, 1.0, -1.0)
+    return np.where(length > 1e-14, n / np.maximum(length, 1e-30), pole)
+
+
+def meridian(fruit):
+    """Heights and arc length from the base along the outline of the skin."""
     t = np.linspace(0, 1, 4001)
     z = t * fruit["length"]
     r = fruit["width"] * profile_scale(fruit["peak_shift"], fruit["neck"]) * profile(
         t, fruit["peak_shift"], fruit["neck"])
-    s = np.concatenate([[0], np.cumsum(np.hypot(np.diff(z), np.diff(r)))])
+    return z, np.concatenate([[0], np.cumsum(np.hypot(np.diff(z), np.diff(r)))])
+
+
+def slab_bounds(fruit, n):
+    """n+1 heights splitting the skin into n bands of equal surface arc length."""
+    z, s = meridian(fruit)
     return np.interp(np.linspace(0, s[-1], n + 1), s, z)
 
 
-def outward_normal(obj):
+def mesh_mass(verts, tris, density):
+    a, b, c = verts[tris[:, 0]], verts[tris[:, 1]], verts[tris[:, 2]]
+    det = np.einsum("ij,ij->i", a, np.cross(b, c))
+    volume = det.sum() / 6
+    com = ((a + b + c) * det[:, None]).sum(axis=0) / (24 * volume)
+    s = a + b + c
+    cov = (det[:, None, None] / 120 * (
+        np.einsum("ni,nj->nij", a, a) + np.einsum("ni,nj->nij", b, b)
+        + np.einsum("ni,nj->nij", c, c) + np.einsum("ni,nj->nij", s, s))).sum(axis=0)
+    cov = density * (cov - volume * np.outer(com, com))
+    inertia = np.trace(cov) * np.eye(3) - cov
+    return {"volume": float(volume), "mass": float(density * volume),
+            "com": com.tolist(), "inertia": inertia.tolist()}
+
+
+def skin_rows(fruit):
+    """Rows of skin tiles from stem to base: (z_lo, z_hi, column count) each."""
+    bounds = slab_bounds(fruit, SKIN_ROWS)[::-1]
+    rows = []
+    for z_hi, z_lo in zip(bounds[:-1], bounds[1:]):
+        narrow = surface_radius(fruit, 0.0, (z_lo + z_hi) / 2) < NARROW_RADIUS
+        rows.append((float(z_lo), float(z_hi), SKIN_COLUMNS_NARROW if narrow else SKIN_COLUMNS))
+    return rows
+
+
+def column_angles(n):
+    """n+1 azimuths of the column edges; x = 0 (the halving plane) is always an edge."""
+    return -math.pi / 2 + 2 * math.pi * np.arange(n + 1) / n
+
+
+def flesh_slab_bounds(row_edges):
+    """Heights (stem first) where the flesh is cut into slabs: the row edges closest to
+    FLESH_SLABS equal steps, so every skin tile lies on one slab."""
+    targets = np.linspace(row_edges[0], row_edges[-1], FLESH_SLABS + 1)[1:-1]
+    picks = {int(np.argmin(np.abs(row_edges - t))) for t in targets} - {0, len(row_edges) - 1}
+    return row_edges[[0, *sorted(picks), len(row_edges) - 1]]
+
+
+def sector_of(theta):
+    width = 2 * math.pi / FLESH_SECTORS
+    return np.floor(np.mod(np.asarray(theta) + math.pi / 2, 2 * math.pi) / width).astype(int) % FLESH_SECTORS
+
+
+def tile_mesh(fruit, theta0, theta1, z0, z1, outline):
+    """Closed triangle mesh of the skin between azimuths theta0 < theta1 and heights
+    z0 < z1: pebbled outside, smooth inside and flat cut sides. Neighbouring tiles share
+    their edge vertices and normals, so together they look like one surface.
+    Returns vertices, normals and triangles."""
+    th = fruit["skin_thickness"]
+    mz, ms = outline
+    s0, s1 = np.interp([z0, z1], mz, ms)
+    zs_probe = np.interp(np.linspace(s0, s1, 5), ms, mz)
+    radius = np.hypot(*fruit_surface(fruit, 0.0, zs_probe)[:, :2].T).max()
+    nu = max(2, math.ceil(radius * (theta1 - theta0) / VISUAL_STEP))
+    nv = max(2, math.ceil((s1 - s0) / VISUAL_STEP))
+    T, Z = np.meshgrid(np.linspace(theta0, theta1, nu + 1),
+                       np.interp(np.linspace(s0, s1, nv + 1), ms, mz), indexing="ij")
+    outer = fruit_surface(fruit, T, Z, 0.0, True)
+    inner = fruit_surface(fruit, T, Z, th)
+    n_outer = surface_normals(fruit, T, Z, 0.0, True)
+    n_inner = -surface_normals(fruit, T, Z, th)
+    grids = [(outer, n_outer), (inner, n_inner)]
+    walls = ((outer[0], inner[0], (math.sin(theta0), -math.cos(theta0), 0.0)),
+             (outer[-1], inner[-1], (-math.sin(theta1), math.cos(theta1), 0.0)),
+             (outer[:, 0], inner[:, 0], (0.0, 0.0, -1.0)),
+             (outer[:, -1], inner[:, -1], (0.0, 0.0, 1.0)))
+    for a, b, direction in walls:
+        grid = np.stack([a, b], axis=1)
+        grids.append((grid, np.broadcast_to(np.asarray(direction), grid.shape)))
+    verts, normals, tris, base = [], [], [], 0
+    for grid, normal in grids:
+        rows, cols = grid.shape[:2]
+        idx = np.arange(rows * cols).reshape(rows, cols) + base
+        quads = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], axis=-1).reshape(-1, 4)
+        tris.append(np.concatenate([quads[:, [0, 1, 2]], quads[:, [0, 2, 3]]]))
+        verts.append(grid.reshape(-1, 3))
+        normals.append(np.asarray(normal, float).reshape(-1, 3))
+        base += rows * cols
+    verts, normals, tris = np.vstack(verts), np.vstack(normals), np.vstack(tris)
+    corners = verts[tris]
+    face = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    tris = tris[np.linalg.norm(face, axis=1) > 1e-12]  # the edges that collapse at the poles
+    face = face[np.linalg.norm(face, axis=1) > 1e-12]
+    flip = np.einsum("ij,ij->i", face, normals[tris].sum(axis=1)) < 0
+    tris[flip] = tris[flip][:, ::-1]
+    used, tris = np.unique(tris, return_inverse=True)
+    return verts[used], normals[used], tris.reshape(-1, 3)
+
+
+def write_obj_arrays(path, verts, normals, tris, uv=None, title=""):
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(f"# {title}, generated by scripts/generate_avocado.py\n")
+        f.writelines(f"v {x:.6f} {y:.6f} {z:.6f}\n" for x, y, z in verts)
+        if uv is not None:
+            f.writelines(f"vt {u:.4f} 0.5\n" for u in uv)
+        f.writelines(f"vn {x:.4f} {y:.4f} {z:.4f}\n" for x, y, z in normals)
+        if uv is None:
+            f.writelines(f"f {a}//{a} {b}//{b} {c}//{c}\n" for a, b, c in tris + 1)
+        else:
+            f.writelines(f"f {a}/{a}/{a} {b}/{b}/{b} {c}/{c}/{c}\n" for a, b, c in tris + 1)
+
+
+def write_obj(obj, path, shade, planes, offset):
+    """Write a textured Wavefront OBJ of obj for MuJoCo, shifted by -offset.
+
+    shade gives each vertex its texture coordinate along the flesh colour ramp. Faces on
+    one of the cut planes, given as (normal, distance), get their own vertices and flat
+    normals; the curved surfaces are smoothed, so no shading bleeds across a cut edge.
+    """
     mesh = obj.data
+    mesh.calc_loop_triangles()
     co = np.array([v.co for v in mesh.vertices])
-    centre = co.mean(axis=0)
-    total = np.zeros(3)
-    for poly in mesh.polygons:
-        n = np.array(poly.normal)
-        radial = np.array(poly.center) - np.array([0, 0, centre[2]])
-        if n @ radial > 0:
-            total += n * poly.area
-    return total / np.linalg.norm(total)
+    faces = np.array([t.vertices for t in mesh.loop_triangles])
+    group = np.zeros(len(faces), dtype=int)
+    for g, (normal, distance) in enumerate(planes, start=1):
+        on_plane = np.all(np.abs(co[faces] @ np.asarray(normal) - distance) < 1e-6, axis=1)
+        group[on_plane & (group == 0)] = g
+    used, index = np.unique(faces + (group * len(co))[:, None], return_inverse=True)
+    faces = index.reshape(-1, 3)
+    verts = co[used % len(co)]
+    corners = verts[faces]
+    face_normals = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    normals = np.zeros_like(verts)
+    for k in range(3):
+        np.add.at(normals, faces[:, k], face_normals)
+    normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-12)
+    write_obj_arrays(path, verts - np.asarray(offset), normals, faces, shade(verts), obj.name)
+
+
+def write_png(path, rgb):
+    """Write an 8-bit RGB array (rows, columns, 3) as a PNG file."""
+    import struct
+    import zlib
+
+    rows = np.ascontiguousarray(rgb, dtype=np.uint8)
+    raw = b"".join(b"\0" + row.tobytes() for row in rows)
+
+    def chunk(kind, data):
+        return (struct.pack(">I", len(data)) + kind + data
+                + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF))
+
+    header = struct.pack(">IIBBBBB", rows.shape[1], rows.shape[0], 8, 2, 0, 0, 0)
+    Path(path).write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+                           + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
 
 
 def decimated(obj, ratio):
@@ -568,468 +709,437 @@ def write_stl(obj, path, offset=(0, 0, 0), ratio=1.0):
         bpy.data.objects.remove(lod)
 
 
-def skin_tiles(fruit, shell):
-    """Cut the skin into strips x tiles; returns tile records ordered stem to base."""
-    bounds = slab_bounds(fruit, TILES_PER_STRIP)[::-1].copy()  # top (stem) first
-    bounds[0] += 0.01
-    bounds[-1] -= 0.01
-    th = fruit["skin_thickness"]
-    far = 0.3
-    tiles = []
-    for k in range(TILES_PER_STRIP):
-        z_hi, z_lo = bounds[k], bounds[k + 1]
-        slab_cut = convex_object("slab", [(x, y, z) for x in (-far, far) for y in (-far, far)
-                                          for z in (z_lo, z_hi)])
-        slab = intersect_copy(shell, slab_cut, f"slab_{k}")
-        bpy.data.objects.remove(slab_cut)
-        for side, start in (("right", -90.0), ("left", 90.0)):
-            step = 180.0 / STRIPS_PER_HALF
-            for s in range(STRIPS_PER_HALF):
-                a0, a1 = (math.radians(start + step * i) for i in (s, s + 1))
-                wedge = convex_object("wedge", [
-                    (px, py, z) for z in (z_lo - 0.001, z_hi + 0.001)
-                    for px, py in ((0, 0), (far * math.cos(a0), far * math.sin(a0)),
-                                   (far * math.cos(a1), far * math.sin(a1)))])
-                tile = intersect_copy(slab, wedge, f"{NAME}_skin_{side}_s{s}_t{k}")
-                bpy.data.objects.remove(wedge)
-                if tile is None:
-                    raise RuntimeError(f"Empty skin tile {side} s{s} t{k}")
-                phi = (a0 + a1) / 2
-                z_hinge = min(max(z_hi, th), fruit["length"] - th)
-                r = float(inner_radius_at(fruit, z_hinge)) + th / 2
-                tiles.append({
-                    "obj": tile, "side": side, "strip": s, "tile": k,
-                    "hinge": [r * math.cos(phi), r * math.sin(phi), z_hinge],
-                    "axis": [-math.sin(phi), math.cos(phi), 0.0],
-                    "twist_axis": meridian_tangent(fruit, z_hinge, phi),
-                    "normal": outward_normal(tile).tolist(),
-                })
-        bpy.data.objects.remove(slab)
-    return tiles
+def intersect_copy(source, cutter, name):
+    """source cut down to what lies inside cutter, or None if nothing does."""
+    cutter_co = np.array([cutter.matrix_world @ v.co for v in cutter.data.vertices])
+    lo, hi = cutter_co.min(axis=0) - 1e-5, cutter_co.max(axis=0) + 1e-5
+
+    def inside(obj):
+        co = np.array([v.co for v in obj.data.vertices])
+        return len(obj.data.polygons) >= 4 and bool(np.all((co >= lo) & (co <= hi)))
+
+    # EXACT occasionally drops a valid piece, or keeps more than it should; then try
+    # the other solver.
+    empty = False
+    for solver in ("EXACT", "MANIFOLD"):
+        obj = duplicate(source, name)
+        boolean(obj, cutter, "INTERSECT", solver=solver)
+        if inside(obj):
+            return obj
+        empty = len(obj.data.polygons) < 4
+        bpy.data.objects.remove(obj)
+    if empty:
+        return None
+    raise RuntimeError(f"Cutting {name} out of {source.name} failed with both solvers")
 
 
-def strip_surfaces(shell, cuts):
-    """The skin of each strip, one continuous piece per flesh slice: cut from the whole
-    skin with one convex wedge per piece, between the heights in cuts (stem first)."""
-    far = 0.3
-    pieces = {}
-    for side, start in (("right", -90.0), ("left", 90.0)):
-        step = 180.0 / STRIPS_PER_HALF
-        for s in range(STRIPS_PER_HALF):
-            a0, a1 = (math.radians(start + step * i) for i in (s, s + 1))
-            for k in range(len(cuts) - 1):
-                wedge = convex_object("wedge", [
-                    (px, py, z) for z in (cuts[k + 1], cuts[k])
-                    for px, py in ((0, 0), (far * math.cos(a0), far * math.sin(a0)),
-                                   (far * math.cos(a1), far * math.sin(a1)))])
-                piece = intersect_copy(shell, wedge, f"{NAME}_skin_{side}_s{s}_{k}")
-                bpy.data.objects.remove(wedge)
-                if piece is None:
-                    raise RuntimeError(f"Empty skin piece {side} s{s} {k}")
-                pieces[side, s, k] = piece
-    return pieces
+def grid_wedge(name, phi0, phi1, z_lo, z_hi, far=0.06, spacing=0.0015):
+    """A prism over the wedge between azimuths phi0 < phi1 around the Z axis, from z_lo to
+    z_hi. Its two flat sides are fine grids of quads, so the faces it cuts get interior
+    vertices (see grid_box)."""
+    radii = np.linspace(0, far, math.ceil(far / spacing) + 1)
+    zs = np.linspace(z_lo, z_hi, max(1, math.ceil((z_hi - z_lo) / spacing)) + 1)
+    bm = bmesh.new()
+    verts = {}
+
+    def vert(phi, r, z):
+        key = tuple(round(float(x), 9) for x in (r * math.cos(phi), r * math.sin(phi), z))
+        if key not in verts:
+            verts[key] = bm.verts.new(key)
+        return verts[key]
+
+    for phi in (phi0, phi1):
+        for i in range(len(radii) - 1):
+            for j in range(len(zs) - 1):
+                bm.faces.new([vert(phi, radii[i], zs[j]), vert(phi, radii[i + 1], zs[j]),
+                              vert(phi, radii[i + 1], zs[j + 1]), vert(phi, radii[i], zs[j + 1])])
+    for j in range(len(zs) - 1):
+        bm.faces.new([vert(phi0, far, zs[j]), vert(phi1, far, zs[j]),
+                      vert(phi1, far, zs[j + 1]), vert(phi0, far, zs[j + 1])])
+    for z in (z_lo, z_hi):
+        bm.faces.new([vert(phi0, r, z) for r in radii] + [vert(phi1, r, z) for r in radii[:0:-1]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
 
 
-def write_skin(obj, path, bones, tile_coordinate, ratio):
-    """Write a MuJoCo .skn file deforming obj with the strip's tile bodies.
-
-    bones lists (body name, bind position) from stem to base; tile_coordinate maps a
-    height to a position along the strip in tiles (tile k spans k..k+1). Each vertex
-    follows the two tiles whose centres it lies between, blended linearly, so the strip
-    bends as one smooth surface.
-    """
-    lod = decimated(obj, ratio)
-    mesh = lod.data
-    mesh.calc_loop_triangles()
-    verts = np.array([v.co for v in mesh.vertices], dtype=np.float32)
-    faces = np.array([t.vertices for t in mesh.loop_triangles], dtype=np.int32)
-    # MuJoCo smooths a skin's normals over shared vertices. Give the outer surface, the
-    # inner surface and the cut sides their own vertices, so the strip edges do not
-    # darken the outer surface along the seams between strips.
-    corners = verts[faces]
-    normals = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
-    radial = corners.mean(axis=1)
-    radial[:, 2] -= radial[:, 2].mean()
-    facing = np.einsum("ij,ij->i", normals, radial) / (
-        np.linalg.norm(normals, axis=1) * np.linalg.norm(radial, axis=1) + 1e-12)
-    surface = np.where(facing > 0.5, 0, np.where(facing < -0.5, 1, 2))
-    split = faces + (surface * len(verts))[:, None]
-    used, faces = np.unique(split, return_inverse=True)
-    faces = faces.reshape(-1, 3).astype(np.int32)
-    verts = verts[used % len(verts)]
-    centre = np.clip(tile_coordinate(verts[:, 2]) - 0.5, 0, len(bones) - 1)
-    lower = np.minimum(np.floor(centre).astype(int), len(bones) - 2)
-    share = centre - lower
-    weights = np.zeros((len(verts), len(bones)), dtype=np.float32)
-    rows = np.arange(len(verts))
-    weights[rows, lower] = 1 - share
-    weights[rows, lower + 1] += share
-    with open(path, "wb") as f:
-        f.write(np.array([len(verts), 0, len(faces), len(bones)], dtype=np.int32).tobytes())
-        f.write(verts.tobytes())
-        f.write(faces.tobytes())
-        for k, (body, bind_position) in enumerate(bones):
-            ids = np.flatnonzero(weights[:, k] > 0).astype(np.int32)
-            if not len(ids):
-                raise RuntimeError(f"{obj.name}: no skin vertex follows {body}")
-            f.write(body.encode().ljust(40, b"\0"))
-            f.write(np.array(bind_position, dtype=np.float32).tobytes())
-            f.write(np.array([1, 0, 0, 0], dtype=np.float32).tobytes())
-            f.write(np.int32(len(ids)).tobytes())
-            f.write(ids.tobytes())
-            f.write(weights[ids, k].tobytes())
-    if lod is not obj:
-        bpy.data.objects.remove(lod)
+def convex_hull(points):
+    """Vertices and outward face planes (normals, offsets) of the convex hull of points."""
+    bm = bmesh.new()
+    for p in points:
+        bm.verts.new(tuple(p))
+    hull = bmesh.ops.convex_hull(bm, input=bm.verts)
+    loose = {g for g in hull["geom_interior"] + hull["geom_unused"] if isinstance(g, bmesh.types.BMVert)}
+    bmesh.ops.delete(bm, geom=list(loose), context="VERTS")
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    verts = np.array([v.co for v in bm.verts])
+    normals = np.array([f.normal for f in bm.faces])
+    offsets = np.array([f.normal.dot(f.verts[0].co) for f in bm.faces])
+    bm.free()
+    return verts, normals, offsets
 
 
-def meridian_tangent(fruit, z, phi):
-    """Unit direction along the skin from stem to base at height z and azimuth phi."""
-    dz = 1e-4
-    dr = float(inner_radius_at(fruit, z + dz) - inner_radius_at(fruit, z - dz)) / (2 * dz)
-    t = np.array([-dr * math.cos(phi), -dr * math.sin(phi), -1.0])
-    return (t / np.linalg.norm(t)).tolist()
+def farthest_points(points, k):
+    """k of the points, spread out: each the farthest from those already picked."""
+    if len(points) <= k:
+        return points
+    picked = [int(np.argmax(np.linalg.norm(points - points.mean(axis=0), axis=1)))]
+    dist = np.linalg.norm(points - points[picked[0]], axis=1)
+    for _ in range(k - 1):
+        picked.append(int(np.argmax(dist)))
+        dist = np.minimum(dist, np.linalg.norm(points - points[picked[-1]], axis=1))
+    return points[picked]
 
 
-def grown(obj, distance, name):
-    """A copy of the star-shaped obj scaled about its centre so that every vertex moves
-    out by at least distance. (Moving vertices along their normals instead leaves a mesh
-    the exact boolean solver cannot cut.)"""
-    copy = duplicate(obj, name)
-    co = np.array([v.co for v in copy.data.vertices])
-    centre = Vector(co.mean(axis=0).tolist())
-    nearest = np.linalg.norm(co - np.array(centre), axis=1).min()
-    copy.data.transform(Matrix.Translation(centre) @ Matrix.Scale(1 + distance / nearest, 4)
-                        @ Matrix.Translation(-centre))
-    return copy
+def bilinear(table, xs, ys, x, y):
+    """Interpolate table[i, j] given at the regular grids xs, ys."""
+    fx = np.clip((x - xs[0]) / (xs[1] - xs[0]), 0, len(xs) - 1 - 1e-9)
+    fy = np.clip((y - ys[0]) / (ys[1] - ys[0]), 0, len(ys) - 1 - 1e-9)
+    i, j = fx.astype(int), fy.astype(int)
+    u, v = fx - i, fy - j
+    return ((1 - u) * (1 - v) * table[i, j] + u * (1 - v) * table[i + 1, j]
+            + (1 - u) * v * table[i, j + 1] + u * v * table[i + 1, j + 1])
 
 
-def box_object(name, lo, hi):
-    return convex_object(name, [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1])
-                                for z in (lo[2], hi[2])])
+def pit_radius(pit_obj):
+    """The pit's centre and a function giving its radius from there along unit directions
+    (the pit is star-shaped around its centre)."""
+    from mathutils.bvhtree import BVHTree
+    co = [v.co.copy() for v in pit_obj.data.vertices]
+    bvh = BVHTree.FromPolygons(co, [tuple(p.vertices) for p in pit_obj.data.polygons])
+    centre = np.mean(np.array(co), axis=0)
+    alphas, betas = np.linspace(0, math.pi, 181), np.linspace(-math.pi, math.pi, 361)
+    table = np.zeros((len(alphas), len(betas)))
+    for i, a in enumerate(alphas):
+        for j, b in enumerate(betas):
+            d = Vector((math.sin(a) * math.cos(b), math.sin(a) * math.sin(b), math.cos(a)))
+            hit = bvh.ray_cast(Vector(centre.tolist()), d)
+            if hit[3] is None:
+                raise RuntimeError("The pit is not star-shaped around its centre")
+            table[i, j] = hit[3]
+
+    def radius(dirs):
+        return bilinear(table, alphas, betas, np.arccos(np.clip(dirs[:, 2], -1, 1)),
+                        np.arctan2(dirs[:, 1], dirs[:, 0]))
+
+    return centre, radius
 
 
-def flesh_collision_halves(fruit, pit_obj):
-    """The flesh halves for building collision pieces: inset by FLESH_COLLISION_INSET
-    under the skin, and with the cavity of the pit grown by PIT_CLEARANCE."""
+def flesh_collision_points(fruit, slabs, centre, radius_of_pit):
+    """Points on a fine grid inside the flesh, inset under the skin and clear of the pit,
+    per chunk: {(slab, sector): points}."""
     inset = fruit["skin_thickness"] + FLESH_COLLISION_INSET
-    verts, faces = revolve(fruit["length"] - 2 * inset, fruit["width"] - 2 * inset,
-                           fruit["peak_shift"], fruit["neck"], 96, 75,
-                           fruit_displacement(fruit, pebbles=False))
-    verts[:, 2] += inset
-    solid = make_object("flesh_collision_solid", verts, faces)
-    cavity = grown(pit_obj, PIT_CLEARANCE, "pit_clearance")
-    boolean(solid, cavity, "DIFFERENCE")
-    bpy.data.objects.remove(cavity)
-    halves = {}
-    for side, sign in (("left", -1), ("right", 1)):
-        gap = sign * SLICE_COLLISION_GAP / 2  # the halves rest on each other through their welds
-        box = box_object(f"half_{side}", (min(gap, sign * 0.2), -0.2, -0.1), (max(gap, sign * 0.2), 0.2, 0.3))
-        half = duplicate(solid, f"{NAME}_flesh_{side}_collision")
-        boolean(half, box, "INTERSECT")
-        bpy.data.objects.remove(box)
-        halves[side] = half
-    bpy.data.objects.remove(solid)
-    return halves
+    thetas = np.linspace(-math.pi, math.pi, 361)
+    heights = np.linspace(0, fruit["length"], 601)
+    T, Z = np.meshgrid(thetas, heights, indexing="ij")
+    outline = np.hypot(*np.moveaxis(fruit_surface(fruit, T, Z, inset)[..., :2], -1, 0))
+    reach = outline.max()
+    width = 2 * math.pi / FLESH_SECTORS
+    h = COLLISION_GRID
+    axis = np.arange(-reach, reach + h, h)
+    cells = {}
+    for k, (z_hi, z_lo) in enumerate(zip(slabs[:-1], slabs[1:])):
+        X, Y, Zs = np.meshgrid(axis, axis, np.arange(z_lo + h / 2, z_hi, h), indexing="ij")
+        p = np.stack([X.ravel(), Y.ravel(), Zs.ravel()], axis=1)
+        r, theta = np.hypot(p[:, 0], p[:, 1]), np.arctan2(p[:, 1], p[:, 0])
+        keep = r < bilinear(outline, thetas, heights, theta, p[:, 2])
+        p, r, theta = p[keep], r[keep], theta[keep]
+        d = p - centre
+        rho = np.linalg.norm(d, axis=1)
+        keep = rho > radius_of_pit(d / rho[:, None]) + PIT_CLEARANCE
+        keep &= (p[:, 2] - z_lo > CHUNK_GAP / 2) & (z_hi - p[:, 2] > CHUNK_GAP / 2)
+        sector = sector_of(theta)
+        offset = np.mod(theta + math.pi / 2, width)
+        keep &= r * np.sin(np.minimum(offset, width - offset)) > CHUNK_GAP / 2
+        for q in range(FLESH_SECTORS):
+            cells[k, q] = p[keep & (sector == q)]
+    return cells
 
 
-def slice_bounds(fruit):
-    """SLICES_PER_HALF + 1 heights from stem to base where the flesh is sliced; they fall
-    on boundaries between skin tiles, so every tile sits on one slice."""
-    bounds = slab_bounds(fruit, TILES_PER_STRIP)[::-1][::TILES_PER_SLICE].copy()
-    bounds[0] += 0.02
-    bounds[-1] -= 0.02
-    return bounds
-
-
-def write_obj(obj, path, shade, planes):
-    """Write a textured Wavefront OBJ of obj for MuJoCo.
-
-    shade gives each vertex its texture coordinate along the flesh colour ramp. Faces on
-    one of the cut planes, given as (axis, value), get their own vertices and flat
-    normals; the curved surfaces are smoothed, so no shading bleeds across a cut edge.
-    """
-    mesh = obj.data
-    mesh.calc_loop_triangles()
-    co = np.array([v.co for v in mesh.vertices])
-    faces = np.array([t.vertices for t in mesh.loop_triangles])
-    group = np.zeros(len(faces), dtype=int)
-    for g, (axis, value) in enumerate(planes, start=1):
-        on_plane = np.all(np.abs(co[faces][:, :, axis] - value) < 1e-6, axis=1)
-        group[on_plane] = g
-    used, index = np.unique(faces + (group * len(co))[:, None], return_inverse=True)
-    faces = index.reshape(-1, 3)
-    verts = co[used % len(co)]
-    corners = verts[faces]
-    face_normals = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
-    normals = np.zeros_like(verts)
-    for k in range(3):
-        np.add.at(normals, faces[:, k], face_normals)
-    normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-12)
-    u = shade(verts)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(f"# {obj.name}, generated by scripts/generate_avocado.py\n")
-        f.writelines(f"v {x:.6f} {y:.6f} {z:.6f}\n" for x, y, z in verts)
-        f.writelines(f"vt {x:.4f} 0.5\n" for x in u)
-        f.writelines(f"vn {x:.4f} {y:.4f} {z:.4f}\n" for x, y, z in normals)
-        f.writelines(f"f {a}/{a}/{a} {b}/{b}/{b} {c}/{c}/{c}\n" for a, b, c in faces + 1)
-
-
-def write_png(path, rgb):
-    """Write an 8-bit RGB array (rows, columns, 3) as a PNG file."""
-    import struct
-    import zlib
-
-    rows = np.ascontiguousarray(rgb, dtype=np.uint8)
-    raw = b"".join(b"\0" + row.tobytes() for row in rows)
-
-    def chunk(kind, data):
-        return (struct.pack(">I", len(data)) + kind + data
-                + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF))
-
-    header = struct.pack(">IIBBBBB", rows.shape[1], rows.shape[0], 8, 2, 0, 0, 0)
-    Path(path).write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
-                           + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
-
-
-def flesh_pieces(flesh, side, apex):
-    """Split a flesh half into pyramids around the pit so each piece is nearly convex."""
-    sx = -1.0 if side == "left" else 1.0
-    bands = ((0, 30, 6), (30, 60, 12), (60, 95, 12))  # polar degrees from the half's axis
-    far = 0.3
-
-    def ray(theta, phi):
-        t, p = math.radians(theta), math.radians(phi)
-        return np.array(apex) + far * np.array(
-            [sx * math.cos(t), math.sin(t) * math.cos(p), math.sin(t) * math.sin(p)])
-
+def hull_pieces(points, centre, pit_points, depth=0):
+    """Convex hulls covering points, none reaching into the pit: a cell whose hull would is
+    split into cones around the pit centre, by polar angle, then by azimuth."""
+    if len(points) < 12 or np.linalg.svd(points - points.mean(axis=0), compute_uv=False)[-1] \
+            < COLLISION_GRID * math.sqrt(len(points)) / 4:
+        return []  # a sliver, nearly flat
+    verts, normals, offsets = convex_hull(points)
+    near = pit_points[np.all((pit_points >= verts.min(axis=0)) & (pit_points <= verts.max(axis=0)), axis=1)]
+    depth_inside = (offsets[None] - near @ normals.T).min(axis=1) if len(near) else np.zeros(0)
+    if not len(near) or depth_inside.max() <= INTRUSION_TOLERANCE:
+        return [verts]
+    if depth == 2:
+        raise RuntimeError(f"A flesh collision piece reaches {depth_inside.max() * 1000:.2f} mm into the pit")
+    d = points - centre
+    if depth == 0:
+        key = np.floor(np.degrees(np.arccos(np.clip(d[:, 2] / np.linalg.norm(d, axis=1), -1, 1))) / 15)
+    else:
+        key = np.floor(np.degrees(np.arctan2(d[:, 1], d[:, 0])) / 30)
     pieces = []
-    for lo, hi, count in bands:
-        for i in range(count):
-            p0, p1 = 360.0 * i / count, 360.0 * (i + 1) / count
-            pts = [apex, ray(hi, p0), ray(hi, p1)]
-            pts += [ray(lo, p0)] if lo == 0 else [ray(lo, p0), ray(lo, p1)]
-            cutter = convex_object("pyramid", pts)
-            piece = intersect_copy(flesh, cutter, f"{flesh.name}_c{len(pieces)}")
-            bpy.data.objects.remove(cutter)
-            if piece is None:
-                continue
-            hull = convex_object(piece.name, [v.co for v in piece.data.vertices])
-            bpy.data.objects.remove(piece)
-            hull.name = hull.data.name = f"{flesh.name}_c{len(pieces)}"
-            pieces.append(hull)
+    for value in np.unique(key):
+        pieces += hull_pieces(points[key == value], centre, pit_points, depth + 1)
     return pieces
 
 
-def export_mujoco(parts, shell, params, props, out):
+def export_mujoco(parts, flesh_solid, params, props, out):
     fruit, pit = params["fruit"], params["pit"]
+    th = fruit["skin_thickness"]
     mesh_dir = out / "assets" / "mujoco"
     mesh_dir.mkdir(parents=True, exist_ok=True)
-    for old in [*mesh_dir.glob("*.stl"), *mesh_dir.glob("*.skn")]:
+    for old in [*mesh_dir.glob("*.stl"), *mesh_dir.glob("*.skn"), *mesh_dir.glob("*.obj"), *mesh_dir.glob("*.png")]:
         old.unlink()
-    pit_centre = pit_matrix(fruit, pit) @ Vector((0, 0, pit["length"] / 2))
-    pit_side = "left" if pit_centre.x < 0 else "right"
-    apex = (0.0, pit_centre.y, pit_centre.z)
+    rng = np.random.default_rng(params["seed"])
+    outline = meridian(fruit)
+    rows = skin_rows(fruit)
+    row_edges = np.array([rows[0][1]] + [r[0] for r in rows])  # stem first
+    slabs = flesh_slab_bounds(row_edges)
+    sector_edges = column_angles(FLESH_SECTORS)
 
-    tiles = skin_tiles(fruit, shell)
-    bounds = slab_bounds(fruit, TILES_PER_STRIP)[::-1]  # stem first
+    def slab_of(z):
+        return int(np.clip(np.searchsorted(-slabs, -z) - 1, 0, len(slabs) - 2))
 
-    def tile_coordinate(z):
-        return np.interp(-z, -bounds, np.arange(TILES_PER_STRIP + 1))
+    def mid_skin(theta, z):
+        return (fruit_surface(fruit, theta, z) + fruit_surface(fruit, theta, z, th)) / 2
 
-    skins = []
-    collision_halves = flesh_collision_halves(fruit, parts["pit"])
-    cuts = slice_bounds(fruit)
-    strips = strip_surfaces(shell, cuts)
-    flesh_names = {side: [f"{NAME}_flesh_{side}_{k}" for k in range(SLICES_PER_HALF)]
-                   for side in ("left", "right")}
-    pit_slice = int(np.searchsorted(-cuts, -pit_centre.z)) - 1
-    pit_flesh = flesh_names[pit_side][pit_slice]
-    for old in [*mesh_dir.glob("*.obj"), *mesh_dir.glob("*.png")]:
-        old.unlink()
+    def fmt(v):
+        return " ".join(f"{x:.6g}" for x in v)
+
+    def inertial(p):
+        i = np.array(p["inertia"])
+        # Thin skin tiles are nearly flat plates, where A + B = C exactly; numerical
+        # error can tip that below C, which MuJoCo rejects. Lift the smallest moment.
+        values, axes = np.linalg.eigh(i)
+        values[0] = max(values[0], values[2] - values[1] + 0.005 * values[2])
+        i = axes @ np.diag(values) @ axes.T
+        values = [i[0, 0], i[1, 1], i[2, 2], i[0, 1], i[0, 2], i[1, 2]]
+        return (f'<inertial pos="0 0 0" mass="{p["mass"]:.6g}" fullinertia="'
+                f'{" ".join(f"{x:.9g}" for x in values)}" />')
+
+    def hull_mesh(name, points, origin):
+        pts = np.round(np.asarray(points) - origin, 7)
+        return f'    <mesh name="{name}" class="{NAME}" vertex="{fmt(pts.ravel())}" />'
+
+    assets, bodies, equality = [], [], []
+    peel = {"format": 2, "bits": {"world": BIT_WORLD, "skin": BIT_SKIN, "pit": BIT_PIT, "flesh": BIT_PIECES},
+            "slabBounds": slabs.tolist(), "sectorAngles": sector_edges.tolist(),
+            "flesh": [], "fleshWelds": [], "tiles": [], "links": []}
+
+    # ----- flesh chunks: visual meshes cut with booleans, collision from a point grid
     ramp = flesh_ramp(np.linspace(0, 1, 256))
     write_png(mesh_dir / f"{NAME}_flesh.png", np.repeat(ramp[None] * 255 + 0.5, 4, axis=0))
 
     def shade(verts):
         return flesh_shade(verts, fruit, parts["pit"])
 
-    def mesh_entry(name, obj, offset=(0, 0, 0), ratio=1.0, extra=""):
-        # MuJoCo copies are decimated; masses come from the full-resolution meshes.
-        write_stl(obj, mesh_dir / f"{name}.stl", offset, ratio)
-        return f'    <mesh name="{name}" class="{NAME}" file="{name}.stl"{extra} />'
-
-    assets, bodies, equality, peel = [], [], [], {"tiles": [], "constraints": {}, "skinJoins": []}
-
-    def fmt(v):
-        return " ".join(f"{x:.6g}" for x in v)
-
-    def inertial(p, origin):
-        i = np.array(p["inertia"])
-        # Thin skin slivers are nearly flat plates, where A + B = C exactly; numerical
-        # error can tip that below C, which MuJoCo rejects. Lift the smallest moment.
-        values, axes = np.linalg.eigh(i)
-        values[0] = max(values[0], values[2] - values[1] + 0.005 * values[2])
-        i = axes @ np.diag(values) @ axes.T
-        com = np.array(p["com"]) - np.asarray(origin)
-        values = [i[0, 0], i[1, 1], i[2, 2], i[0, 1], i[0, 2], i[1, 2]]
-        return (f'<inertial pos="{fmt(com)}" mass="{p["mass"]:.6g}" fullinertia="'
-                f'{" ".join(f"{x:.9g}" for x in values)}" />')
-
+    centre, radius_of_pit = pit_radius(parts["pit"])
+    pit_points = np.array([v.co for v in parts["pit"].data.vertices])
+    cells = flesh_collision_points(fruit, slabs, centre, radius_of_pit)
+    planes = [((0.0, 0.0, 1.0), float(z)) for z in slabs[1:-1]]
+    planes += [((-math.sin(a), math.cos(a), 0.0), 0.0) for a in sector_edges[:-1]]
+    chunks = {}
     n_pieces = 0
-    for side in ("left", "right"):
-        planes = [(0, 0.0)] + [(2, float(z)) for z in cuts[1:-1]]
-        for k, name in enumerate(flesh_names[side]):
-            z_hi, z_lo = cuts[k], cuts[k + 1]
-            reach = fruit["width"] * 0.75
-            cutter = grid_box("slice", (-reach, -reach, z_lo), (reach, reach, z_hi))
-            visual = intersect_copy(parts[f"flesh_{side}"], cutter, name)
-            bpy.data.objects.remove(cutter)
-            write_obj(visual, mesh_dir / f"{name}.obj", shade, planes)
-            assets.append(f'    <mesh name="{name}" class="{NAME}" file="{name}.obj" />')
-            body = [f'    <body name="{name}">', f'      <freejoint name="{name}_free" />',
-                    f'      {inertial(mass_properties(visual, DENSITY["flesh"]), (0, 0, 0))}',
-                    f'      <geom name="{name}_visual" class="flesh_visual" mesh="{name}" />']
+    reach = fruit["width"] * 0.75
+    for k, (z_hi, z_lo) in enumerate(zip(slabs[:-1], slabs[1:])):
+        box_lo = z_lo - (0.01 if k == len(slabs) - 2 else 0)
+        box_hi = z_hi + (0.01 if k == 0 else 0)
+        cutter = grid_box("slab", (-reach, -reach, box_lo), (reach, reach, box_hi))
+        slab = intersect_copy(flesh_solid, cutter, f"slab_{k}")
+        bpy.data.objects.remove(cutter)
+        for q in range(FLESH_SECTORS):
+            name = f"{NAME}_flesh_{k:02d}_{q:02d}"
+            wedge = grid_wedge("wedge", sector_edges[q], sector_edges[q + 1], box_lo - 0.002, box_hi + 0.002)
+            visual = intersect_copy(slab, wedge, name)
+            bpy.data.objects.remove(wedge)
+            if visual is None:
+                raise RuntimeError(f"Empty flesh chunk {name}")
+            p = mass_properties(visual, DENSITY["flesh"])
+            origin = np.array(p["com"])
+            write_obj(visual, mesh_dir / f"{name}.obj", shade, planes, origin)
             bpy.data.objects.remove(visual)
-            cutter = box_object("slab", (-0.2, -0.2, z_lo + SLICE_COLLISION_GAP / 2),
-                                (0.2, 0.2, z_hi - SLICE_COLLISION_GAP / 2))
-            solid = intersect_copy(collision_halves[side], cutter, f"{name}_collision")
-            bpy.data.objects.remove(cutter)
-            bit = BIT_FLESH[side, k % 2]
-            for piece in flesh_pieces(solid, side, apex):
-                assets.append(mesh_entry(piece.name, piece))
-                body.append(f'      <geom name="{piece.name}" class="flesh_collision" mesh="{piece.name}" '
-                            f'contype="{bit}" conaffinity="{BIT_WORLD | BIT_FLESH_ALL & ~bit}" />')
-                bpy.data.objects.remove(piece)
-                n_pieces += 1
-            bpy.data.objects.remove(solid)
-            bodies += body + ["    </body>"]
-    for half in collision_halves.values():
-        bpy.data.objects.remove(half)
+            assets.append(f'    <mesh name="{name}" class="{NAME}" file="{name}.obj" />')
+            body = [f'    <body name="{name}" pos="{fmt(origin)}">', f'      <freejoint name="{name}_free" />',
+                    f"      {inertial(p)}", f'      <geom name="{name}_visual" class="flesh_visual" mesh="{name}" />']
+            geoms = []
+            for verts in hull_pieces(cells[k, q], centre, pit_points):
+                geoms.append(f"{name}_c{len(geoms)}")
+                assets.append(hull_mesh(geoms[-1], farthest_points(verts, HULL_POINTS), origin))
+                body.append(f'      <geom name="{geoms[-1]}" class="flesh_collision" mesh="{geoms[-1]}" />')
+            n_pieces += len(geoms)
+            chunks[k, q] = {"name": name, "origin": origin, "lines": body}
+            peel["flesh"].append({"body": name, "slab": k, "sector": q,
+                                  "side": "right" if q < FLESH_SECTORS // 2 else "left",
+                                  "position": origin.tolist(), "geoms": geoms, "massKg": p["mass"]})
+        bpy.data.objects.remove(slab)
 
+    def weld(cls, name, body1, body2, anchor, active=True):
+        a = np.asarray(anchor) - chunk_or_tile_origin[body2]
+        state = "" if active else ' active="false"'
+        equality.append(f'    <weld class="{cls}" name="{name}" body1="{body1}" body2="{body2}" '
+                        f'anchor="{fmt(a)}"{state} />')
+
+    chunk_or_tile_origin = {c["name"]: c["origin"] for c in chunks.values()}
+    n_slabs = len(slabs) - 1
+    for k in range(n_slabs):
+        for q in range(FLESH_SECTORS):
+            a = chunks[k, q]["name"]
+            z_mid = (slabs[k] + slabs[k + 1]) / 2
+            phi = sector_edges[q + 1]
+            r = 0.5 * surface_radius(fruit, phi, z_mid, th)
+            neighbours = [(chunks[k, (q + 1) % FLESH_SECTORS]["name"], (r * math.cos(phi), r * math.sin(phi), z_mid))]
+            if k + 1 < n_slabs:
+                phi = (sector_edges[q] + sector_edges[q + 1]) / 2
+                r = 0.5 * surface_radius(fruit, phi, slabs[k + 1], th)
+                neighbours.append((chunks[k + 1, q]["name"], (r * math.cos(phi), r * math.sin(phi), slabs[k + 1])))
+            for b, anchor in neighbours:
+                name = f"{NAME}_flesh_weld_{len(peel['fleshWelds'])}"
+                weld(f"{NAME}_flesh", name, a, b, anchor)
+                peel["fleshWelds"].append({"equality": name, "bodies": [a, b]})
+
+    # ----- the pit, welded into the chunk around its centre (after the chunks, which are
+    # closed with the shells of their skin tiles below)
     name = f"{NAME}_pit"
-    assets.append(mesh_entry(name, parts["pit"], ratio=0.3, extra=' maxhullvert="64"'))
-    bodies += [f'    <body name="{name}">', f'      <freejoint name="{name}_free" />',
-               f'      {inertial(props["pit"], (0, 0, 0))}',
+    pit_com = np.array(props["pit"]["com"])
+    write_stl(parts["pit"], mesh_dir / f"{name}.stl", pit_com, 0.3)
+    assets.append(f'    <mesh name="{name}" class="{NAME}" file="{name}.stl" maxhullvert="64" />')
+    bodies += [f'    <body name="{name}" pos="{fmt(pit_com)}">', f'      <freejoint name="{name}_free" />',
+               f'      {inertial(props["pit"])}',
                f'      <geom name="{name}" class="pit" mesh="{name}" />', "    </body>"]
+    pit_centre = pit_matrix(fruit, pit) @ Vector((0, 0, pit["length"] / 2))
+    pit_side = "left" if pit_centre.x < 0 else "right"
+    seat_angle = math.atan2(pit_centre.y, pit_centre.x) if math.hypot(pit_centre.x, pit_centre.y) > 1e-4 \
+        else (math.pi if pit_side == "left" else 0.0)
+    seat = chunks[slab_of(pit_centre.z), int(sector_of(seat_angle))]["name"]
+    chunk_or_tile_origin[name] = pit_com
+    weld(NAME, f"{NAME}_pit_seat", name, seat, pit_com)
+    peel["pit"] = {"equality": f"{NAME}_pit_seat", "body": name, "flesh": seat, "side": pit_side,
+                   "position": pit_com.tolist(), "geoms": [name]}
 
-    cut_welds, slice_welds = [], []
-    for k in range(SLICES_PER_HALF):
-        left, right = flesh_names["left"][k], flesh_names["right"][k]
-        cut_welds.append(f"{NAME}_cut_{k}")
-        equality.append(f'    <weld class="{NAME}" name="{cut_welds[-1]}" body1="{left}" body2="{right}" />')
-    for side in ("left", "right"):
-        for k in range(SLICES_PER_HALF - 1):
-            pair = flesh_names[side][k:k + 2]
-            slice_welds.append({"equality": f"{NAME}_slice_{side}_{k}", "side": side, "slice": k,
-                                "bodies": pair})
-            equality.append(f'    <weld class="{NAME}" name="{NAME}_slice_{side}_{k}" '
-                            f'body1="{pair[0]}" body2="{pair[1]}" />')
-    equality.append(f'    <weld class="{NAME}" name="{NAME}_pit_seat" body1="{NAME}_pit" body2="{pit_flesh}" />')
-    peel["flesh"] = flesh_names
-    peel["constraints"] = {
-        "cut": {"equalities": cut_welds},
-        "slices": slice_welds,
-        "pit": {"equality": f"{NAME}_pit_seat", "body": f"{NAME}_pit", "flesh": pit_flesh,
-                "side": pit_side},
-    }
+    # ----- skin tiles, built from the skin's surfaces
+    grid, tile_bodies = {}, []
+    tile_mass = 0.0
+    for i, (z_lo, z_hi, n) in enumerate(rows):
+        edges = column_angles(n)
+        z_mid = float(np.interp(np.interp([z_lo, z_hi], *outline).mean(), outline[1], outline[0]))
+        for j in range(n):
+            t0, t1 = float(edges[j]), float(edges[j + 1])
+            name = f"{NAME}_skin_{i:02d}_{j:02d}"
+            verts, normals, tris = tile_mesh(fruit, t0, t1, z_lo, z_hi, outline)
+            p = mesh_mass(verts, tris, DENSITY["skin"])
+            if p["volume"] <= 0:
+                raise RuntimeError(f"{name} is turned inside out")
+            tile_mass += p["mass"]
+            origin = np.array(p["com"])
+            write_obj_arrays(mesh_dir / f"{name}.obj", verts - origin, normals, tris, title=name)
+            T, Z = np.meshgrid([t0, (t0 + t1) / 2, t1], [z_lo, z_mid, z_hi], indexing="ij")
+            hull = np.vstack([fruit_surface(fruit, T, Z, 0.0, "mean").reshape(-1, 3),
+                              fruit_surface(fruit, T, Z, th).reshape(-1, 3)])
+            hull = np.unique(np.round(hull, 7), axis=0)
+            assets.append(f'    <mesh name="{name}" class="{NAME}" file="{name}.obj" />')
+            assets.append(hull_mesh(f"{name}_collision", hull, origin))
+            theta_mid = (t0 + t1) / 2
+            seat = chunks[slab_of(z_mid), int(sector_of(theta_mid))]
+            flesh = seat["name"]
+            # While the tile is on, the fruit collides through this copy of it on the flesh: the
+            # flesh chunk is much heavier than the tile, so contacts stay firm.
+            seat["lines"].append(f'      <geom name="{name}_shell" class="skin" mesh="{name}_collision" '
+                                 f'pos="{fmt(origin - seat["origin"])}" />')
+            tile_bodies += [f'    <body name="{name}" pos="{fmt(origin)}">', f'      <freejoint name="{name}_free" />',
+                            f"      {inertial(p)}",
+                            f'      <geom name="{name}_visual" class="skin_visual" mesh="{name}" />',
+                            f'      <geom name="{name}" class="skin_peeled" mesh="{name}_collision" />', "    </body>"]
+            chunk_or_tile_origin[name] = origin
+            weld(f"{NAME}_attach", f"{name}_attach", name, flesh, origin)
+            probes = mid_skin(np.array([theta_mid, theta_mid, t0, t1]), np.array([z_lo, z_hi, z_mid, z_mid]))
+            normal = surface_normals(fruit, theta_mid, z_mid)
+            grid[i, j] = (name, t0, t1)
+            peel["tiles"].append({"body": name, "geom": name, "shell": f"{name}_shell", "visual": f"{name}_visual",
+                                  "equality": f"{name}_attach", "flesh": flesh, "row": i, "column": j,
+                                  "position": origin.tolist(), "probes": probes.round(7).tolist(),
+                                  "normal": normal.round(6).tolist(), "massKg": p["mass"]})
 
-    for side in ("left", "right"):
-        for s in range(STRIPS_PER_HALF):
-            strip = [t for t in tiles if t["side"] == side and t["strip"] == s]
-            depth, previous, bones = 0, None, []
-            for t in strip:
-                obj = t["obj"]
-                p = mass_properties(obj, DENSITY["skin"])
-                origin = np.array(t["hinge"]) if previous is not None else np.array(p["com"])
-                # Tiles only collide (by their convex hull); the strip's skin is what is seen.
-                hull = convex_object(obj.name + "_hull", [v.co for v in obj.data.vertices])
-                assets.append(mesh_entry(obj.name, hull, origin))
-                bpy.data.objects.remove(hull)
-                bones.append((obj.name, origin))
-                pos = np.array(origin) - (0 if previous is None else previous)
-                indent = "    " + "  " * depth
-                bodies.append(f'{indent}<body name="{obj.name}" pos="{fmt(pos)}">')
-                if previous is None:
-                    bodies.append(f'{indent}  <freejoint name="{obj.name}_free" />')
-                else:
-                    bodies.append(f'{indent}  <joint name="{obj.name}_bend" class="peel" '
-                                  f'axis="{fmt(t["axis"])}" />')
-                    bodies.append(f'{indent}  <joint name="{obj.name}_twist" class="peel_twist" '
-                                  f'axis="{fmt(t["twist_axis"])}" />')
-                    if t["tile"] % TILES_PER_SLICE == 0:
-                        # The strip crosses into the next flesh slice here. Locked joints let
-                        # this tile move freely from the last one once the slice is cut off.
-                        roll = np.cross(t["axis"], t["twist_axis"])
-                        for joint, kind, axis in (("x", "slide", (1, 0, 0)), ("y", "slide", (0, 1, 0)),
-                                                  ("z", "slide", (0, 0, 1)), ("roll", "hinge", roll)):
-                            joint_name = f"{obj.name}_cut_{joint}"
-                            bodies.append(f'{indent}  <joint name="{joint_name}" class="skin_cut" '
-                                          f'type="{kind}" axis="{fmt(axis)}" />')
-                            equality.append(f'    <joint class="{NAME}" name="{joint_name}_lock" joint1="{joint_name}" />')
-                            peel["skinJoins"].append({"equality": f"{joint_name}_lock", "side": side,
-                                                      "slice": t["tile"] // TILES_PER_SLICE - 1})
-                bodies.append(f'{indent}  {inertial(p, origin)}')
-                # Attached, a tile meets only the flesh of its own half: at the stem and
-                # base the tips of both halves meet, and the other half would catch them.
-                own_flesh = BIT_FLESH[side, 0] | BIT_FLESH[side, 1]
-                bodies.append(f'{indent}  <geom name="{obj.name}" class="skin" mesh="{obj.name}" '
-                              f'conaffinity="{BIT_WORLD | own_flesh}" />')
-                flesh = flesh_names[side][t["tile"] // TILES_PER_SLICE]
-                anchor = np.array(p["com"]) - np.array(origin)
-                # Every tile, the strip's free root at the stem too, is held at its centre of
-                # mass: a weld on the root would have to take the twist of the whole strip.
-                equality.append(f'    <connect class="{NAME}" name="{obj.name}_attach" body1="{obj.name}" '
-                                f'body2="{flesh}" anchor="{fmt(anchor)}" />')
-                peel["tiles"].append({"body": obj.name, "geom": obj.name, "equality": f"{obj.name}_attach",
-                                      "flesh": flesh, "strip": f"{side}_s{s}", "index": t["tile"],
-                                      "normal": t["normal"], "massKg": p["mass"]})
-                previous = np.array(origin)
-                depth += 1
-            for d in range(depth - 1, -1, -1):
-                bodies.append("    " + "  " * d + "</body>")
-            # One skin per slice: a skin is one surface, which would stretch across the gap
-            # when the slices are pulled apart.
-            for k in range(SLICES_PER_HALF):
-                segment = strips[side, s, k]
-                first = k * TILES_PER_SLICE
-                write_skin(segment, mesh_dir / f"{segment.name}.skn", bones[first:first + TILES_PER_SLICE],
-                           lambda z, first=first: tile_coordinate(z) - first, 1.0)
-                skins.append(f'    <skin name="{segment.name}" file="{segment.name}.skn" '
-                             f'rgba="{{skin_rgba}}" group="2" />')
+    # ----- links between neighbouring tiles, switched on once one of them is peeled: a
+    # point connection at each end of their shared edge, which makes a hinge along it
+    def link(kind, a, b, ends):
+        ends = np.asarray(ends)
+        name = f"{NAME}_link_{len(peel['links'])}"
+        for end, point in enumerate(ends):
+            anchor = point - chunk_or_tile_origin[a]  # connect anchors are in body1's frame
+            equality.append(f'    <connect class="{NAME}_link" name="{name}_{end}" body1="{a}" body2="{b}" '
+                            f'anchor="{fmt(anchor)}" active="false" />')
+        peel["links"].append({"equalities": [f"{name}_0", f"{name}_1"], "tiles": [a, b], "kind": kind,
+                              "toughness": round(float(TOUGHNESS[kind] * rng.uniform(0.75, 1.25)), 3),
+                              "ends": ends.round(7).tolist()})
 
+    for i, (z_lo, z_hi, n) in enumerate(rows):
+        for j in range(n):
+            a, t0, t1 = grid[i, j]
+            b = grid[i, (j + 1) % n][0]
+            link("across", a, b, mid_skin(np.array([t1, t1]), np.array([z_lo, z_hi])))
+            if i + 1 < len(rows):
+                below = rows[i + 1]
+                for jj in range(below[2]):
+                    c, u0, u1 = grid[i + 1, jj]
+                    lo, hi = max(t0, u0), min(t1, u1)
+                    if hi - lo > 1e-9:
+                        link("along", a, c, mid_skin(np.array([lo, hi]), np.array([z_lo, z_lo])))
+
+    # Chunks first, then the tiles: MuJoCo factorises from the last degree of freedom back,
+    # and a tile, coupled to its chunk only, is cheap to eliminate first.
+    chunk_bodies = [line for c in chunks.values() for line in c["lines"] + ["    </body>"]]
+    bodies = chunk_bodies + bodies + tile_bodies
     skin_rgba, flesh_rgba, pit_rgba = "0.16 0.24 0.09 1", "0.78 0.82 0.36 1", "0.45 0.27 0.15 1"
+    fruit_bits = BIT_PIECES[0]
     xml = f"""<mujoco model="{NAME}">
   <!-- Generated by scripts/generate_avocado.py (seed {params["seed"]}); edit the generator, not this file.
        Peeling, cutting and pitting are driven by produce_peeling.py in this folder. -->
   <compiler angle="radian" meshdir="assets/mujoco" texturedir="assets/mujoco" inertiafromgeom="false" />
-  <option timestep="0.002" integrator="implicitfast" />
+  <!-- Elliptic friction cones with a high impedance ratio keep a held fruit from creeping out of
+       a gripper. A scene the fruit is attached to keeps its own options: set them there too. -->
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" />
   <default>
     <default class="{NAME}">
-      <mesh maxhullvert="16" />
+      <mesh maxhullvert="{HULL_POINTS}" />
+      <!-- Stiff welds and contacts (impedance close to 1): the parts are light, and MuJoCo's
+           soft constraints give way in proportion to the force over the mass. A high solmix
+           makes the fruit's contact parameters win over the defaults of whatever it touches. -->
+      <equality solref="0.004 1" solimp="0.99 0.999 0.001" />
+      <default class="{NAME}_attach">
+        <equality solref="0.004 1" solimp="0.99 0.999 0.001" />
+      </default>
+      <default class="{NAME}_flesh">
+        <equality solref="0.004 1" solimp="0.99 0.999 0.001" />
+      </default>
+      <default class="{NAME}_link">
+        <equality solref="0.004 1" solimp="0.99 0.999 0.001" />
+      </default>
       <default class="skin">
-        <!-- Stiff contacts: light tiles otherwise get pressed into the flesh by their hinges. -->
-        <geom type="mesh" solref="0.004 1" solimp="0.95 0.99 0.0005" contype="{BIT_SKIN}" conaffinity="{BIT_WORLD | BIT_FLESH_ALL}" group="3" friction="0.8 0.01 0.001"
-              rgba="{skin_rgba}" />
+        <!-- A tile's collision shape on the flesh, while the tile is on. -->
+        <geom type="mesh" contype="{BIT_SKIN}" conaffinity="{BIT_WORLD | BIT_FLESH_ALL & ~fruit_bits}" group="3"
+              solref="0.004 1" solimp="0.99 0.999 0.0005" solmix="1000" friction="0.8 0.01 0.001" rgba="{skin_rgba}" />
+        <default class="skin_peeled">
+          <!-- The tile's own collision shape, switched on when it comes off. Soft: a 0.05 g
+               flake caught between stiff contacts would make the simulation unstable. -->
+          <geom contype="0" conaffinity="0" solref="0.01 1" solimp="0.9 0.95 0.001" solmix="1000000" />
+        </default>
       </default>
-      <default class="peel">
-        <joint type="hinge" stiffness="0.003" damping="0.00005" armature="0.00000002" />
+      <default class="skin_visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" material="{NAME}_skin" />
       </default>
-      <default class="skin_cut">
-        <joint armature="0.00000002" />
-      </default>
-      <default class="peel_twist">
-        <joint type="hinge" stiffness="0.012" damping="0.00005" armature="0.00000002" />
-      </default>
-      <equality solref="0.004 1" />
       <default class="flesh_visual">
         <geom type="mesh" contype="0" conaffinity="0" group="2" material="{NAME}_flesh" />
       </default>
       <default class="flesh_collision">
-        <geom type="mesh" solref="0.004 1" solimp="0.95 0.99 0.0005" group="3" friction="0.4 0.01 0.001" rgba="{flesh_rgba[:-1]}0.4" />
+        <geom type="mesh" contype="{fruit_bits}" conaffinity="{BIT_WORLD | BIT_PIT | BIT_FLESH_ALL & ~fruit_bits}" group="3"
+              solref="0.004 1" solimp="0.99 0.999 0.0005" solmix="1000" friction="0.4 0.01 0.001" rgba="{flesh_rgba[:-1]}0.4" />
       </default>
       <default class="pit">
-        <!-- The pit collides with the flesh even in its seat: the flesh's collision cavity
-             leaves it {PIT_CLEARANCE * 1000:g} mm of room. -->
+        <!-- The pit collides with the flesh even in its seat: the flesh's collision pieces
+             leave it {PIT_CLEARANCE * 1000:g} mm of room. -->
         <geom type="mesh" contype="{BIT_PIT}" conaffinity="{BIT_WORLD | BIT_FLESH_ALL}" group="2" friction="0.3 0.01 0.001"
+              solref="0.004 1" solimp="0.99 0.999 0.0005" solmix="1000"
               rgba="{pit_rgba}" />
       </default>
     </default>
@@ -1037,6 +1147,7 @@ def export_mujoco(parts, shell, params, props, out):
   <asset>
     <texture name="{NAME}_flesh" type="2d" file="{NAME}_flesh.png" />
     <material name="{NAME}_flesh" texture="{NAME}_flesh" specular="0.25" shininess="0.35" />
+    <material name="{NAME}_skin" rgba="{skin_rgba}" specular="0.3" shininess="0.5" />
 {chr(10).join(assets)}
   </asset>
   <worldbody>
@@ -1047,20 +1158,11 @@ def export_mujoco(parts, shell, params, props, out):
   <equality>
 {chr(10).join(equality)}
   </equality>
-  <!-- What is seen of the skin: one surface per strip that bends with its tiles. -->
-  <deformable>
-{chr(10).join(skins).replace("{skin_rgba}", skin_rgba)}
-  </deformable>
 </mujoco>
 """
     (out / "model.xml").write_text(xml, encoding="utf-8")
-    peel["releaseCollision"] = {"skin": BIT_WORLD | BIT_FLESH_ALL, "pit": BIT_WORLD | BIT_FLESH_ALL}
-    (out / "mujoco_peel.json").write_text(json.dumps(peel, indent=1) + "\n", encoding="utf-8")
-    for t in tiles:
-        bpy.data.objects.remove(t["obj"])
-    for strip in strips.values():
-        bpy.data.objects.remove(strip)
-    return len(tiles), n_pieces
+    (out / "mujoco_peel.json").write_text(json.dumps(peel, separators=(",", ":")) + "\n", encoding="utf-8")
+    return len(peel["tiles"]), len(peel["links"]), len(chunks), n_pieces, tile_mass
 
 
 # ------------------------------------------------------------ pose and render
@@ -1166,7 +1268,7 @@ def main(argv):
 
     params = sample_parameters(args.seed)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    parts, shell = build(params)
+    parts, flesh_solid = build(params)
     out = args.out.resolve()
     (out / "assets").mkdir(parents=True, exist_ok=True)
 
@@ -1175,8 +1277,8 @@ def main(argv):
         props[key] = mass_properties(obj, DENSITY[key.split("_")[0]])
         export_glb(obj, out / "assets" / f"{NAME}_{key}.glb")
     write_urdf(out / "model.urdf", props)
-    n_tiles, n_pieces = export_mujoco(parts, shell, params, props, out)
-    bpy.data.objects.remove(shell)
+    n_tiles, n_links, n_chunks, n_pieces, skin_mass = export_mujoco(parts, flesh_solid, params, props, out)
+    bpy.data.objects.remove(flesh_solid)
     shutil.copy(Path(__file__).with_name("produce_peeling.py"), out / "produce_peeling.py")
 
     poses = open_pose(parts, params)
@@ -1207,7 +1309,8 @@ def main(argv):
         "noticeFile": "NOTICE.md",
     }
     (out / "metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-    print(f"MuJoCo: {n_tiles} skin tiles, {n_pieces} flesh collision pieces")
+    print(f"MuJoCo: {n_tiles} skin tiles ({skin_mass * 1000:.1f} g), {n_links} links between them, "
+          f"{n_chunks} flesh chunks with {n_pieces} collision pieces")
     print(f"avocado seed {args.seed}: {total * 1000:.0f} g, pit "
           f"{params['pit']['width'] * 1000:.1f} x {params['pit']['length'] * 1000:.1f} mm -> {out}")
 

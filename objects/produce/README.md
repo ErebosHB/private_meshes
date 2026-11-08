@@ -7,7 +7,7 @@ specimen, because no two fruits are alike.
 
 | Directory | Model | Parts | Generator |
 | --- | --- | --- | --- |
-| [`avocado`](avocado/README.md) | Hass-type avocado, halved along its long axis; in MuJoCo the skin peels off and the flesh cuts into slices | skin halves (MuJoCo: 320 peelable tiles), flesh halves (MuJoCo: 8 slices), pit | [`scripts/generate_avocado.py`](../../scripts/generate_avocado.py) |
+| [`avocado`](avocado/README.md) | Hass-type avocado, halved along its long axis; in MuJoCo the skin peels off wherever it is pulled and the flesh cuts apart anywhere | skin halves (MuJoCo: 708 tiles), flesh halves (MuJoCo: 168 chunks), pit | [`scripts/generate_avocado.py`](../../scripts/generate_avocado.py) |
 
 Copy a complete model folder to reuse it. `model.urdf` refers only to its own
 `assets/*.glb`, and `model.xml` (MuJoCo) only to its own `assets/mujoco/`.

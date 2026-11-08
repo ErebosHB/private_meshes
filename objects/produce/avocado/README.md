@@ -3,13 +3,14 @@
 Hass-type avocado built from its anatomy: pebbled skin, flesh and a loose pit.
 Skin and flesh are each split in two halves along the long axis, the way an
 avocado is cut around its pit, so a robot can open the fruit, lift out the pit
-and scoop the flesh as separate steps. In MuJoCo the skin can also be peeled off
-and the flesh cut into slices.
+and scoop the flesh as separate steps. In MuJoCo the skin peels off wherever it is
+pulled, and the flesh can be cut anywhere along the fruit and lengthwise through
+its axis.
 
 | Loader | File | Skin | Flesh |
 | --- | --- | --- | --- |
 | URDF (e.g. `semantic_digital_twin`) | `model.urdf` | two rigid halves | two rigid halves |
-| MuJoCo | `model.xml` | 16 strips of 20 tiles that tear off when pulled | 2 × 4 slices that can be cut apart |
+| MuJoCo | `model.xml` | 708 tiles that peel off wherever they are pulled | 168 chunks that a knife plane cuts apart |
 
 Original model by Yannick Schröder, generated procedurally by
 [`scripts/generate_avocado.py`](../../../scripts/generate_avocado.py). The files
@@ -47,40 +48,51 @@ convex shapes.
 `model.blend` shows the whole fruit at frame 1, the opened halves at frame 60 and
 the whole fruit again at frame 120.
 
-## Peeling, cutting, pitting and slicing in MuJoCo
+## Handling, peeling, cutting and pitting in MuJoCo
 
-| Peeling a strip | Cut, upper half set aside | Pit removed, stem slice cut off |
-| --- | --- | --- |
-| ![Skin strip peeled back](renders/mujoco_peel.webp) | ![Halves with the pit](renders/mujoco_cut.webp) | ![Pitted and sliced half](renders/mujoco_sliced.webp) |
+| Gripped and lifted | Peeling a strip | Halved, pit in place | Pit removed, slice cut off |
+| --- | --- | --- | --- |
+| ![Avocado lifted by a parallel gripper](renders/mujoco_grasp.webp) | ![Skin strip peeled back](renders/mujoco_peel.webp) | ![Halves with the pit](renders/mujoco_cut.webp) | ![Pitted and sliced half](renders/mujoco_sliced.webp) |
 
-`model.xml` splits the skin into 16 strips from stem to base (8 per half),
-each of 20 tiles. Neighbouring tiles of a strip are linked by two springy
-hinges, one bending the strip away from the fruit and one twisting it, so a
-peeled strip curls and turns. The tiles are only used for collision and are hidden
-(geom group 3). What you see is one continuous MuJoCo skin per strip
-(`assets/mujoco/*.skn`): each of its vertices follows the two nearest tiles,
-blended along the strip, so a strip comes off as one smooth curve with no visible
-tiles. Each tile is held to its flesh slice by an equality
-constraint at its centre of mass. MuJoCo has no breakable constraints, so
-[`produce_peeling.py`](produce_peeling.py) releases a tile once it stays pulled
-1.5 mm off its seat or dragged 3 mm along it for 5 steps in a row; a momentary
-jolt passed through the constraints tears nothing. Pull a tile and the load passes
-through the hinge to its neighbour, so the strip tears off tile by tile while
-the other strips stay on. A distance is used rather than a force because
-MuJoCo scales constraint forces with body mass: a 0.2 g tile never reaches a
-newton-sized force. Pressing on the skin, or the fruit resting on it, never
-releases a tile.
+In `model.xml` every part is a free body, and equality constraints hold the parts
+together:
 
-Each flesh half is cut across its length into 4 slices of 5 tile rows each, every
-slice a body of its own. Welds hold neighbouring slices together and each slice
-to its partner across the halving cut. Where a skin strip crosses from one slice
-into the next, its tile has three slide joints and a roll hinge, locked by
-equality constraints. Slicing releases the welds and those locks together, so a
-slice comes away with its own piece of skin, as it would under a knife, and every
-skin strip is drawn as one MuJoCo skin per slice. The flesh is drawn with a
-texture that runs from pale yellow at the pit to dark green under the skin
-(`assets/mujoco/avocado_flesh.png`, mapped by the texture coordinates of the
-`*.obj` meshes), with sharp edges where the flesh was cut.
+- **Flesh**: 14 slabs across the long axis, each split into 12 wedges around it,
+  make 168 chunks. Each chunk is welded to its neighbours. The slab boundaries
+  are 7–8 mm apart in the middle of the fruit and closer toward the ends.
+- **Skin**: 32 rows from stem to base with 24 tiles each (12 in the rows near
+  the stem and the base) make 708 tiles, each welded to the chunk under it.
+  Every tile is a mesh of its own with pebbled outside, smooth inside and cut
+  sides. Together they look like one surface.
+- **Links**: neighbouring tiles are joined by a hinge along their shared edge (a
+  point connection at each end). A link switches on once one of its two tiles
+  has come off.
+- **Pit**: welded into its seat, and collides with the flesh all along.
+
+[`produce_peeling.py`](produce_peeling.py) switches these constraints, since
+MuJoCo has none that break. Call `Peeler.step()` after every `mj_step`:
+
+- **Peeling.** A tile comes off when its weld is loaded past the skin's hold on
+  the flesh for 5 steps in a row. That is when it is pulled outward at an edge
+  with more than 5 kPa times its area (about 0.2 N in the middle of the fruit),
+  or dragged along the flesh with more than 1 MPa times it. Grab any tile and
+  pull it out and back, and the peel starts there. Pressing on the skin, gripping
+  the fruit or setting it down never releases a tile.
+- **Tearing.** A link tears when its load exceeds 10 N/m times its edge length
+  and its toughness. Links between neighbouring columns have toughness 1, links
+  along a column 4, each varied by ±25 % per seed. The skin therefore holds
+  better along a column than across it, and a peel runs from stem to base in a
+  strip one or two tiles wide, as on a real avocado. A strip pulled flat along
+  the fruit, rather than peeled back, snaps instead.
+- **Cutting.** `cut(point, normal)` releases every flesh weld and skin link
+  between chunks on opposite sides of a knife plane. The cut lands on the slab
+  or wedge boundary nearest the plane, and the skin goes with the flesh it is
+  on. `slice(height)` cuts across the fruit at any height. `halve(angle)` cuts
+  lengthwise through the axis at any angle, landing on the nearest multiple of
+  30°; the default is x = 0, the cut the URDF halves are made with. Give
+  `body=` (any chunk, tile or the pit) to place the plane in the fruit frame as
+  that piece carries it, and to cut only that piece. `pieces()` lists the
+  separate pieces of flesh.
 
 ```python
 import mujoco
@@ -91,48 +103,90 @@ data = mujoco.MjData(model)
 peeler = Peeler(model, data, "objects/produce/avocado/mujoco_peel.json")
 while running:
     mujoco.mj_step(model, data)
-    peeler.step()      # releases tiles pulled off the flesh
-peeler.cut()           # the halves come apart
-peeler.remove_pit()    # the pit is free to leave its cavity
-peeler.slice("right")  # cut the right half into its 4 slices
-peeler.slice("left", 0)  # or cut only the stem slice off the left half
+    peeler.step()                      # peels tiles and tears links that are pulled
+peeler.halve()                         # the halves come apart
+peeler.remove_pit()                    # the pit is free to leave its cavity
+peeler.slice(0.04, body=peeler.pit_flesh)  # cut the pit half 40 mm above the base
+peeler.peeled_with("avocado_skin_19_19")   # the strip that came off with this tile
 ```
 
-`mujoco_peel.json` lists the slices of each half (`flesh`, stem to base), the
-welds between them (`constraints.slices`), the joint locks of the skin
-(`skinJoins`) and the half holding the pit (`constraints.pit.side`).
+The criteria are forces, not distances. In equilibrium a force is what the robot
+applies, whatever the masses of the parts. How far a part gives under a force,
+on the other hand, scales with force over mass in MuJoCo, and a tile weighs
+0.05 g. The force is read from the constraint force of the tile's weld or of the
+link. Friction on the skin counts toward dragging.
 
-Place the fruit in a scene with `MjSpec.attach` and no prefix. MuJoCo 3.x does
-not prefix the bodies a skin follows, so a prefixed fruit fails to compile there;
-its names already start with `avocado_`. If you do use a prefix with MuJoCo 4,
-pass the same `prefix` to `Peeler`. The fruit is made of free bodies (eight flesh
-slices, the pit, and the first tile of every strip), so attach it to a frame,
-not a body. [`scripts/avocado_mujoco_demo.py`](../../../scripts/avocado_mujoco_demo.py)
-does exactly that. It lays the fruit with the pit half down and holds the upper
-half. It peels the upper half's strip that faces up most, cuts the fruit and parts
-the halves along the cut. Then it lays the upper half on its cut face, lifts the
-pit out and cuts off and carries away the stem slice of the lower half. It checks
-every stage, including that no skin other than the pulled strip comes off.
-`tests/test_produce_mujoco.py` runs it whenever MuJoCo is installed.
+**Firm to the touch.** While a tile is on, the fruit collides through a copy of
+the tile's shape (`*_shell`) on the flesh chunk under it. A chunk weighs 20–40
+times as much as a tile, so contacts on the skin stay firm. The tile's own
+collision shape switches on when it comes off. Collision shapes follow the
+smooth skin, not its pebbles. Welds and contacts are stiff (time constant 4 ms,
+impedance 0.99–0.999), and `solmix="1000"` makes the fruit's contact parameters
+win over the defaults of whatever touches it. In the demo, two 50 g fingers
+squeezing with 10 N sink 0.24 mm into the skin and lift the fruit without a
+tile coming off. The previous version of this model, whose tiles hung on springy
+hinges, gave way 3 mm under the same kind of grip, and 12 mm at 20 N with
+MuJoCo's default friction cones.
 
-Contacts are set up so that attached parts don't collide with the flesh they sit on:
+**Grasping.** Use elliptic friction cones with `impratio="10"`, as `model.xml`
+does. With the default pyramidal cones a held fruit creeps out of the fingers.
+A scene the fruit is attached to keeps its own options, so set them there.
+Grab a tile with a dynamic body, such as a robot finger or the demo's 50 g hand
+that a soft weld drags after a mocap target. Do not weld a mocap body straight
+to a tile: a kinematic body and the tile's stiff links fight over a 0.05 g tile,
+and the simulation becomes unstable.
+
+**Peeled skin.** A peeled tile that still hangs on links gets an armature (2 g,
+2·10⁻⁸ kg m²) on its free joint: inertia without weight. Without it, a tile
+carrying a peel force of a few tenths of a newton is thrown far within one time
+step whenever a neighbouring link tears. The armature makes a hanging strip
+swing more slowly; how it hangs and every force stay the same. Tiles that have
+torn free lose it again, and collide softly.
+
+`mujoco_peel.json` lists the tiles (body, shell, weld, chunk, row and column),
+the links (their two connections, kind and toughness), the flesh chunks (slab,
+sector, side and collision pieces), the welds between chunks, the slab heights,
+the pit and the contact bits. The Peeler changes the model as the fruit comes
+apart: contact bits, and armature on peeled tiles. After `mj_resetData`, call
+`Peeler.reset()`.
+
+Place the fruit in a scene with `MjSpec.attach`, with any prefix, and pass the
+same `prefix` to `Peeler`. The fruit is made of free bodies, so attach it to a
+frame, not a body.
+[`scripts/avocado_mujoco_demo.py`](../../../scripts/avocado_mujoco_demo.py) does
+exactly that. It lays the fruit with the pit half down, grips it with a parallel
+gripper, lifts it 3 cm and sets it down. Then it grabs a random tile on top and
+peels a strip toward the stem or the base, halves the fruit and lays the upper
+half on its cut face. It lifts the pit out, slices the lower half at a random
+height and carries the stem-side piece away. `--seed` picks the tile, the
+direction and the height. The demo checks every stage, including that no skin
+comes off except with the peeled strip. `tests/test_produce_mujoco.py` runs it
+for two seeds whenever MuJoCo is installed, and checks cuts at random spots.
+
+Contacts are set up so that parts held together do not collide with each other:
 
 | Part | Collides with |
 | --- | --- |
-| Skin tiles | the world, robots (bit 1) and the flesh of their own half, so the peel front cannot sink into the fruit; once torn off, all flesh |
-| Flesh slices | the world, robots, the skin, the pit and the neighbouring slices and other half; collision is 90-odd nearly convex pieces around the pit cavity, inset 1.2 mm under the skin, with 0.3 mm gaps between welded pieces |
-| Pit | the world, robots and the flesh, all along; the flesh's collision cavity is cut from the pit grown by 1.5 mm, so the convex pieces leave it room in its seat but it cannot pass through the flesh |
+| Skin, while on (shells on the flesh) | the world, robots (bit 1) and other pieces of flesh |
+| Peeled tiles | the world, robots and all flesh |
+| Flesh chunks | the world, robots, the pit and other pieces of flesh; collision is 177 convex pieces, 0.5 mm under the skin, with 0.3 mm gaps between chunks |
+| Pit | the world, robots and the flesh, all along; the flesh's collision pieces keep 1.5 mm from it, so it has room in its seat but cannot pass through the flesh |
+
+Before any cut the whole fruit is one piece. Each cut gives every separate
+piece of flesh a contact bit of its own (24 are available; beyond that, pieces
+share bits and those do not collide with each other). MuJoCo filters contacts by
+the bits of whole bodies before it looks at single geoms, so the Peeler updates
+`body_contype` and `body_conaffinity` too.
 
 The model is tested with MuJoCo 3.11 and 4.0 at a 2 ms time step with the
-`implicitfast` integrator, which is what `model.xml` sets. With roughly 800
-degrees of freedom it simulates at about a third of real time on a desktop CPU;
-about half of each step is collision detection between the tiles and the
-flesh. Skin and flesh
-contacts are stiffer than MuJoCo's default; otherwise the hinges press the
-light tiles into the flesh. The MuJoCo meshes
-for the pit is a decimated copy (`assets/mujoco/*.stl`), and each tile collides as
-its convex hull. Masses and inertias come from the
-full-resolution meshes.
+`implicitfast` integrator. With about 5300 degrees of freedom it simulates at
+roughly a quarter of real time on a desktop CPU, about as fast as the previous
+version with 320 tiles. Most of each step is MuJoCo's constraint solver;
+`Peeler.step()` adds about 1 ms. Bodies are listed with the flesh before the skin
+on purpose: MuJoCo factorises from the last degree of freedom back, and a tile,
+coupled to its chunk only, is cheap to eliminate first. The pit's MuJoCo mesh is
+a decimated copy (`assets/mujoco/avocado_pit.stl`). Masses and inertias come
+from the full-resolution meshes.
 
 ## Random variants
 
@@ -142,8 +196,9 @@ No two avocados are alike, so every seed gives a different, reproducible fruit:
 blender -b --python scripts/generate_avocado.py -- --seed 7 --out /tmp/avocado_7
 ```
 
-Add `--no-render` to skip the two preview renders. With them a run takes about
-1.5 minutes, most of it cutting the MuJoCo skin tiles and flesh pieces.
+Add `--no-render` to skip the two preview renders. A run then takes about half a
+minute, most of it cutting the MuJoCo flesh chunks; with the renders, about a
+minute and a quarter.
 
 | What varies | Range |
 | --- | --- |
@@ -163,7 +218,8 @@ parameter, and each part's mass and volume.
 ## Not modelled
 
 Ripeness (skin colour and flesh softness), browning, the stem and the papery seed
-coat. Flesh does not deform, so scooping it needs your own model. The halving cut
-and the slices are pre-made along fixed planes, and skin only tears along the
-tile edges. The URDF supplies geometry and mass only; there, the skin halves are rigid
+coat. Flesh does not deform, so scooping it needs your own model. Cuts land on the
+boundaries between flesh chunks: a plane at a slant to the axis, or lengthwise
+off the axis, comes out as a staircase along them. Skin tears only along tile
+edges, and comes off only by peeling, not by shearing. The URDF supplies geometry and mass only; there, the skin halves are rigid
 and separating parts is up to the consuming application.
