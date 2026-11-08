@@ -1,0 +1,83 @@
+{
+  "object": "avocado",
+  "generator": "scripts/generate_avocado.py",
+  "seed": 0,
+  "rootLink": "avocado",
+  "units": "metres",
+  "upAxis": "Z",
+  "parameters": {
+    "seed": 0,
+    "fruit": {
+      "length": 0.11111054628812621,
+      "width": 0.06709545283528363,
+      "peak_shift": 0.5841143161661689,
+      "neck": 0.19401584754980378,
+      "skin_thickness": 0.0016090197770948869,
+      "irregularity": 0.018098682749008284,
+      "pebble_size": 0.0029837985890347725,
+      "pebble_depth": 0.0004909938178236783,
+      "noise_offset": [
+        -4.680609169528836,
+        16.676407891006235,
+        81.62257703906704
+      ]
+    },
+    "pit": {
+      "width": 0.037065615981443464,
+      "length": 0.04019956397431063,
+      "peak_shift": 0.938951051039306,
+      "flatten": 0.9618368996675332,
+      "lumpiness": 0.00876772194768542,
+      "centre_fraction": 0.43646193839523606,
+      "offset": [
+        0.0028967128562259184,
+        0.0018613034159795372
+      ],
+      "tilt_deg": [
+        6.434655207033323,
+        -3.037638890890678
+      ],
+      "spin_deg": 262.7394293736463,
+      "noise_offset": [
+        79.7676575935987,
+        36.79678638308826,
+        -5.571456909457325
+      ]
+    }
+  },
+  "parts": {
+    "skin_left": {
+      "link": "avocado_skin_left",
+      "mesh": "assets/avocado_skin_left.glb",
+      "massKg": 0.01758,
+      "volumeM3": 1.6738302292651497e-05
+    },
+    "flesh_left": {
+      "link": "avocado_flesh_left",
+      "mesh": "assets/avocado_flesh_left.glb",
+      "massKg": 0.09653,
+      "volumeM3": 0.00010055721941171214
+    },
+    "skin_right": {
+      "link": "avocado_skin_right",
+      "mesh": "assets/avocado_skin_right.glb",
+      "massKg": 0.01748,
+      "volumeM3": 1.6648549717501737e-05
+    },
+    "flesh_right": {
+      "link": "avocado_flesh_right",
+      "mesh": "assets/avocado_flesh_right.glb",
+      "massKg": 0.08994,
+      "volumeM3": 9.368811151944101e-05
+    },
+    "pit": {
+      "link": "avocado_pit",
+      "mesh": "assets/avocado_pit.glb",
+      "massKg": 0.03232,
+      "volumeM3": 2.81068842014065e-05
+    }
+  },
+  "totalMassKg": 0.25385,
+  "licenseFile": "LICENSE.txt",
+  "noticeFile": "NOTICE.md"
+}

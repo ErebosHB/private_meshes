@@ -28,6 +28,10 @@ Licensed under the BSD 3-Clause License, see [LICENSE.txt](LICENSE.txt) (SPDX: `
   `group` of each category in `collection.json` and the "Semantic annotations" section of
   `objects/articulated/README.md`. A `semantics.json` describes the model in its folder;
   the model itself stays with the copyright holder named in that folder's `NOTICE.md`.
+- The produce models: `objects/produce/`, `scripts/generate_avocado.py`,
+  `scripts/produce_peeling.py`, `scripts/avocado_mujoco_demo.py` and
+  `tests/test_produce_mujoco.py`. Each model
+  folder carries its own `LICENSE.txt` and names him in its `NOTICE.md` and `README.md`.
 
 ## Not covered
 
