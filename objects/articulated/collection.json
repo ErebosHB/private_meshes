@@ -79,7 +79,7 @@
    "group": "Material & Logistics",
    "blurb": "Pallet trucks, tipping skips and other equipment for moving loads around a warehouse.",
    "added": "2026-10-19",
-   "count": 3
+   "count": 6
   },
   {
    "key": "ladders-steps",
@@ -97,6 +97,14 @@
    "group": "Material & Logistics",
    "blurb": "Safety and chemical cabinets, sump pallets and depots for flammable or polluting substances.",
    "added": "2026-10-19",
+   "count": 4
+  },
+  {
+   "key": "robot-cell-equipment",
+   "code": "RC",
+   "title": "Robot Cell Equipment",
+   "blurb": "Robot portals, grippers, AMR top modules and process stations that automated cells are built from.",
+   "added": "2026-10-30",
    "count": 4
   }
  ],
@@ -16625,6 +16633,357 @@
    },
    "variant_of": null,
    "folder": "storage-shelving/157-mobile_tray_rack"
+  },
+  {
+   "slug": "palletised_carton_load",
+   "name": "Palletised Carton Load",
+   "desc": "Flat 1200 x 800 block pallet carrying three layers of taped 600 x 400 cartons, as stored in pallet racking.",
+   "size": [
+    0.8,
+    1.2,
+    1.043
+   ],
+   "joints": [],
+   "frames": [
+    {
+     "name": "palletised_carton_load_load_top_surface",
+     "link": "palletised_carton_load_body",
+     "purpose": "place_surface"
+    },
+    {
+     "name": "palletised_carton_load_stack_anchor",
+     "link": "palletised_carton_load_body",
+     "purpose": "wall_mount"
+    },
+    {
+     "name": "palletised_carton_load_front_fork_pocket_grip",
+     "link": "palletised_carton_load_body",
+     "purpose": "grasp"
+    },
+    {
+     "name": "palletised_carton_load_back_fork_pocket_grip",
+     "link": "palletised_carton_load_body",
+     "purpose": "grasp"
+    }
+   ],
+   "id": "163",
+   "category": "material-handling",
+   "added": "2026-10-22",
+   "fingerprint": {
+    "type": "palletised carton load",
+    "joints": {},
+    "size_m": [
+     0.8,
+     1.2,
+     1.043
+    ]
+   },
+   "variant_of": null,
+   "folder": "material-handling/163-palletised_carton_load"
+  },
+  {
+   "slug": "uvc_tote_chamber",
+   "name": "UV-C Tote Chamber with Sliding Lid",
+   "desc": "Top-loading UV-C chamber for one robot tote: a quartz shelf with corner guides, lamps below, beside and in the lid, and a lid that slides sideways onto two posts.",
+   "size": [
+    1.13,
+    0.64,
+    1.195
+   ],
+   "joints": [
+    {
+     "name": "uvc_tote_chamber_lid_joint",
+     "type": "prismatic",
+     "lower": 0.0,
+     "upper": 0.5,
+     "inspect": 0.5
+    }
+   ],
+   "frames": [
+    {
+     "name": "uvc_tote_chamber_tote_seat",
+     "link": "uvc_tote_chamber_body",
+     "purpose": "place_surface"
+    },
+    {
+     "name": "uvc_tote_chamber_chamber_volume",
+     "link": "uvc_tote_chamber_body",
+     "purpose": "container_volume"
+    },
+    {
+     "name": "uvc_tote_chamber_lid_grip",
+     "link": "uvc_tote_chamber_lid",
+     "purpose": "grasp"
+    },
+    {
+     "name": "uvc_tote_chamber_lid_closed_sensor",
+     "link": "uvc_tote_chamber_body",
+     "purpose": "control"
+    },
+    {
+     "name": "uvc_tote_chamber_wall_anchor",
+     "link": "uvc_tote_chamber_body",
+     "purpose": "wall_mount"
+    }
+   ],
+   "id": "164",
+   "category": "robot-cell-equipment",
+   "added": "2026-10-30",
+   "fingerprint": {
+    "type": "uv-c tote chamber",
+    "joints": {
+     "prismatic": 1
+    },
+    "size_m": [
+     1.13,
+     0.64,
+     1.195
+    ]
+   },
+   "variant_of": null,
+   "folder": "robot-cell-equipment/164-uvc_tote_chamber"
+  },
+  {
+   "slug": "overhead_robot_portal",
+   "name": "Overhead Robot Portal",
+   "desc": "Free-standing steel portal of two columns and a box-section beam with knee braces, a robot interface plate under the beam centre and a cable tray to one column.",
+   "size": [
+    4.2,
+    0.3,
+    2.445
+   ],
+   "joints": [],
+   "frames": [
+    {
+     "name": "overhead_robot_portal_robot_mount",
+     "link": "overhead_robot_portal_body",
+     "purpose": "tool_attachment"
+    },
+    {
+     "name": "overhead_robot_portal_left_floor_anchor",
+     "link": "overhead_robot_portal_body",
+     "purpose": "wall_mount"
+    },
+    {
+     "name": "overhead_robot_portal_right_floor_anchor",
+     "link": "overhead_robot_portal_body",
+     "purpose": "wall_mount"
+    }
+   ],
+   "id": "165",
+   "category": "robot-cell-equipment",
+   "added": "2026-10-30",
+   "fingerprint": {
+    "type": "overhead robot portal",
+    "joints": {},
+    "size_m": [
+     4.2,
+     0.3,
+     2.445
+    ]
+   },
+   "variant_of": null,
+   "folder": "robot-cell-equipment/165-overhead_robot_portal"
+  },
+  {
+   "slug": "roller_conveyor_end_stop",
+   "name": "Roller Conveyor with End Stop",
+   "desc": "Straight roller conveyor at bench height on aluminium-profile legs, with side guides, an end stop and a photo-eye at the pick end and a side-mounted drive box.",
+   "size": [
+    0.45,
+    2.154,
+    0.977
+   ],
+   "joints": [],
+   "frames": [
+    {
+     "name": "roller_conveyor_end_stop_pick_surface",
+     "link": "roller_conveyor_end_stop_body",
+     "purpose": "place_surface"
+    },
+    {
+     "name": "roller_conveyor_end_stop_transfer_end_surface",
+     "link": "roller_conveyor_end_stop_body",
+     "purpose": "place_surface"
+    },
+    {
+     "name": "roller_conveyor_end_stop_floor_anchor",
+     "link": "roller_conveyor_end_stop_body",
+     "purpose": "wall_mount"
+    }
+   ],
+   "id": "166",
+   "category": "material-handling",
+   "added": "2026-10-30",
+   "fingerprint": {
+    "type": "roller conveyor",
+    "joints": {},
+    "size_m": [
+     0.45,
+     2.154,
+     0.977
+    ]
+   },
+   "variant_of": null,
+   "folder": "material-handling/166-roller_conveyor_end_stop"
+  },
+  {
+   "slug": "tote_buffer_table",
+   "name": "Tote Buffer Table, Two Nests",
+   "desc": "Stainless table with two tote nests side by side, each framed by four L-shaped corner guides and watched by a presence sensor.",
+   "size": [
+    0.84,
+    0.5,
+    0.936
+   ],
+   "joints": [],
+   "frames": [
+    {
+     "name": "tote_buffer_table_left_nest_seat",
+     "link": "tote_buffer_table_body",
+     "purpose": "place_surface"
+    },
+    {
+     "name": "tote_buffer_table_right_nest_seat",
+     "link": "tote_buffer_table_body",
+     "purpose": "place_surface"
+    },
+    {
+     "name": "tote_buffer_table_shelf_surface",
+     "link": "tote_buffer_table_body",
+     "purpose": "place_surface"
+    },
+    {
+     "name": "tote_buffer_table_wall_anchor",
+     "link": "tote_buffer_table_body",
+     "purpose": "wall_mount"
+    }
+   ],
+   "id": "167",
+   "category": "material-handling",
+   "added": "2026-10-30",
+   "fingerprint": {
+    "type": "tote buffer table",
+    "joints": {},
+    "size_m": [
+     0.84,
+     0.5,
+     0.936
+    ]
+   },
+   "variant_of": null,
+   "folder": "material-handling/167-tote_buffer_table"
+  },
+  {
+   "slug": "parallel_tote_gripper",
+   "name": "Parallel Gripper with Tote Fingers",
+   "desc": "Electric two-finger parallel gripper with long flat fingers and rubber pads that pinch a tote's rail from above; each finger closes 41.5 mm.",
+   "size": [
+    0.123,
+    0.075,
+    0.172
+   ],
+   "joints": [
+    {
+     "name": "parallel_tote_gripper_right_finger_joint",
+     "type": "prismatic",
+     "lower": 0.0,
+     "upper": 0.0415,
+     "inspect": 0.0332
+    },
+    {
+     "name": "parallel_tote_gripper_left_finger_joint",
+     "type": "prismatic",
+     "lower": 0.0,
+     "upper": 0.0415,
+     "inspect": 0.0332
+    }
+   ],
+   "frames": [
+    {
+     "name": "parallel_tote_gripper_flange_mount",
+     "link": "parallel_tote_gripper_body",
+     "purpose": "tool_attachment"
+    },
+    {
+     "name": "parallel_tote_gripper_pad_centre",
+     "link": "parallel_tote_gripper_body",
+     "purpose": "grasp"
+    }
+   ],
+   "id": "168",
+   "category": "robot-cell-equipment",
+   "added": "2026-10-30",
+   "fingerprint": {
+    "type": "parallel gripper",
+    "joints": {
+     "prismatic": 2
+    },
+    "size_m": [
+     0.123,
+     0.075,
+     0.172
+    ]
+   },
+   "variant_of": null,
+   "folder": "robot-cell-equipment/168-parallel_tote_gripper"
+  },
+  {
+   "slug": "amr_two_tote_top_module",
+   "name": "AMR Top Module, Two Totes",
+   "desc": "Cabinet for the deck of a mobile robot with two tote pockets under a fixed shroud and a flat cover that slides back to open, plus a light bar and a rear tablet.",
+   "size": [
+    0.542,
+    0.847,
+    0.813
+   ],
+   "joints": [
+    {
+     "name": "amr_two_tote_top_module_cover_joint",
+     "type": "prismatic",
+     "lower": 0.0,
+     "upper": 0.369,
+     "inspect": 0.369
+    }
+   ],
+   "frames": [
+    {
+     "name": "amr_two_tote_top_module_tote_pocket_a",
+     "link": "amr_two_tote_top_module_body",
+     "purpose": "place_surface"
+    },
+    {
+     "name": "amr_two_tote_top_module_tote_pocket_b",
+     "link": "amr_two_tote_top_module_body",
+     "purpose": "place_surface"
+    },
+    {
+     "name": "amr_two_tote_top_module_cover_grip",
+     "link": "amr_two_tote_top_module_cover",
+     "purpose": "grasp"
+    },
+    {
+     "name": "amr_two_tote_top_module_chassis_mount",
+     "link": "amr_two_tote_top_module_body",
+     "purpose": "wall_mount"
+    }
+   ],
+   "id": "169",
+   "category": "robot-cell-equipment",
+   "added": "2026-10-30",
+   "fingerprint": {
+    "type": "amr top module",
+    "joints": {
+     "prismatic": 1
+    },
+    "size_m": [
+     0.542,
+     0.847,
+     0.813
+    ]
+   },
+   "variant_of": null,
+   "folder": "robot-cell-equipment/169-amr_two_tote_top_module"
   }
  ]
 }
