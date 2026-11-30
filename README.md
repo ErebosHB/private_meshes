@@ -3,7 +3,7 @@
 Reusable 3D objects and assembled environments, developed for AICOR Solutions.
 
 **Author and design direction:** Vanessa Hassouna (33067562+sunava@users.noreply.github.com).
-Objects #001–#150 and the semantic annotations: Yannick Schröder.
+Objects #001–#150 and #170–#173 and the semantic annotations: Yannick Schröder.
 Licensed under the [BSD 3-Clause License](LICENSE.txt) within the scope described
 in [NOTICE.md](NOTICE.md), which lists the copyright holder of each part.
 
@@ -11,7 +11,7 @@ in [NOTICE.md](NOTICE.md), which lists the copyright holder of each part.
 
 ```text
 objects/                         independently loadable models
-  articulated/                   164 models, organised by category
+  articulated/                   168 models, organised by category
     collection.json              web-catalogue metadata
     <category>/<id>-<slug>/       Blender, URDF, meshes, previews and notices
   laboratory/                    five portable laboratory devices, articulated and rigid

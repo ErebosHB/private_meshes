@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<robot name="noodle_nest_box">
+  <link name="noodle_nest_box_body">
+    <inertial><origin xyz="0 0.00282975 0.0585907" rpy="0 0 0"/><mass value="0.0288681"/><inertia ixx="8.88196e-05" ixy="0" ixz="0" iyy="0.000153234" iyz="-1.31443e-06" izz="0.000114847"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/noodle_nest_box_body.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0015" rpy="0 0 0"/><geometry><box size="0.15 0.072 0.003"/></geometry></collision>
+    <collision><origin xyz="0 -0.0345 0.0707" rpy="0 0 0"/><geometry><box size="0.15 0.003 0.1414"/></geometry></collision>
+    <collision><origin xyz="0 0.0345 0.0707" rpy="0 0 0"/><geometry><box size="0.15 0.003 0.1414"/></geometry></collision>
+    <collision><origin xyz="-0.0735 0 0.0707" rpy="0 0 0"/><geometry><box size="0.003 0.0708 0.1414"/></geometry></collision>
+    <collision><origin xyz="0.0735 0 0.0707" rpy="0 0 0"/><geometry><box size="0.003 0.0708 0.1414"/></geometry></collision>
+  </link>
+  <link name="noodle_nest_box_lid">
+    <inertial><origin xyz="0 -0.0415966 -0.00174259" rpy="0 0 0"/><mass value="0.00549024"/><inertia ixx="2.85182e-06" ixy="0" ixz="0" iyy="1.01832e-05" iyz="-2.10704e-07" izz="1.28855e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/noodle_nest_box_lid.glb"/></geometry></visual>
+    <collision><origin xyz="0 -0.036 -0.0015" rpy="0 0 0"/><geometry><box size="0.15 0.072 0.003"/></geometry></collision>
+    <collision><origin xyz="0 -0.067 -0.0086" rpy="0 0 0"/><geometry><box size="0.142 0.003 0.016"/></geometry></collision>
+  </link>
+  <joint name="noodle_nest_box_lid_joint" type="revolute">
+    <parent link="noodle_nest_box_body"/><child link="noodle_nest_box_lid"/>
+    <origin xyz="0 0.036 0.142" rpy="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="0" upper="2.6" effort="5.0" velocity="1.0"/>
+  </joint>
+  <link name="noodle_nest_box_contents_volume"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="noodle_nest_box_contents_volume_fixed" type="fixed">
+    <parent link="noodle_nest_box_body"/><child link="noodle_nest_box_contents_volume"/>
+    <origin xyz="0 0 0.071" rpy="0 0 0"/>
+  </joint>
+  <link name="noodle_nest_box_body_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="noodle_nest_box_body_grip_fixed" type="fixed">
+    <parent link="noodle_nest_box_body"/><child link="noodle_nest_box_body_grip"/>
+    <origin xyz="0 0 0.0781" rpy="0 0 0"/>
+  </joint>
+  <link name="noodle_nest_box_lid_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="noodle_nest_box_lid_grip_fixed" type="fixed">
+    <parent link="noodle_nest_box_lid"/><child link="noodle_nest_box_lid_grip"/>
+    <origin xyz="0 -0.068 -0.002" rpy="0 0 0"/>
+  </joint>
+  <link name="noodle_nest_box_pour_edge"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="noodle_nest_box_pour_edge_fixed" type="fixed">
+    <parent link="noodle_nest_box_body"/><child link="noodle_nest_box_pour_edge"/>
+    <origin xyz="0 -0.036 0.142" rpy="0 0 0"/>
+  </joint>
+</robot>

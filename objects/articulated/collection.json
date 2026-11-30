@@ -106,6 +106,15 @@
    "blurb": "Robot portals, grippers, AMR top modules and process stations that automated cells are built from.",
    "added": "2026-10-30",
    "count": 4
+  },
+  {
+   "key": "stored-goods",
+   "code": "SG",
+   "title": "Stored Goods",
+   "group": "Kitchen & Appliances",
+   "blurb": "Packaged pantry goods whose contents are loose bodies: open the carton and tip it to pour them out.",
+   "added": "2026-11-29",
+   "count": 4
   }
  ],
  "objects": [
@@ -16984,6 +16993,276 @@
    },
    "variant_of": null,
    "folder": "robot-cell-equipment/169-amr_two_tote_top_module"
+  },
+  {
+   "slug": "cereal_box_tuck_top",
+   "name": "Cereal Box, Tuck Top",
+   "desc": "Tall breakfast-cereal carton with a tuck-in lid and two dust flaps; 340 cereal pillows inside are loose bodies that pour out of the open top when the box is tipped forward.",
+   "size": [
+    0.195,
+    0.07,
+    0.29
+   ],
+   "joints": [
+    {
+     "name": "cereal_box_tuck_top_lid_joint",
+     "type": "revolute",
+     "lower": 0.0,
+     "upper": 2.6,
+     "inspect": 2.2
+    },
+    {
+     "name": "cereal_box_tuck_top_left_dust_flap_joint",
+     "type": "revolute",
+     "lower": 0.0,
+     "upper": 1.92,
+     "inspect": 1.4
+    },
+    {
+     "name": "cereal_box_tuck_top_right_dust_flap_joint",
+     "type": "revolute",
+     "lower": 0.0,
+     "upper": 1.92,
+     "inspect": 1.4
+    }
+   ],
+   "frames": [
+    {
+     "name": "cereal_box_tuck_top_contents_volume",
+     "link": "cereal_box_tuck_top_body",
+     "purpose": "container_volume"
+    },
+    {
+     "name": "cereal_box_tuck_top_body_grip",
+     "link": "cereal_box_tuck_top_body",
+     "purpose": "grasp"
+    },
+    {
+     "name": "cereal_box_tuck_top_lid_grip",
+     "link": "cereal_box_tuck_top_lid",
+     "purpose": "grasp"
+    },
+    {
+     "name": "cereal_box_tuck_top_pour_edge",
+     "link": "cereal_box_tuck_top_body",
+     "purpose": "pour_edge"
+    }
+   ],
+   "id": "170",
+   "category": "stored-goods",
+   "added": "2026-11-29",
+   "fingerprint": {
+    "type": "cereal box",
+    "joints": {
+     "revolute": 3
+    },
+    "size_m": [
+     0.195,
+     0.07,
+     0.29
+    ]
+   },
+   "variant_of": null,
+   "folder": "stored-goods/170-cereal_box_tuck_top",
+   "contents": {
+    "piece": "cereal pillow",
+    "count": 340,
+    "piece_model": "piece.urdf",
+    "poses": "contents.json",
+    "mass_total_kg": 0.374
+   }
+  },
+  {
+   "slug": "penne_box_pour_flap",
+   "name": "Pasta Box with Pour Flap, Penne",
+   "desc": "Short-pasta carton with a glued top and a pour flap over its right end, plus a film window; 287 penne inside are loose bodies that pour through the flap when the box is tipped right.",
+   "size": [
+    0.165,
+    0.07,
+    0.245
+   ],
+   "joints": [
+    {
+     "name": "penne_box_pour_flap_pour_flap_joint",
+     "type": "revolute",
+     "lower": 0.0,
+     "upper": 1.92,
+     "inspect": 1.4
+    }
+   ],
+   "frames": [
+    {
+     "name": "penne_box_pour_flap_contents_volume",
+     "link": "penne_box_pour_flap_body",
+     "purpose": "container_volume"
+    },
+    {
+     "name": "penne_box_pour_flap_body_grip",
+     "link": "penne_box_pour_flap_body",
+     "purpose": "grasp"
+    },
+    {
+     "name": "penne_box_pour_flap_pour_flap_grip",
+     "link": "penne_box_pour_flap_pour_flap",
+     "purpose": "grasp"
+    },
+    {
+     "name": "penne_box_pour_flap_pour_edge",
+     "link": "penne_box_pour_flap_body",
+     "purpose": "pour_edge"
+    }
+   ],
+   "id": "171",
+   "category": "stored-goods",
+   "added": "2026-11-29",
+   "fingerprint": {
+    "type": "pasta box",
+    "joints": {
+     "revolute": 1
+    },
+    "size_m": [
+     0.165,
+     0.07,
+     0.245
+    ]
+   },
+   "variant_of": null,
+   "folder": "stored-goods/171-penne_box_pour_flap",
+   "contents": {
+    "piece": "penne",
+    "count": 287,
+    "piece_model": "piece.urdf",
+    "poses": "contents.json",
+    "mass_total_kg": 0.3157
+   }
+  },
+  {
+   "slug": "noodle_nest_box",
+   "name": "Egg Noodle Nest Box, Tuck Lid",
+   "desc": "Carton of dried egg-noodle nests with a tuck-in lid and a film window; the 8 nests are loose bodies that tumble out when the open box is tipped forward.",
+   "size": [
+    0.15,
+    0.072,
+    0.142
+   ],
+   "joints": [
+    {
+     "name": "noodle_nest_box_lid_joint",
+     "type": "revolute",
+     "lower": 0.0,
+     "upper": 2.6,
+     "inspect": 2.2
+    }
+   ],
+   "frames": [
+    {
+     "name": "noodle_nest_box_contents_volume",
+     "link": "noodle_nest_box_body",
+     "purpose": "container_volume"
+    },
+    {
+     "name": "noodle_nest_box_body_grip",
+     "link": "noodle_nest_box_body",
+     "purpose": "grasp"
+    },
+    {
+     "name": "noodle_nest_box_lid_grip",
+     "link": "noodle_nest_box_lid",
+     "purpose": "grasp"
+    },
+    {
+     "name": "noodle_nest_box_pour_edge",
+     "link": "noodle_nest_box_body",
+     "purpose": "pour_edge"
+    }
+   ],
+   "id": "172",
+   "category": "stored-goods",
+   "added": "2026-11-29",
+   "fingerprint": {
+    "type": "noodle box",
+    "joints": {
+     "revolute": 1
+    },
+    "size_m": [
+     0.15,
+     0.072,
+     0.142
+    ]
+   },
+   "variant_of": null,
+   "folder": "stored-goods/172-noodle_nest_box",
+   "contents": {
+    "piece": "egg noodle nest",
+    "count": 8,
+    "piece_model": "piece.urdf",
+    "poses": "contents.json",
+    "mass_total_kg": 0.248
+   }
+  },
+  {
+   "slug": "sugar_cube_box_flip_lid",
+   "name": "Sugar Cube Box, Flip Lid",
+   "desc": "Small sugar carton with a flip lid whose skirt closes over the front wall; 192 sugar cubes packed in layers are loose bodies that slide out when the open box is tipped forward.",
+   "size": [
+    0.111,
+    0.071,
+    0.112
+   ],
+   "joints": [
+    {
+     "name": "sugar_cube_box_flip_lid_lid_joint",
+     "type": "revolute",
+     "lower": 0.0,
+     "upper": 2.6,
+     "inspect": 2.2
+    }
+   ],
+   "frames": [
+    {
+     "name": "sugar_cube_box_flip_lid_contents_volume",
+     "link": "sugar_cube_box_flip_lid_body",
+     "purpose": "container_volume"
+    },
+    {
+     "name": "sugar_cube_box_flip_lid_body_grip",
+     "link": "sugar_cube_box_flip_lid_body",
+     "purpose": "grasp"
+    },
+    {
+     "name": "sugar_cube_box_flip_lid_lid_grip",
+     "link": "sugar_cube_box_flip_lid_lid",
+     "purpose": "grasp"
+    },
+    {
+     "name": "sugar_cube_box_flip_lid_pour_edge",
+     "link": "sugar_cube_box_flip_lid_body",
+     "purpose": "pour_edge"
+    }
+   ],
+   "id": "173",
+   "category": "stored-goods",
+   "added": "2026-11-29",
+   "fingerprint": {
+    "type": "sugar cube box",
+    "joints": {
+     "revolute": 1
+    },
+    "size_m": [
+     0.111,
+     0.071,
+     0.112
+    ]
+   },
+   "variant_of": null,
+   "folder": "stored-goods/173-sugar_cube_box_flip_lid",
+   "contents": {
+    "piece": "sugar cube",
+    "count": 192,
+    "piece_model": "piece.urdf",
+    "poses": "contents.json",
+    "mass_total_kg": 0.5184
+   }
   }
  ]
 }

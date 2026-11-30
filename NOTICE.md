@@ -11,8 +11,8 @@
 
 - `environments/aicor_medical_lab/` and `objects/laboratory/` (including the centrifuge manuals): the AICOR laboratory
   assets and the manuals of the simulated centrifuge.
-- `objects/articulated/`: objects #151 and later, and the entries and rows that describe
-  them in `collection.json` and the catalogue READMEs.
+- `objects/articulated/`: objects #151 and later, except #170–#173, and the entries and rows that
+  describe them in `collection.json` and the catalogue READMEs.
 - The repository's top-level `README.md`, `NOTICE.md` and `rights.json`.
 
 ## Contribution by Yannick Schröder: Copyright (c) 2026, Yannick Schröder
@@ -22,6 +22,10 @@ Licensed under the BSD 3-Clause License, see [LICENSE.txt](LICENSE.txt) (SPDX: `
 - Objects #001-#150 in `objects/articulated/`, together with `PROMPT.md`, `collection.json`,
   `objects/articulated/README.md` and the category `README.md` files in the form he added
   them (commit c9cb1b3, pull request #1, 2026-10-19). Each of these object folders carries
+  its own `LICENSE.txt` and names him in its `NOTICE.md` and `README.md`.
+- Objects #170–#173 (category Stored Goods) in `objects/articulated/stored-goods/`, the entries
+  and rows that describe them in `collection.json` and the catalogue READMEs, and the scripts that
+  build them in `scripts/build_stored_goods/` (2026-11-30). Each of these object folders carries
   its own `LICENSE.txt` and names him in its `NOTICE.md` and `README.md`.
 - The semantic annotations: `scripts/annotate_semantics.py`, `scripts/annotation_graph.html`,
   `tests/test_annotate_semantics.py`, the `semantics.json` file in every object folder, the

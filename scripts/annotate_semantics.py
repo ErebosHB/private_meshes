@@ -66,6 +66,7 @@ ROOT_CLASSES = {
     "Container": {
         "attached-lid container", "folding crate", "robot tote", "shipping carton",
         "gift box with blister insert", "open-top drum",
+        "cereal box", "pasta box", "noodle box", "sugar cube box",
     },
 }
 ROOT_CLASS_BY_TYPE = {t: cls for cls, types in ROOT_CLASSES.items() for t in types}

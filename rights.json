@@ -20,6 +20,7 @@
       "licensedOn": "2026-10-22",
       "covers": [
         "objects/articulated #001-#150 (each folder has its own LICENSE.txt)",
+        "objects/articulated #170-#173 (stored-goods; each folder has its own LICENSE.txt), their entries in collection.json and rows in the catalogue READMEs, and scripts/build_stored_goods/ (added 2026-11-30)",
         "objects/articulated/PROMPT.md, collection.json and the catalogue READMEs as contributed in commit c9cb1b3",
         "the semantic annotations: scripts/annotate_semantics.py, scripts/annotation_graph.html, tests/test_annotate_semantics.py, every semantics.json, and the category groups in collection.json"
       ]

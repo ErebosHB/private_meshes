@@ -19,6 +19,7 @@ These are original concept models in common product typologies, not replicas of 
 | <img src="./ladders-steps/146-mobile_platform_steps/renders/rest.webp" width="120"> | **[Ladders & Steps](./ladders-steps/)** | Mobile platform steps for reaching upper shelf levels safely. | 1 |
 | <img src="./hazardous-storage/147-fire_safety_cabinet/renders/rest.webp" width="120"> | **[Hazardous Materials Storage](./hazardous-storage/)** | Safety and chemical cabinets, sump pallets and depots for flammable or polluting substances. | 4 |
 | <img src="./robot-cell-equipment/164-uvc_tote_chamber/renders/rest.webp" width="120"> | **[Robot Cell Equipment](./robot-cell-equipment/)** | Robot portals, grippers, AMR top modules and process stations that automated cells are built from. | 4 |
+| <img src="./stored-goods/170-cereal_box_tuck_top/renders/rest.webp" width="120"> | **[Stored Goods](./stored-goods/)** | Packaged pantry goods whose contents are loose bodies: open the carton and tip it to pour them out. | 4 |
 
 ## Layout
 
@@ -35,6 +36,8 @@ These are original concept models in common product typologies, not replicas of 
     renders/rest.webp       closed
     renders/open.webp       moving parts open
 ```
+
+Stored Goods folders also hold `piece.urdf` (one loose piece of the contents), `contents.json` (the settled pose of every piece in the carton) and `simulate_pour.py`; see [stored-goods/README.md](./stored-goods/README.md).
 
 `collection.json` lists every object with its id, category, size, joints, interaction frames and variant links. Each category names the `group` it belongs to: Furniture, Kitchen & Appliances, Tools & Workshop or Material & Logistics.
 
