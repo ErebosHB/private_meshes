@@ -73,10 +73,3 @@ directory, so run this from this folder.
 Collision uses the visual meshes. The skin and the flesh are concave (the skin is a
 shell, the flesh has the cavity), so decompose them if your simulator needs convex
 shapes; the pit is nearly convex.
-
-## Not here
-
-Simulating the avocado (cutting, peeling, slicing and scooping, and how it gives way as
-it ripens) belongs to the CRAM avocado demos (`coraplex/demos/coraplex_solid_avocado_demo`
-in cram2's cognitive_robot_abstract_machine), not to this folder. The stem and the
-papery seed coat are not modelled.
