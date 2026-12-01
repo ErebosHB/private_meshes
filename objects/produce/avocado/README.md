@@ -5,9 +5,14 @@ the pit. Each part is a closed surface in a glTF binary file (`.glb`) that carri
 own painting, so the parts fit into each other without gaps or overlap and look like a
 real avocado in any glTF viewer, Blender or Isaac Sim.
 
-| Rest | Open (pit stays in one half) |
+| Rest: the whole fruit on its base | Open: halved round the pit, cut faces up |
 | --- | --- |
-| ![Whole avocado](renders/rest.webp) | ![Halved avocado with pit](renders/open.webp) |
+| ![Whole avocado with its dark green, pebbled skin](renders/rest.webp) | ![Two avocado halves; the pit stays in one, the other shows the empty cavity](renders/open.webp) |
+
+The previews are rendered with Blender's Cycles from the `.glb` files, lit by three area
+lights and a dim white world, on a floor that only catches shadows over a white
+background. The colours are the paintings' own: dark green skin, flesh that turns from
+green under the skin to pale yellow at the pit, and a brown, veined pit.
 
 Original model by Yannick Schröder. It is the solid avocado of the CRAM avocado demos
 (`coraplex/resources/objects/solid_avocado` in cram2's cognitive_robot_abstract_machine),
@@ -50,8 +55,9 @@ Where a point lies in its painting follows from where it lies in the fruit, so t
 paintings line up across the parts. Vertices are split where the painting or a sharp
 edge needs it; merge them by position to get watertight meshes.
 
-`model.blend` holds the three parts under an empty `avocado`, with the camera and lights
-of the rest render.
+`model.blend` holds the three parts under an empty `avocado`, with the camera, lights,
+world and render settings of the rest preview (Cycles, Standard view transform,
+1200 × 960). Rendering it gives that preview without the floor's shadow.
 
 ## Loading
 
