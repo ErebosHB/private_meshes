@@ -21,20 +21,7 @@ The contents are not part of `model.urdf`: every piece is its own free body. `pi
 `contents.json` lists 287 resting poses (`x y z qx qy qz qw`) in the `penne_box_pour_flap_body` frame. They come from pouring the pieces into the open carton in PyBullet, letting them settle and closing the flap, so none overlap and all clear the closure.
 Place the carton, then spawn one `piece.urdf` per pose, each with its own prefix. In `model.blend` the pieces are separate objects in the `penne_box_pour_flap_contents` collection, sharing one mesh.
 
-## Pouring
-
-Measured in PyBullet: carton held by its body and lifted 10 cm, tipped right (about +Y) about its centre over 1.5 s (2 s when closed), then held for 2.5 s (1.5 s when closed); 480 Hz, friction 0.5.
-
-| Held at | Closure | Poured out |
-| --- | --- | --- |
-| 180° | closed | 0 of 287 |
-| 30° | open | 0 of 287 (0%) |
-| 60° | open | 0 of 287 (0%) |
-| 90° | open | 3 of 287 (1%) |
-| 120° | open | 223 of 287 (78%) |
-| 150° | open | 157 of 287 (55%) |
-
-The open render shows the carton mid-pour at 120° from the same simulation, with the flap at its inspection position.
+The open render shows the carton mid-pour at 120° in PyBullet, with the flap at its inspection position.
 
 ## Moving parts
 

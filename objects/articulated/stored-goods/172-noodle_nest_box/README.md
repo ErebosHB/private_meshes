@@ -21,20 +21,7 @@ The contents are not part of `model.urdf`: every piece is its own free body. `pi
 `contents.json` lists 8 resting poses (`x y z qx qy qz qw`) in the `noodle_nest_box_body` frame. They come from pouring the pieces into the open carton in PyBullet, letting them settle and closing the lid, so none overlap and all clear the closure.
 Place the carton, then spawn one `piece.urdf` per pose, each with its own prefix. In `model.blend` the pieces are separate objects in the `noodle_nest_box_contents` collection, sharing one mesh.
 
-## Pouring
-
-Measured in PyBullet: carton held by its body and lifted 7 cm, tipped forward (about +X) about its centre over 1.5 s (2 s when closed), then held for 2.5 s (1.5 s when closed); 480 Hz, friction 0.5.
-
-| Held at | Closure | Poured out |
-| --- | --- | --- |
-| 180° | closed | 0 of 8 |
-| 30° | open | 0 of 8 (0%) |
-| 60° | open | 0 of 8 (0%) |
-| 90° | open | 0 of 8 (0%) |
-| 120° | open | 3 of 8 (38%) |
-| 150° | open | 7 of 8 (88%) |
-
-The open render shows the carton mid-pour at 120° from the same simulation, with the lid at its inspection position.
+The open render shows the carton mid-pour at 120° in PyBullet, with the lid at its inspection position.
 
 ## Moving parts
 

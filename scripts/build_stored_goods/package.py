@@ -95,14 +95,7 @@ def readme(spec, contents, pour):
           f"into the open carton in PyBullet, letting them settle and closing the {lid_word}, so none overlap and all clear the closure.",
           f"Place the carton, then spawn one `piece.urdf` per pose, each with its own prefix. In `model.blend` the pieces are separate objects "
           f"in the `{slug}_contents` collection, sharing one mesh.", ""]
-    L += ["## Pouring", "",
-          f"Measured in PyBullet: carton held by its body and lifted {pour['lift'] * 100:g} cm, tipped {direction} about its centre over 1.5 s "
-          f"(2 s when closed), then held for 2.5 s (1.5 s when closed); 480 Hz, friction 0.5.", "",
-          "| Held at | Closure | Poured out |", "| --- | --- | --- |",
-          f"| 180° | closed | {pour['closed_inverted_out']} of {n} |"]
-    for r in pour["open"]:
-        L.append(f"| {r['angle']}° | open | {r['out']} of {n} ({r['fraction'] * 100:.0f}%) |")
-    L += ["", f"The open render shows the carton mid-pour at {pour['snapshot']['angle']}° from the same simulation, "
+    L += [f"The open render shows the carton mid-pour at {pour['snapshot']['angle']}° in PyBullet, "
           f"with the {lid_word} at its inspection position.", ""]
     L += ["## Moving parts", "", "| Joint | Motion | Inspection position |", "| --- | --- | --- |"]
     for j in js:
