@@ -1,0 +1,45 @@
+{
+  "object": "avocado",
+  "source": {
+    "repository": "cram2/cognitive_robot_abstract_machine",
+    "model": "coraplex/resources/objects/solid_avocado",
+    "painting": "coraplex/demos/coraplex_solid_avocado_demo/appearance.py"
+  },
+  "paintingSeed": 0,
+  "ripeness": {
+    "stage": "ripe",
+    "value": 0.5
+  },
+  "rootLink": "avocado",
+  "units": "metres",
+  "upAxis": "Z",
+  "meshUpAxis": "Y",
+  "lengthM": 0.11111,
+  "widthM": 0.06779,
+  "parts": {
+    "skin": {
+      "link": "avocado_skin",
+      "mesh": "assets/avocado_skin.glb",
+      "massKg": 0.03463,
+      "volumeM3": 3.29832e-05,
+      "densityKgM3": 1050.0
+    },
+    "flesh": {
+      "link": "avocado_flesh",
+      "mesh": "assets/avocado_flesh.glb",
+      "massKg": 0.19063,
+      "volumeM3": 0.000198576,
+      "densityKgM3": 960.0
+    },
+    "pit": {
+      "link": "avocado_pit",
+      "mesh": "assets/avocado_pit.glb",
+      "massKg": 0.03229,
+      "volumeM3": 2.80792e-05,
+      "densityKgM3": 1150.0
+    }
+  },
+  "totalMassKg": 0.25756,
+  "licenseFile": "LICENSE.txt",
+  "noticeFile": "NOTICE.md"
+}
