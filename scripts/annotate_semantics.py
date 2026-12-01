@@ -153,7 +153,8 @@ def _annotation_classes() -> dict:
 
 def _accepting_field(whole, part) -> Optional[str]:
     """The part-whole field of ``whole`` that can still take ``part``, if any."""
-    from semantic_digital_twin.semantic_annotations.mixins import HasDoors, HasDrawers, HasHandle
+    from semantic_digital_twin.semantic_annotations.part_whole.furniture_parts import (
+        HasDoors, HasDrawers, HasHandle)
     from semantic_digital_twin.semantic_annotations.semantic_annotations import Door, Drawer, Handle
     if isinstance(part, Handle) and isinstance(whole, HasHandle) and whole.handle is None:
         return "handle"
@@ -194,7 +195,7 @@ def apply_plan(world, plan: list[PlannedAnnotation]) -> dict[str, Optional[str]]
                 if not field:
                     continue
                 if depth == 0:
-                    whole.add(annotation, field_name=field)
+                    whole.add(part=annotation, field_name=field)
                 elif field == "handle":
                     whole.handle = annotation
                 else:
@@ -384,7 +385,7 @@ def load_annotated_world(folder: Path, obj: Optional[dict] = None):
     folder = Path(folder).resolve()
     if obj is None:
         obj = next(o for o in read_objects() if (SOURCE / o["folder"]).resolve() == folder)
-    world = URDFParser.from_file(file_path=str(folder / "model.urdf")).parse()
+    world = URDFParser.from_file(file_path=str(folder / "model.urdf")).create_world()
     apply_plan(world, plan_object(obj))
     return world
 
@@ -421,7 +422,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         if not args.plan_only:
             try:
                 world = URDFParser.from_file(
-                    file_path=str((SOURCE / obj["folder"] / "model.urdf").resolve())).parse()
+                    file_path=str((SOURCE / obj["folder"] / "model.urdf").resolve())).create_world()
                 part_of = apply_plan(world, plan)
             except Exception as error:  # report every object, then fail at the end
                 failures += 1
