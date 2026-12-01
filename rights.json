@@ -23,6 +23,15 @@
         "objects/articulated/PROMPT.md, collection.json and the catalogue READMEs as contributed in commit c9cb1b3",
         "the semantic annotations: scripts/annotate_semantics.py, scripts/annotation_graph.html, tests/test_annotate_semantics.py, every semantics.json, and the category groups in collection.json"
       ]
+    },
+    {
+      "author": "Yannick Schröder",
+      "copyright": "Copyright (c) 2026, Yannick Schröder",
+      "license": "BSD-3-Clause",
+      "licensedOn": "2026-12-01",
+      "covers": [
+        "objects/produce/: the produce models (each model folder has its own LICENSE.txt)"
+      ]
     }
   ]
 }
