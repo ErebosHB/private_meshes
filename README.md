@@ -21,7 +21,7 @@ objects/                         independently loadable models
     scale/
     tube_rack/
   produce/                       fruits and vegetables split into their parts
-    avocado/                     skin, flesh and pit; seeded variants; peelable in MuJoCo
+    avocado/                     skin, flesh and pit as painted glTF parts
 environments/                    assembled scenes and their configuration
   aicor_medical_lab/             room, equipment, placements and sample vessels
 ```
