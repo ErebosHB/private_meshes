@@ -11,7 +11,7 @@ Outputs go to `out/` (ignored by Git).
 | Fill | `python sim.py fill <ids>` | `out/<id>/contents.json`: pieces poured into the open carton in PyBullet, settled, carton closed |
 | Pour check | `python sim.py pour <ids>` | `out/<id>/pour.json`: closed carton inverted, open carton held at 30–150°, one mid-pour snapshot |
 | Model | `python blend_build.py <id>` | `model.blend`, `assets/*.glb`, `renders/rest.webp` and `renders/open.webp` |
-| Package | `python package.py files <ids>` | URDFs, README, NOTICE, `contents.json`, `simulate_pour.py` and the zip for the library artifact |
+| Package | `python package.py files <ids>` | URDFs, README, NOTICE, `contents.json` and the zip for the library artifact |
 | Install | `python install_repo.py <ids>` | the folders in `objects/articulated/stored-goods/`, their `collection.json` entries and the category README |
 
 Then regenerate `semantics.json` for the installed ids (`scripts/annotate_semantics.py --write-semantics <ids>`).

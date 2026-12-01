@@ -6,7 +6,6 @@
 import base64
 import io
 import json
-import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -95,10 +94,9 @@ def readme(spec, contents, pour):
           f"`contents.json` lists {n} resting poses (`x y z qx qy qz qw`) in the `{slug}_body` frame. They come from pouring the pieces "
           f"into the open carton in PyBullet, letting them settle and closing the {lid_word}, so none overlap and all clear the closure.",
           f"Place the carton, then spawn one `piece.urdf` per pose, each with its own prefix. In `model.blend` the pieces are separate objects "
-          f"in the `{slug}_contents` collection, sharing one mesh.",
-          "`simulate_pour.py` (PyBullet) loads all of this, opens or closes the carton, tips it to an angle and prints how many pieces poured out.", ""]
+          f"in the `{slug}_contents` collection, sharing one mesh.", ""]
     L += ["## Pouring", "",
-          f"Measured with `simulate_pour.py` settings: carton held by its body and lifted {pour['lift'] * 100:g} cm, tipped {direction} about its centre over 1.5 s "
+          f"Measured in PyBullet: carton held by its body and lifted {pour['lift'] * 100:g} cm, tipped {direction} about its centre over 1.5 s "
           f"(2 s when closed), then held for 2.5 s (1.5 s when closed); 480 Hz, friction 0.5.", "",
           "| Held at | Closure | Poured out |", "| --- | --- | --- |",
           f"| 180° | closed | {pour['closed_inverted_out']} of {n} |"]
@@ -143,7 +141,6 @@ def files(sid):
     contents.update(width=spec["W"], depth=spec["D"], height=spec["H"], lift=pour["lift"], pour_axis=list(pr["axis"]),
                     open_joints={j["name"]: j["inspect"] for j in js}, poses=poses)
     (folder / "contents.json").write_text(json.dumps(contents, indent=1).replace("\n   ", " ").replace("\n  ]", "]"))
-    shutil.copy(HERE / "simulate_pour.py", folder / "simulate_pour.py")
     (folder / "README.md").write_text(readme(spec, contents, pour))
     (folder / "NOTICE.md").write_text(notice(spec))
     buf = io.BytesIO()

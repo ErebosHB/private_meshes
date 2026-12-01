@@ -20,11 +20,10 @@ Masses/inertias are approximate model parameters (board 0.6 mm at 700 kg/m³: ca
 The contents are not part of `model.urdf`: every piece is its own free body. `piece.urdf` is one egg noodle nest (cylinder collision 61 mm across, 26 mm long, 31 g).
 `contents.json` lists 8 resting poses (`x y z qx qy qz qw`) in the `noodle_nest_box_body` frame. They come from pouring the pieces into the open carton in PyBullet, letting them settle and closing the lid, so none overlap and all clear the closure.
 Place the carton, then spawn one `piece.urdf` per pose, each with its own prefix. In `model.blend` the pieces are separate objects in the `noodle_nest_box_contents` collection, sharing one mesh.
-`simulate_pour.py` (PyBullet) loads all of this, opens or closes the carton, tips it to an angle and prints how many pieces poured out.
 
 ## Pouring
 
-Measured with `simulate_pour.py` settings: carton held by its body and lifted 7 cm, tipped forward (about +X) about its centre over 1.5 s (2 s when closed), then held for 2.5 s (1.5 s when closed); 480 Hz, friction 0.5.
+Measured in PyBullet: carton held by its body and lifted 7 cm, tipped forward (about +X) about its centre over 1.5 s (2 s when closed), then held for 2.5 s (1.5 s when closed); 480 Hz, friction 0.5.
 
 | Held at | Closure | Poured out |
 | --- | --- | --- |

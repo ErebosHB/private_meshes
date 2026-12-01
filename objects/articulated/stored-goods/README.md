@@ -4,7 +4,7 @@ Packaged pantry goods whose contents are loose bodies: open the carton and tip i
 
 4 objects. Each folder holds `model.blend`, `model.urdf`, `assets/*.glb`, the model's `README.md` and `NOTICE.md`, and two renders (`renders/rest.webp` closed, `renders/open.webp` mid-pour from the physics check).
 
-The contents are loose bodies, not links of `model.urdf`: `piece.urdf` is one piece and `contents.json` lists the settled pose of every piece in the carton's body frame, so a simulator spawns one `piece.urdf` per pose. `simulate_pour.py` (PyBullet) tips the carton to an angle and counts what pours out; each README lists the measured results. The models are built by `scripts/build_stored_goods/`.
+The contents are loose bodies, not links of `model.urdf`: `piece.urdf` is one piece and `contents.json` lists the settled pose of every piece in the carton's body frame, so a simulator spawns one `piece.urdf` per pose. Each README lists how many pieces pour out at each tilt angle, measured in PyBullet. The models are built by `scripts/build_stored_goods/`.
 
 | Closed | Pouring | Object | Size W × D × H (cm) | Moving joints | Interaction frames | Contents |
 | --- | --- | --- | --- | --- | --- | --- |

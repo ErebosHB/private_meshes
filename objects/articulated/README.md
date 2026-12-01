@@ -37,7 +37,7 @@ These are original concept models in common product typologies, not replicas of 
     renders/open.webp       moving parts open
 ```
 
-Stored Goods folders also hold `piece.urdf` (one loose piece of the contents), `contents.json` (the settled pose of every piece in the carton) and `simulate_pour.py`; see [stored-goods/README.md](./stored-goods/README.md).
+Stored Goods folders also hold `piece.urdf` (one loose piece of the contents) and `contents.json` (the settled pose of every piece in the carton); see [stored-goods/README.md](./stored-goods/README.md).
 
 `collection.json` lists every object with its id, category, size, joints, interaction frames and variant links. Each category names the `group` it belongs to: Furniture, Kitchen & Appliances, Tools & Workshop or Material & Logistics.
 
