@@ -6,7 +6,7 @@
       "title": "Laboratory",
       "blurb": "Portable laboratory instruments and sample-handling equipment, with articulated and rigid models.",
       "added": "2026-10-22",
-      "count": 13
+      "count": 14
     }
   ],
   "objects": [
@@ -935,6 +935,50 @@
       },
       "variant_of": null,
       "folder": "disposable_syringe"
+    },
+    {
+      "id": "182",
+      "slug": "syringe_filter",
+      "name": "Syringe Filter, 25 mm",
+      "desc": "Rigid 25 mm membrane filter, 0.22 µm, with a Luer lock inlet that fits the disposable syringe and a Luer slip outlet.",
+      "size": [
+        0.0306,
+        0.0306,
+        0.027
+      ],
+      "size_basis": "Visual bounds at zero joint positions, including handles; metres, X/Y/Z.",
+      "joints": [],
+      "frames": [
+        {
+          "name": "syringe_filter_housing_grip",
+          "link": "syringe_filter_housing",
+          "purpose": "grasp"
+        },
+        {
+          "name": "syringe_filter_syringe_seat",
+          "link": "syringe_filter_housing",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "syringe_filter_outlet",
+          "link": "syringe_filter_housing",
+          "purpose": "dispense_outlet"
+        }
+      ],
+      "category": "laboratory",
+      "mobility": "rigid",
+      "added": "2026-12-15",
+      "fingerprint": {
+        "type": "syringe filter",
+        "joints": {},
+        "size_m": [
+          0.0306,
+          0.0306,
+          0.027
+        ]
+      },
+      "variant_of": null,
+      "folder": "syringe_filter"
     }
   ]
 }

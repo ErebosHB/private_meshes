@@ -1,7 +1,7 @@
 """Shared Blender code for the laboratory models built from a script (run inside Blender 5.2+).
 
 A build script describes its object as a Model and calls run(model). That writes model.blend,
-model.urdf, assets/*.glb and renders/{rest,open}.webp into objects/laboratory/<slug>/ and prints the
+model.urdf, assets/*.glb and renders/{rest,open}.webp (rest only without joints) into objects/laboratory/<slug>/ and prints the
 size, joints and frames for objects/laboratory/collection.json on a line starting with ENTRY. Loose
 contents (Pieces) are separate bodies: piece.urdf is one of them, contents.json lists all their poses.
 
@@ -730,7 +730,7 @@ def run(model):
     moved = loose_objects(model) if model.pieces and model.pieces.carrier else []
     studio(rest + world_points([*objs.values(), *moved]))
     (folder / "renders").mkdir(exist_ok=True)
-    for name, pose in (("rest", {}), ("open", inspection(model))):
+    for name, pose in (("rest", {}), ("open", inspection(model))) if model.joints else (("rest", {}),):
         set_pose(model, objs, pose)
         bpy.context.scene.render.filepath = str(folder / "renders" / f"{name}.webp")
         bpy.ops.render.render(write_still=True)

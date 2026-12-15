@@ -1,0 +1,14 @@
+{
+  "device": "syringe_filter",
+  "rootLink": "syringe_filter_housing",
+  "units": "metres",
+  "upAxis": "Z",
+  "joints": [],
+  "assetRights": {
+    "author": "Yannick Schröder",
+    "copyright": "Copyright (c) 2026, Yannick Schröder",
+    "license": "BSD-3-Clause",
+    "licenseFile": "LICENSE.txt",
+    "noticeFile": "NOTICE.md"
+  }
+}

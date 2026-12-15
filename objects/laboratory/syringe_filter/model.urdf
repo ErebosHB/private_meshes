@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<robot name="syringe_filter">
+  <link name="syringe_filter_housing">
+    <inertial><origin xyz="8.60326e-11 2.0089e-10 0.0140671" rpy="0 0 0"/><mass value="0.00400561"/><inertia ixx="2.57276e-07" ixy="0" ixz="0" iyy="2.57351e-07" iyz="0" izz="4.29559e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/syringe_filter_housing.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.004" rpy="0 0 0"/><geometry><cylinder radius="0.0021" length="0.008"/></geometry></collision>
+    <collision><origin xyz="0 0 0.01" rpy="0 0 0"/><geometry><cylinder radius="0.013" length="0.004"/></geometry></collision>
+    <collision><origin xyz="0 0 0.014" rpy="0 0 0"/><geometry><cylinder radius="0.0153" length="0.005"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0175" rpy="0 0 0"/><geometry><cylinder radius="0.006" length="0.003"/></geometry></collision>
+    <collision><origin xyz="0.00254067 0.00105238 0.023" rpy="0 0 0.392699"/><geometry><box size="0.0011 0.00227817 0.008"/></geometry></collision>
+    <collision><origin xyz="0.00105238 0.00254067 0.023" rpy="0 0 1.1781"/><geometry><box size="0.0011 0.00227817 0.008"/></geometry></collision>
+    <collision><origin xyz="-0.00105238 0.00254067 0.023" rpy="0 0 1.9635"/><geometry><box size="0.0011 0.00227817 0.008"/></geometry></collision>
+    <collision><origin xyz="-0.00254067 0.00105238 0.023" rpy="0 0 2.74889"/><geometry><box size="0.0011 0.00227817 0.008"/></geometry></collision>
+    <collision><origin xyz="-0.00254067 -0.00105238 0.023" rpy="0 0 3.53429"/><geometry><box size="0.0011 0.00227817 0.008"/></geometry></collision>
+    <collision><origin xyz="-0.00105238 -0.00254067 0.023" rpy="0 0 4.31969"/><geometry><box size="0.0011 0.00227817 0.008"/></geometry></collision>
+    <collision><origin xyz="0.00105238 -0.00254067 0.023" rpy="0 0 5.10509"/><geometry><box size="0.0011 0.00227817 0.008"/></geometry></collision>
+    <collision><origin xyz="0.00254067 -0.00105238 0.023" rpy="0 0 5.89049"/><geometry><box size="0.0011 0.00227817 0.008"/></geometry></collision>
+  </link>
+  <link name="syringe_filter_housing_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="syringe_filter_housing_grip_fixed" type="fixed"><parent link="syringe_filter_housing"/><child link="syringe_filter_housing_grip"/><origin xyz="0 0 0.014" rpy="0 0 0"/></joint>
+  <link name="syringe_filter_syringe_seat"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="syringe_filter_syringe_seat_fixed" type="fixed"><parent link="syringe_filter_housing"/><child link="syringe_filter_syringe_seat"/><origin xyz="0 0 0.021" rpy="0 0 0"/></joint>
+  <link name="syringe_filter_outlet"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="syringe_filter_outlet_fixed" type="fixed"><parent link="syringe_filter_housing"/><child link="syringe_filter_outlet"/><origin xyz="0 0 0" rpy="3.14159 0 0"/></joint>
+</robot>
