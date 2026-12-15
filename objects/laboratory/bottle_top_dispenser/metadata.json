@@ -1,0 +1,21 @@
+{
+  "device": "bottle_top_dispenser",
+  "rootLink": "bottle_top_dispenser_body",
+  "units": "metres",
+  "upAxis": "Z",
+  "joints": [
+    "bottle_top_dispenser_valve_block_joint",
+    "bottle_top_dispenser_piston_head_joint",
+    "bottle_top_dispenser_volume_slider_joint",
+    "bottle_top_dispenser_recirculation_valve_joint",
+    "bottle_top_dispenser_nozzle_joint",
+    "bottle_top_dispenser_nozzle_cap_joint"
+  ],
+  "assetRights": {
+    "author": "Yannick Schröder",
+    "copyright": "Copyright (c) 2026, Yannick Schröder",
+    "license": "BSD-3-Clause",
+    "licenseFile": "LICENSE.txt",
+    "noticeFile": "NOTICE.md"
+  }
+}

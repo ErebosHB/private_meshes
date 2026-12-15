@@ -1,0 +1,158 @@
+<?xml version="1.0"?>
+<robot name="bottle_top_dispenser">
+  <link name="bottle_top_dispenser_body">
+    <inertial><origin xyz="-1.95733e-09 -1.61796e-09 0.100825" rpy="0 0 0"/><mass value="0.546674"/><inertia ixx="0.00325105" ixy="0" ixz="-1.07885e-10" iyy="0.00325105" iyz="-8.91797e-11" izz="0.000998747"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bottle_top_dispenser_body.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.003" rpy="0 0 0"/><geometry><cylinder radius="0.0505" length="0.006"/></geometry></collision>
+    <collision><origin xyz="0.0473304 0.0126821 0.079" rpy="0 0 0.261799"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="0.0346482 0.0346482 0.079" rpy="0 0 0.785398"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="0.0126821 0.0473304 0.079" rpy="0 0 1.309"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="-0.0126821 0.0473304 0.079" rpy="0 0 1.8326"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="-0.0346482 0.0346482 0.079" rpy="0 0 2.35619"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="-0.0473304 0.0126821 0.079" rpy="0 0 2.87979"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="-0.0473304 -0.0126821 0.079" rpy="0 0 3.40339"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="-0.0346482 -0.0346482 0.079" rpy="0 0 3.92699"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="-0.0126821 -0.0473304 0.079" rpy="0 0 4.45059"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="0.0126821 -0.0473304 0.079" rpy="0 0 4.97419"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="0.0346482 -0.0346482 0.079" rpy="0 0 5.49779"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="0.0473304 -0.0126821 0.079" rpy="0 0 6.02139"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="0.0347733 0.00931749 0.166" rpy="0 -0.728855 0.261799"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="0.0254558 0.0254558 0.166" rpy="0 -0.728855 0.785398"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="0.00931749 0.0347733 0.166" rpy="0 -0.728855 1.309"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="-0.00931749 0.0347733 0.166" rpy="0 -0.728855 1.8326"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="-0.0254558 0.0254558 0.166" rpy="0 -0.728855 2.35619"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="-0.0347733 0.00931749 0.166" rpy="0 -0.728855 2.87979"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="-0.0347733 -0.00931749 0.166" rpy="0 -0.728855 3.40339"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="-0.0254558 -0.0254558 0.166" rpy="0 -0.728855 3.92699"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="-0.00931749 -0.0347733 0.166" rpy="0 -0.728855 4.45059"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="0.00931749 -0.0347733 0.166" rpy="0 -0.728855 4.97419"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="0.0254558 -0.0254558 0.166" rpy="0 -0.728855 5.49779"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="0.0347733 -0.00931749 0.166" rpy="0 -0.728855 6.02139"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="0.0207873 0.00861038 0.192" rpy="0 0 0.392699"/><geometry><box size="0.005 0.0186396 0.024"/></geometry></collision>
+    <collision><origin xyz="0.00861038 0.0207873 0.192" rpy="0 0 1.1781"/><geometry><box size="0.005 0.0186396 0.024"/></geometry></collision>
+    <collision><origin xyz="-0.00861038 0.0207873 0.192" rpy="0 0 1.9635"/><geometry><box size="0.005 0.0186396 0.024"/></geometry></collision>
+    <collision><origin xyz="-0.0207873 0.00861038 0.192" rpy="0 0 2.74889"/><geometry><box size="0.005 0.0186396 0.024"/></geometry></collision>
+    <collision><origin xyz="-0.0207873 -0.00861038 0.192" rpy="0 0 3.53429"/><geometry><box size="0.005 0.0186396 0.024"/></geometry></collision>
+    <collision><origin xyz="-0.00861038 -0.0207873 0.192" rpy="0 0 4.31969"/><geometry><box size="0.005 0.0186396 0.024"/></geometry></collision>
+    <collision><origin xyz="0.00861038 -0.0207873 0.192" rpy="0 0 5.10509"/><geometry><box size="0.005 0.0186396 0.024"/></geometry></collision>
+    <collision><origin xyz="0.0207873 -0.00861038 0.192" rpy="0 0 5.89049"/><geometry><box size="0.005 0.0186396 0.024"/></geometry></collision>
+    <collision><origin xyz="0.020233 0.00838077 0.21785" rpy="0 0 0.392699"/><geometry><box size="0.009 0.0181426 0.0277"/></geometry></collision>
+    <collision><origin xyz="0.00838077 0.020233 0.21785" rpy="0 0 1.1781"/><geometry><box size="0.009 0.0181426 0.0277"/></geometry></collision>
+    <collision><origin xyz="-0.00838077 0.020233 0.21785" rpy="0 0 1.9635"/><geometry><box size="0.009 0.0181426 0.0277"/></geometry></collision>
+    <collision><origin xyz="-0.020233 0.00838077 0.21785" rpy="0 0 2.74889"/><geometry><box size="0.009 0.0181426 0.0277"/></geometry></collision>
+    <collision><origin xyz="-0.020233 -0.00838077 0.21785" rpy="0 0 3.53429"/><geometry><box size="0.009 0.0181426 0.0277"/></geometry></collision>
+    <collision><origin xyz="-0.00838077 -0.020233 0.21785" rpy="0 0 4.31969"/><geometry><box size="0.009 0.0181426 0.0277"/></geometry></collision>
+    <collision><origin xyz="0.00838077 -0.020233 0.21785" rpy="0 0 5.10509"/><geometry><box size="0.009 0.0181426 0.0277"/></geometry></collision>
+    <collision><origin xyz="0.020233 -0.00838077 0.21785" rpy="0 0 5.89049"/><geometry><box size="0.009 0.0181426 0.0277"/></geometry></collision>
+  </link>
+  <link name="bottle_top_dispenser_valve_block">
+    <inertial><origin xyz="-0.00416547 -0.000215226 0.0531185" rpy="0 0 0"/><mass value="0.235335"/><inertia ixx="0.000856875" ixy="2.10981e-07" ixz="-1.09645e-06" iyy="0.000909099" iyz="9.52979e-08" izz="0.00011548"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bottle_top_dispenser_valve_block.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0108" rpy="0 0 0"/><geometry><cylinder radius="0.0286" length="0.021"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0555" rpy="0 0 0"/><geometry><cylinder radius="0.0242" length="0.068"/></geometry></collision>
+    <collision><origin xyz="0.0145855 0.00390817 0.14275" rpy="0 0 0.261799"/><geometry><box size="0.0018 0.00809207 0.1045"/></geometry></collision>
+    <collision><origin xyz="0.0106773 0.0106773 0.14275" rpy="0 0 0.785398"/><geometry><box size="0.0018 0.00809207 0.1045"/></geometry></collision>
+    <collision><origin xyz="0.00390817 0.0145855 0.14275" rpy="0 0 1.309"/><geometry><box size="0.0018 0.00809207 0.1045"/></geometry></collision>
+    <collision><origin xyz="-0.00390817 0.0145855 0.14275" rpy="0 0 1.8326"/><geometry><box size="0.0018 0.00809207 0.1045"/></geometry></collision>
+    <collision><origin xyz="-0.0106773 0.0106773 0.14275" rpy="0 0 2.35619"/><geometry><box size="0.0018 0.00809207 0.1045"/></geometry></collision>
+    <collision><origin xyz="-0.0145855 0.00390817 0.14275" rpy="0 0 2.87979"/><geometry><box size="0.0018 0.00809207 0.1045"/></geometry></collision>
+    <collision><origin xyz="-0.0145855 -0.00390817 0.14275" rpy="0 0 3.40339"/><geometry><box size="0.0018 0.00809207 0.1045"/></geometry></collision>
+    <collision><origin xyz="-0.0106773 -0.0106773 0.14275" rpy="0 0 3.92699"/><geometry><box size="0.0018 0.00809207 0.1045"/></geometry></collision>
+    <collision><origin xyz="-0.00390817 -0.0145855 0.14275" rpy="0 0 4.45059"/><geometry><box size="0.0018 0.00809207 0.1045"/></geometry></collision>
+    <collision><origin xyz="0.00390817 -0.0145855 0.14275" rpy="0 0 4.97419"/><geometry><box size="0.0018 0.00809207 0.1045"/></geometry></collision>
+    <collision><origin xyz="0.0106773 -0.0106773 0.14275" rpy="0 0 5.49779"/><geometry><box size="0.0018 0.00809207 0.1045"/></geometry></collision>
+    <collision><origin xyz="0.0145855 -0.00390817 0.14275" rpy="0 0 6.02139"/><geometry><box size="0.0018 0.00809207 0.1045"/></geometry></collision>
+    <collision><origin xyz="-0.031 0 0.052" rpy="0 1.5708 0"/><geometry><cylinder radius="0.0122" length="0.02"/></geometry></collision>
+    <collision><origin xyz="-0.0735 0 0.052" rpy="0 1.5708 0"/><geometry><cylinder radius="0.008" length="0.065"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.106" rpy="0 0 0"/><geometry><cylinder radius="0.0048" length="0.212"/></geometry></collision>
+  </link>
+  <link name="bottle_top_dispenser_piston_head">
+    <inertial><origin xyz="-4.87539e-10 0.000190542 0.0709388" rpy="0 0 0"/><mass value="0.12078"/><inertia ixx="0.000275583" ixy="0" ixz="-4.15935e-12" iyy="0.000276154" iyz="4.97093e-07" izz="4.18198e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bottle_top_dispenser_piston_head.glb"/></geometry></visual>
+    <collision><origin xyz="0.0242447 0.00649636 0.056" rpy="0 0 0.261799"/><geometry><box size="0.0026 0.013451 0.112"/></geometry></collision>
+    <collision><origin xyz="0.0177484 0.0177484 0.056" rpy="0 0 0.785398"/><geometry><box size="0.0026 0.013451 0.112"/></geometry></collision>
+    <collision><origin xyz="0.00649636 0.0242447 0.056" rpy="0 0 1.309"/><geometry><box size="0.0026 0.013451 0.112"/></geometry></collision>
+    <collision><origin xyz="-0.00649636 0.0242447 0.056" rpy="0 0 1.8326"/><geometry><box size="0.0026 0.013451 0.112"/></geometry></collision>
+    <collision><origin xyz="-0.0177484 0.0177484 0.056" rpy="0 0 2.35619"/><geometry><box size="0.0026 0.013451 0.112"/></geometry></collision>
+    <collision><origin xyz="-0.0242447 0.00649636 0.056" rpy="0 0 2.87979"/><geometry><box size="0.0026 0.013451 0.112"/></geometry></collision>
+    <collision><origin xyz="-0.0242447 -0.00649636 0.056" rpy="0 0 3.40339"/><geometry><box size="0.0026 0.013451 0.112"/></geometry></collision>
+    <collision><origin xyz="-0.0177484 -0.0177484 0.056" rpy="0 0 3.92699"/><geometry><box size="0.0026 0.013451 0.112"/></geometry></collision>
+    <collision><origin xyz="-0.00649636 -0.0242447 0.056" rpy="0 0 4.45059"/><geometry><box size="0.0026 0.013451 0.112"/></geometry></collision>
+    <collision><origin xyz="0.00649636 -0.0242447 0.056" rpy="0 0 4.97419"/><geometry><box size="0.0026 0.013451 0.112"/></geometry></collision>
+    <collision><origin xyz="0.0177484 -0.0177484 0.056" rpy="0 0 5.49779"/><geometry><box size="0.0026 0.013451 0.112"/></geometry></collision>
+    <collision><origin xyz="0.0242447 -0.00649636 0.056" rpy="0 0 6.02139"/><geometry><box size="0.0026 0.013451 0.112"/></geometry></collision>
+    <collision><origin xyz="0 0 0.1215" rpy="0 0 0"/><geometry><cylinder radius="0.029" length="0.019"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0029" rpy="0 0 0"/><geometry><cylinder radius="0.0138" length="0.0128"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0605" rpy="0 0 0"/><geometry><cylinder radius="0.006" length="0.103"/></geometry></collision>
+  </link>
+  <link name="bottle_top_dispenser_volume_slider">
+    <inertial><origin xyz="0.000105652 -0.00251061 -2.78114e-11" rpy="0 0 0"/><mass value="0.000894203"/><inertia ixx="1.84828e-08" ixy="-8.60295e-11" ixz="0" iyy="1.59999e-08" iyz="0" izz="1.77446e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bottle_top_dispenser_volume_slider.glb"/></geometry></visual>
+    <collision><origin xyz="0 -0.0038 0" rpy="0 0 0"/><geometry><box size="0.011 0.0076 0.012"/></geometry></collision>
+    <collision><origin xyz="0 0.0036 0" rpy="0 0 0"/><geometry><box size="0.0044 0.0092 0.004"/></geometry></collision>
+  </link>
+  <link name="bottle_top_dispenser_recirculation_valve">
+    <inertial><origin xyz="-0.00392706 -0.00650841 5.52555e-10" rpy="0 0 0"/><mass value="0.00215772"/><inertia ixx="3.8266e-08" ixy="-7.76067e-10" ixz="0" iyy="1.61053e-07" iyz="0" izz="1.37072e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bottle_top_dispenser_recirculation_valve.glb"/></geometry></visual>
+    <collision><origin xyz="0 -0.0065 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0088" length="0.007"/></geometry></collision>
+    <collision><origin xyz="-0.013 -0.0066 0" rpy="0 0 0"/><geometry><box size="0.022 0.005 0.0074"/></geometry></collision>
+  </link>
+  <link name="bottle_top_dispenser_nozzle">
+    <inertial><origin xyz="-0.000266702 -2.24364e-10 -0.0131214" rpy="0 0 0"/><mass value="0.00476845"/><inertia ixx="9.03349e-07" ixy="0" ixz="-2.4009e-08" iyy="9.11442e-07" iyz="0" izz="9.12732e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bottle_top_dispenser_nozzle.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.007" length="0.011"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.018" rpy="0 0 0"/><geometry><cylinder radius="0.006" length="0.025"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.038" rpy="0 0 0"/><geometry><cylinder radius="0.0028" length="0.016"/></geometry></collision>
+  </link>
+  <link name="bottle_top_dispenser_nozzle_cap">
+    <inertial><origin xyz="0.0073962 2.70442e-10 -0.00346547" rpy="0 0 0"/><mass value="0.00039692"/><inertia ixx="5.0421e-09" ixy="0" ixz="5.33686e-11" iyy="7.26003e-09" iyz="0" izz="9.22107e-09"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bottle_top_dispenser_nozzle_cap.glb"/></geometry></visual>
+    <collision><origin xyz="0.0075 0 -0.0055" rpy="0 0 0"/><geometry><cylinder radius="0.0056" length="0.002"/></geometry></collision>
+  </link>
+  <joint name="bottle_top_dispenser_valve_block_joint" type="continuous">
+    <parent link="bottle_top_dispenser_body"/><child link="bottle_top_dispenser_valve_block"/>
+    <origin xyz="0 0 0.232" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit effort="20" velocity="1"/>
+  </joint>
+  <joint name="bottle_top_dispenser_piston_head_joint" type="prismatic">
+    <parent link="bottle_top_dispenser_valve_block"/><child link="bottle_top_dispenser_piston_head"/>
+    <origin xyz="0 0 0.092" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.0812" effort="20" velocity="1"/>
+  </joint>
+  <joint name="bottle_top_dispenser_volume_slider_joint" type="prismatic">
+    <parent link="bottle_top_dispenser_piston_head"/><child link="bottle_top_dispenser_volume_slider"/>
+    <origin xyz="0 -0.026 0.0858798" rpy="0 0 0"/><axis xyz="0 0 -1"/>
+    <limit lower="0" upper="0.0731" effort="20" velocity="1"/>
+  </joint>
+  <joint name="bottle_top_dispenser_recirculation_valve_joint" type="revolute">
+    <parent link="bottle_top_dispenser_valve_block"/><child link="bottle_top_dispenser_recirculation_valve"/>
+    <origin xyz="0 -0.0235 0.055" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.57" effort="20" velocity="1"/>
+  </joint>
+  <joint name="bottle_top_dispenser_nozzle_joint" type="revolute">
+    <parent link="bottle_top_dispenser_valve_block"/><child link="bottle_top_dispenser_nozzle"/>
+    <origin xyz="-0.112 0 0.052" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="0" upper="0.7" effort="20" velocity="1"/>
+  </joint>
+  <joint name="bottle_top_dispenser_nozzle_cap_joint" type="revolute">
+    <parent link="bottle_top_dispenser_nozzle"/><child link="bottle_top_dispenser_nozzle_cap"/>
+    <origin xyz="-0.0075 0 -0.0425" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="0" upper="2.6" effort="20" velocity="1"/>
+  </joint>
+  <link name="bottle_top_dispenser_bottle_volume"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bottle_top_dispenser_bottle_volume_fixed" type="fixed"><parent link="bottle_top_dispenser_body"/><child link="bottle_top_dispenser_bottle_volume"/><origin xyz="0 0 0.08" rpy="0 0 0"/></joint>
+  <link name="bottle_top_dispenser_bottle_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bottle_top_dispenser_bottle_grip_fixed" type="fixed"><parent link="bottle_top_dispenser_body"/><child link="bottle_top_dispenser_bottle_grip"/><origin xyz="0 0 0.085" rpy="0 -1.5708 0"/></joint>
+  <link name="bottle_top_dispenser_neck_adapter"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bottle_top_dispenser_neck_adapter_fixed" type="fixed"><parent link="bottle_top_dispenser_body"/><child link="bottle_top_dispenser_neck_adapter"/><origin xyz="0 0 0.2317" rpy="0 0 0"/></joint>
+  <link name="bottle_top_dispenser_head_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bottle_top_dispenser_head_grip_fixed" type="fixed"><parent link="bottle_top_dispenser_piston_head"/><child link="bottle_top_dispenser_head_grip"/><origin xyz="0 0 0.1225" rpy="0 0 0"/></joint>
+  <link name="bottle_top_dispenser_volume_slider_pad"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bottle_top_dispenser_volume_slider_pad_fixed" type="fixed"><parent link="bottle_top_dispenser_volume_slider"/><child link="bottle_top_dispenser_volume_slider_pad"/><origin xyz="0 -0.0076 0" rpy="0 0 0"/></joint>
+  <link name="bottle_top_dispenser_recirculation_valve_tip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bottle_top_dispenser_recirculation_valve_tip_fixed" type="fixed"><parent link="bottle_top_dispenser_recirculation_valve"/><child link="bottle_top_dispenser_recirculation_valve_tip"/><origin xyz="-0.022 -0.0066 0" rpy="0 0 0"/></joint>
+  <link name="bottle_top_dispenser_dispense_outlet"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bottle_top_dispenser_dispense_outlet_fixed" type="fixed"><parent link="bottle_top_dispenser_nozzle"/><child link="bottle_top_dispenser_dispense_outlet"/><origin xyz="0 0 -0.046" rpy="3.14159 0 0"/></joint>
+  <link name="bottle_top_dispenser_nozzle_cap_tab"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bottle_top_dispenser_nozzle_cap_tab_fixed" type="fixed"><parent link="bottle_top_dispenser_nozzle_cap"/><child link="bottle_top_dispenser_nozzle_cap_tab"/><origin xyz="0.015 0 -0.0012" rpy="0 0 0"/></joint>
+</robot>

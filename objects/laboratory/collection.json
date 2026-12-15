@@ -6,7 +6,7 @@
       "title": "Laboratory",
       "blurb": "Portable laboratory instruments and sample-handling equipment, with articulated and rigid models.",
       "added": "2026-10-22",
-      "count": 5
+      "count": 6
     }
   ],
   "objects": [
@@ -218,6 +218,122 @@
       },
       "variant_of": null,
       "folder": "tube_rack"
+    },
+    {
+      "id": "174",
+      "slug": "bottle_top_dispenser",
+      "name": "Bottle-Top Dispenser",
+      "desc": "Hand-operated piston dispenser on a one-litre glass bottle; the head lifts to draw liquid, a slider sets 5 to 50 ml, and the valve block swivels 360 degrees on the bottle.",
+      "size": [
+        0.1708,
+        0.1011,
+        0.4548
+      ],
+      "size_basis": "Visual bounds at zero joint positions, including handles; metres, X/Y/Z.",
+      "joints": [
+        {
+          "name": "bottle_top_dispenser_valve_block_joint",
+          "type": "continuous",
+          "lower": null,
+          "upper": null,
+          "inspect": 0.0
+        },
+        {
+          "name": "bottle_top_dispenser_piston_head_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.0812,
+          "inspect": 0.065
+        },
+        {
+          "name": "bottle_top_dispenser_volume_slider_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.0731,
+          "inspect": 0.0568
+        },
+        {
+          "name": "bottle_top_dispenser_recirculation_valve_joint",
+          "type": "revolute",
+          "lower": 0.0,
+          "upper": 1.57,
+          "inspect": 1.57
+        },
+        {
+          "name": "bottle_top_dispenser_nozzle_joint",
+          "type": "revolute",
+          "lower": 0.0,
+          "upper": 0.7,
+          "inspect": 0.45
+        },
+        {
+          "name": "bottle_top_dispenser_nozzle_cap_joint",
+          "type": "revolute",
+          "lower": 0.0,
+          "upper": 2.6,
+          "inspect": 2.2
+        }
+      ],
+      "frames": [
+        {
+          "name": "bottle_top_dispenser_bottle_volume",
+          "link": "bottle_top_dispenser_body",
+          "purpose": "container_volume"
+        },
+        {
+          "name": "bottle_top_dispenser_bottle_grip",
+          "link": "bottle_top_dispenser_body",
+          "purpose": "grasp"
+        },
+        {
+          "name": "bottle_top_dispenser_neck_adapter",
+          "link": "bottle_top_dispenser_body",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "bottle_top_dispenser_head_grip",
+          "link": "bottle_top_dispenser_piston_head",
+          "purpose": "grasp"
+        },
+        {
+          "name": "bottle_top_dispenser_volume_slider_pad",
+          "link": "bottle_top_dispenser_volume_slider",
+          "purpose": "control"
+        },
+        {
+          "name": "bottle_top_dispenser_recirculation_valve_tip",
+          "link": "bottle_top_dispenser_recirculation_valve",
+          "purpose": "control"
+        },
+        {
+          "name": "bottle_top_dispenser_dispense_outlet",
+          "link": "bottle_top_dispenser_nozzle",
+          "purpose": "dispense_outlet"
+        },
+        {
+          "name": "bottle_top_dispenser_nozzle_cap_tab",
+          "link": "bottle_top_dispenser_nozzle_cap",
+          "purpose": "grasp"
+        }
+      ],
+      "category": "laboratory",
+      "mobility": "articulated",
+      "added": "2026-12-15",
+      "fingerprint": {
+        "type": "bottle-top dispenser",
+        "joints": {
+          "continuous": 1,
+          "prismatic": 2,
+          "revolute": 3
+        },
+        "size_m": [
+          0.1708,
+          0.1011,
+          0.4548
+        ]
+      },
+      "variant_of": null,
+      "folder": "bottle_top_dispenser"
     }
   ]
 }
