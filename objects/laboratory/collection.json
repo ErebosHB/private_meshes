@@ -6,7 +6,7 @@
       "title": "Laboratory",
       "blurb": "Portable laboratory instruments and sample-handling equipment, with articulated and rigid models.",
       "added": "2026-10-22",
-      "count": 7
+      "count": 8
     }
   ],
   "objects": [
@@ -418,6 +418,107 @@
       },
       "variant_of": null,
       "folder": "laboratory_bottle"
+    },
+    {
+      "id": "176",
+      "slug": "adjustable_pipette",
+      "name": "Adjustable Pipette, Single Channel",
+      "desc": "Hand-held piston pipette for 100 to 1000 µl with a push button, a volume setting ring, a tip ejector and a fitted disposable tip.",
+      "size": [
+        0.0284,
+        0.0846,
+        0.3005
+      ],
+      "size_basis": "Visual bounds at zero joint positions, including handles; metres, X/Y/Z.",
+      "joints": [
+        {
+          "name": "adjustable_pipette_button_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.01804,
+          "inspect": 0.01429
+        },
+        {
+          "name": "adjustable_pipette_volume_ring_joint",
+          "type": "revolute",
+          "lower": -28.274,
+          "upper": 0.0,
+          "inspect": -1.57
+        },
+        {
+          "name": "adjustable_pipette_ejector_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.009,
+          "inspect": 0.009
+        },
+        {
+          "name": "adjustable_pipette_tip_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.03,
+          "inspect": 0.016
+        }
+      ],
+      "frames": [
+        {
+          "name": "adjustable_pipette_handle_grip",
+          "link": "adjustable_pipette_body",
+          "purpose": "grasp"
+        },
+        {
+          "name": "adjustable_pipette_finger_hook",
+          "link": "adjustable_pipette_body",
+          "purpose": "wall_mount"
+        },
+        {
+          "name": "adjustable_pipette_tip_cone",
+          "link": "adjustable_pipette_body",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "adjustable_pipette_button_top",
+          "link": "adjustable_pipette_button",
+          "purpose": "control"
+        },
+        {
+          "name": "adjustable_pipette_volume_ring_grip",
+          "link": "adjustable_pipette_volume_ring",
+          "purpose": "control"
+        },
+        {
+          "name": "adjustable_pipette_ejector_pad",
+          "link": "adjustable_pipette_ejector",
+          "purpose": "control"
+        },
+        {
+          "name": "adjustable_pipette_tip_volume",
+          "link": "adjustable_pipette_tip",
+          "purpose": "container_volume"
+        },
+        {
+          "name": "adjustable_pipette_tip_outlet",
+          "link": "adjustable_pipette_tip",
+          "purpose": "dispense_outlet"
+        }
+      ],
+      "category": "laboratory",
+      "mobility": "articulated",
+      "added": "2026-12-15",
+      "fingerprint": {
+        "type": "pipette",
+        "joints": {
+          "prismatic": 3,
+          "revolute": 1
+        },
+        "size_m": [
+          0.0284,
+          0.0846,
+          0.3005
+        ]
+      },
+      "variant_of": null,
+      "folder": "adjustable_pipette"
     }
   ]
 }

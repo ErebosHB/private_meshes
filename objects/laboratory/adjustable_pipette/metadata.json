@@ -1,0 +1,19 @@
+{
+  "device": "adjustable_pipette",
+  "rootLink": "adjustable_pipette_body",
+  "units": "metres",
+  "upAxis": "Z",
+  "joints": [
+    "adjustable_pipette_button_joint",
+    "adjustable_pipette_volume_ring_joint",
+    "adjustable_pipette_ejector_joint",
+    "adjustable_pipette_tip_joint"
+  ],
+  "assetRights": {
+    "author": "Yannick Schröder",
+    "copyright": "Copyright (c) 2026, Yannick Schröder",
+    "license": "BSD-3-Clause",
+    "licenseFile": "LICENSE.txt",
+    "noticeFile": "NOTICE.md"
+  }
+}

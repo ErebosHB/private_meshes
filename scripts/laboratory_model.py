@@ -43,8 +43,9 @@ PALETTE = {
     "ptfe": dict(color=(0.78, 0.79, 0.78), rough=0.4),
     "print": dict(color=(0.80, 0.80, 0.78), rough=0.7),
     "glass": dict(color=(0.96, 0.98, 0.98), rough=0.02, glass=True),
+    "clear_pp": dict(color=(0.93, 0.95, 0.95), rough=0.30, glass=True, alpha=0.5),
 }
-DENSITY = {"board": 905, "accent": 905, "dark": 905, "grey": 905, "ptfe": 2200, "glass": 2230}
+DENSITY = {"board": 905, "accent": 905, "dark": 905, "grey": 905, "ptfe": 2200, "glass": 2230, "clear_pp": 905}
 
 
 def material(name):
@@ -65,9 +66,11 @@ def material(name):
 
 def glass_for_export(on):
     """GLBs carry glass as plain alpha blending, which every URDF viewer understands."""
-    sh = material("glass").node_tree.nodes.get("Principled BSDF")
-    sh.inputs["Transmission Weight"].default_value = 0.0 if on else 1.0
-    sh.inputs["Alpha"].default_value = 0.28 if on else 1.0
+    for name, d in PALETTE.items():
+        if d.get("glass") and name in bpy.data.materials:
+            sh = bpy.data.materials[name].node_tree.nodes.get("Principled BSDF")
+            sh.inputs["Transmission Weight"].default_value = 0.0 if on else 1.0
+            sh.inputs["Alpha"].default_value = d.get("alpha", 0.28) if on else 1.0
 
 
 # ------------------------------------------------------------------------------------------ meshes
@@ -127,6 +130,26 @@ def thread(root, crest, z0, pitch, turns, width, per_turn=48):
     return finish(bm)
 
 
+def loft(sections, seg=SEG):
+    """Solid through superellipse sections (centre, u axis, v axis, half width, half height, exponent)."""
+    bm = bmesh.new()
+    rings = []
+    for c, u, v, a, b, n in sections:
+        row = []
+        for i in range(seg):
+            t = 2 * math.pi * i / seg
+            x, y = (math.copysign(abs(f) ** (2 / n), f) for f in (math.cos(t), math.sin(t)))
+            row.append(bm.verts.new(Vector(c) + Vector(u) * a * x + Vector(v) * b * y))
+        rings.append(row)
+    for a, b in zip(rings, rings[1:]):
+        for i in range(seg):
+            j = (i + 1) % seg
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    bm.faces.new(rings[0])
+    bm.faces.new(rings[-1])
+    return finish(bm)
+
+
 def ball(center, r):
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=r)
@@ -156,8 +179,8 @@ def patch(r, phi0, phi1, z0, z1):
     return bm
 
 
-def text(body, r, phi, z, size):
-    """Printed text wrapped on a vertical cylinder, centred on (phi, z)."""
+def glyphs(body, size):
+    """Flat text mesh in the XY plane, centred on the origin."""
     cu = bpy.data.curves.new("text", "FONT")
     cu.body, cu.size, cu.align_x, cu.align_y, cu.resolution_u = body, size, "CENTER", "CENTER", 3
     ob = bpy.data.objects.new("text", cu)
@@ -166,15 +189,33 @@ def text(body, r, phi, z, size):
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     bm = bmesh.new()
     bm.from_mesh(me)
+    bpy.data.objects.remove(ob)
+    bpy.data.curves.remove(cu)
+    bpy.data.meshes.remove(me)
+    return bm
+
+
+def text(body, r, phi, z, size):
+    """Printed text wrapped on a vertical cylinder, centred on (phi, z)."""
+    bm = glyphs(body, size)
     for v in bm.verts:
         v.co = on_cylinder(r, phi + v.co.x / r, z + v.co.y)
     bm.normal_update()
     for f in bm.faces:
         if f.normal.dot(Vector((f.calc_center_median().x, f.calc_center_median().y, 0))) < 0:
             f.normal_flip()
-    bpy.data.objects.remove(ob)
-    bpy.data.curves.remove(cu)
-    bpy.data.meshes.remove(me)
+    return bm
+
+
+def front_text(body, center, size, depth=lambda x: 0.0):
+    """Printed text facing the front (-Y); depth(x) lets it follow a curved face."""
+    bm = glyphs(body, size)
+    for v in bm.verts:
+        v.co = Vector((center[0] + v.co.x, center[1] + depth(v.co.x), center[2] + v.co.y))
+    bm.normal_update()
+    for f in bm.faces:
+        if f.normal.y > 0:
+            f.normal_flip()
     return bm
 
 
@@ -462,7 +503,7 @@ def studio(points):
     lo = Vector([min(p[i] for p in points) for i in range(3)])
     hi = Vector([max(p[i] for p in points) for i in range(3)])
     center, span = (lo + hi) / 2, max(hi - lo)
-    bpy.ops.mesh.primitive_plane_add(size=200 * span, location=(center.x, center.y, -0.0002))
+    bpy.ops.mesh.primitive_plane_add(size=200 * span, location=(center.x, center.y, min(0.0, lo.z) - 0.0002))
     ground = bpy.context.object
     gm = bpy.data.materials.new("Warm ivory background")
     gm.use_nodes = True
