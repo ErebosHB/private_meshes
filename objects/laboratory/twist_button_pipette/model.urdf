@@ -1,0 +1,185 @@
+<?xml version="1.0"?>
+<robot name="twist_button_pipette">
+  <link name="twist_button_pipette_body">
+    <inertial><origin xyz="6.46818e-09 0.00233579 0.18695" rpy="0 0 0"/><mass value="0.063935"/><inertia ixx="8.36855e-05" ixy="-1.64629e-10" ixz="0" iyy="7.78461e-05" iyz="-5.20221e-06" izz="1.14267e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/twist_button_pipette_body.glb"/></geometry></visual>
+    <collision><origin xyz="0.00936948 0.00251054 0.13925" rpy="0 0 0.261799"/><geometry><box size="0.0042 0.00519821 0.0165"/></geometry></collision>
+    <collision><origin xyz="0.00685894 0.00685894 0.13925" rpy="0 0 0.785398"/><geometry><box size="0.0042 0.00519821 0.0165"/></geometry></collision>
+    <collision><origin xyz="0.00251054 0.00936948 0.13925" rpy="0 0 1.309"/><geometry><box size="0.0042 0.00519821 0.0165"/></geometry></collision>
+    <collision><origin xyz="-0.00251054 0.00936948 0.13925" rpy="0 0 1.8326"/><geometry><box size="0.0042 0.00519821 0.0165"/></geometry></collision>
+    <collision><origin xyz="-0.00685894 0.00685894 0.13925" rpy="0 0 2.35619"/><geometry><box size="0.0042 0.00519821 0.0165"/></geometry></collision>
+    <collision><origin xyz="-0.00936948 0.00251054 0.13925" rpy="0 0 2.87979"/><geometry><box size="0.0042 0.00519821 0.0165"/></geometry></collision>
+    <collision><origin xyz="-0.00936948 -0.00251054 0.13925" rpy="0 0 3.40339"/><geometry><box size="0.0042 0.00519821 0.0165"/></geometry></collision>
+    <collision><origin xyz="-0.00685894 -0.00685894 0.13925" rpy="0 0 3.92699"/><geometry><box size="0.0042 0.00519821 0.0165"/></geometry></collision>
+    <collision><origin xyz="-0.00251054 -0.00936948 0.13925" rpy="0 0 4.45059"/><geometry><box size="0.0042 0.00519821 0.0165"/></geometry></collision>
+    <collision><origin xyz="0.00251054 -0.00936948 0.13925" rpy="0 0 4.97419"/><geometry><box size="0.0042 0.00519821 0.0165"/></geometry></collision>
+    <collision><origin xyz="0.00685894 -0.00685894 0.13925" rpy="0 0 5.49779"/><geometry><box size="0.0042 0.00519821 0.0165"/></geometry></collision>
+    <collision><origin xyz="0.00936948 -0.00251054 0.13925" rpy="0 0 6.02139"/><geometry><box size="0.0042 0.00519821 0.0165"/></geometry></collision>
+    <collision><origin xyz="0 0 0.156" rpy="0 0 0"/><geometry><cylinder radius="0.0118" length="0.017"/></geometry></collision>
+    <collision><origin xyz="0 0 0.18655" rpy="0 0 0"/><geometry><box size="0.0272 0.033 0.0439"/></geometry></collision>
+    <collision><origin xyz="-0.0101 0 0.22175" rpy="0 0 0"/><geometry><box size="0.007 0.033 0.0265"/></geometry></collision>
+    <collision><origin xyz="0 -0.01155 0.22175" rpy="0 0 0"/><geometry><box size="0.0132 0.0099 0.0265"/></geometry></collision>
+    <collision><origin xyz="0.0101 0 0.22175" rpy="0 0 0"/><geometry><box size="0.007 0.033 0.0265"/></geometry></collision>
+    <collision><origin xyz="0 0.01155 0.22175" rpy="0 0 0"/><geometry><box size="0.0132 0.0099 0.0265"/></geometry></collision>
+    <collision><origin xyz="0 0 0.096" rpy="0 0 0"/><geometry><cylinder radius="0.0026" length="0.108"/></geometry></collision>
+    <collision><origin xyz="0 0.027 0.2235" rpy="0.35 0 0"/><geometry><box size="0.015 0.022 0.009"/></geometry></collision>
+    <collision><origin xyz="0 0.046 0.218" rpy="-0.85 0 0"/><geometry><box size="0.013 0.02 0.0062"/></geometry></collision>
+  </link>
+  <link name="twist_button_pipette_button">
+    <inertial><origin xyz="-2.23827e-11 -4.89622e-12 0.0132573" rpy="0 0 0"/><mass value="0.00954835"/><inertia ixx="1.26419e-06" ixy="0" ixz="0" iyy="1.26419e-06" iyz="0" izz="1.71319e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/twist_button_pipette_button.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0163" rpy="0 0 0"/><geometry><cylinder radius="0.006" length="0.0325"/></geometry></collision>
+  </link>
+  <link name="twist_button_pipette_volume_dial">
+    <inertial><origin xyz="-4.43323e-10 3.10964e-11 0.00690002" rpy="0 0 0"/><mass value="0.00222784"/><inertia ixx="1.08075e-07" ixy="0" ixz="0" iyy="1.08075e-07" iyz="0" izz="1.50399e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/twist_button_pipette_volume_dial.glb"/></geometry></visual>
+    <collision><origin xyz="0.0078723 0.00210938 0.0069" rpy="0 0 0.261799"/><geometry><box size="0.0035 0.00436757 0.0138"/></geometry></collision>
+    <collision><origin xyz="0.00576292 0.00576292 0.0069" rpy="0 0 0.785398"/><geometry><box size="0.0035 0.00436757 0.0138"/></geometry></collision>
+    <collision><origin xyz="0.00210938 0.0078723 0.0069" rpy="0 0 1.309"/><geometry><box size="0.0035 0.00436757 0.0138"/></geometry></collision>
+    <collision><origin xyz="-0.00210938 0.0078723 0.0069" rpy="0 0 1.8326"/><geometry><box size="0.0035 0.00436757 0.0138"/></geometry></collision>
+    <collision><origin xyz="-0.00576292 0.00576292 0.0069" rpy="0 0 2.35619"/><geometry><box size="0.0035 0.00436757 0.0138"/></geometry></collision>
+    <collision><origin xyz="-0.0078723 0.00210938 0.0069" rpy="0 0 2.87979"/><geometry><box size="0.0035 0.00436757 0.0138"/></geometry></collision>
+    <collision><origin xyz="-0.0078723 -0.00210938 0.0069" rpy="0 0 3.40339"/><geometry><box size="0.0035 0.00436757 0.0138"/></geometry></collision>
+    <collision><origin xyz="-0.00576292 -0.00576292 0.0069" rpy="0 0 3.92699"/><geometry><box size="0.0035 0.00436757 0.0138"/></geometry></collision>
+    <collision><origin xyz="-0.00210938 -0.0078723 0.0069" rpy="0 0 4.45059"/><geometry><box size="0.0035 0.00436757 0.0138"/></geometry></collision>
+    <collision><origin xyz="0.00210938 -0.0078723 0.0069" rpy="0 0 4.97419"/><geometry><box size="0.0035 0.00436757 0.0138"/></geometry></collision>
+    <collision><origin xyz="0.00576292 -0.00576292 0.0069" rpy="0 0 5.49779"/><geometry><box size="0.0035 0.00436757 0.0138"/></geometry></collision>
+    <collision><origin xyz="0.0078723 -0.00210938 0.0069" rpy="0 0 6.02139"/><geometry><box size="0.0035 0.00436757 0.0138"/></geometry></collision>
+  </link>
+  <link name="twist_button_pipette_button_cap">
+    <inertial><origin xyz="3.11171e-11 4.19604e-12 0.00166941" rpy="0 0 0"/><mass value="0.000720521"/><inertia ixx="1.44067e-08" ixy="0" ixz="0" iyy="1.44067e-08" iyz="0" izz="2.74676e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/twist_button_pipette_button_cap.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0017" rpy="0 0 0"/><geometry><cylinder radius="0.0088" length="0.0034"/></geometry></collision>
+  </link>
+  <link name="twist_button_pipette_ejector">
+    <inertial><origin xyz="-3.35116e-08 -0.00828808 0.19553" rpy="0 0 0"/><mass value="0.0035349"/><inertia ixx="1.17158e-05" ixy="0" ixz="-6.72188e-12" iyy="1.15463e-05" iyz="1.52002e-06" izz="3.74319e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/twist_button_pipette_ejector.glb"/></geometry></visual>
+    <collision><origin xyz="0.00554328 0.0022961 0.13325" rpy="0 0 0.392699"/><geometry><box size="0.002 0.00497056 0.0235"/></geometry></collision>
+    <collision><origin xyz="0.0022961 0.00554328 0.13325" rpy="0 0 1.1781"/><geometry><box size="0.002 0.00497056 0.0235"/></geometry></collision>
+    <collision><origin xyz="-0.0022961 0.00554328 0.13325" rpy="0 0 1.9635"/><geometry><box size="0.002 0.00497056 0.0235"/></geometry></collision>
+    <collision><origin xyz="-0.00554328 0.0022961 0.13325" rpy="0 0 2.74889"/><geometry><box size="0.002 0.00497056 0.0235"/></geometry></collision>
+    <collision><origin xyz="-0.00554328 -0.0022961 0.13325" rpy="0 0 3.53429"/><geometry><box size="0.002 0.00497056 0.0235"/></geometry></collision>
+    <collision><origin xyz="-0.0022961 -0.00554328 0.13325" rpy="0 0 4.31969"/><geometry><box size="0.002 0.00497056 0.0235"/></geometry></collision>
+    <collision><origin xyz="0.0022961 -0.00554328 0.13325" rpy="0 0 5.10509"/><geometry><box size="0.002 0.00497056 0.0235"/></geometry></collision>
+    <collision><origin xyz="0.00554328 -0.0022961 0.13325" rpy="0 0 5.89049"/><geometry><box size="0.002 0.00497056 0.0235"/></geometry></collision>
+    <collision><origin xyz="0 -0.0182 0.2489" rpy="0 0 0"/><geometry><box size="0.023 0.0146 0.0054"/></geometry></collision>
+  </link>
+  <link name="twist_button_pipette_height_screw">
+    <inertial><origin xyz="8.09727e-11 5.56687e-10 4.9833e-10" rpy="0 0 0"/><mass value="0.00105301"/><inertia ixx="4.52736e-08" ixy="0" ixz="0" iyy="4.52736e-08" iyz="0" izz="7.4828e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/twist_button_pipette_height_screw.glb"/></geometry></visual>
+    <collision><origin xyz="0.00816207 0.00218702 0" rpy="0 0 0.261799"/><geometry><box size="0.0023 0.00452834 0.01"/></geometry></collision>
+    <collision><origin xyz="0.00597505 0.00597505 0" rpy="0 0 0.785398"/><geometry><box size="0.0023 0.00452834 0.01"/></geometry></collision>
+    <collision><origin xyz="0.00218702 0.00816207 0" rpy="0 0 1.309"/><geometry><box size="0.0023 0.00452834 0.01"/></geometry></collision>
+    <collision><origin xyz="-0.00218702 0.00816207 0" rpy="0 0 1.8326"/><geometry><box size="0.0023 0.00452834 0.01"/></geometry></collision>
+    <collision><origin xyz="-0.00597505 0.00597505 0" rpy="0 0 2.35619"/><geometry><box size="0.0023 0.00452834 0.01"/></geometry></collision>
+    <collision><origin xyz="-0.00816207 0.00218702 0" rpy="0 0 2.87979"/><geometry><box size="0.0023 0.00452834 0.01"/></geometry></collision>
+    <collision><origin xyz="-0.00816207 -0.00218702 0" rpy="0 0 3.40339"/><geometry><box size="0.0023 0.00452834 0.01"/></geometry></collision>
+    <collision><origin xyz="-0.00597505 -0.00597505 0" rpy="0 0 3.92699"/><geometry><box size="0.0023 0.00452834 0.01"/></geometry></collision>
+    <collision><origin xyz="-0.00218702 -0.00816207 0" rpy="0 0 4.45059"/><geometry><box size="0.0023 0.00452834 0.01"/></geometry></collision>
+    <collision><origin xyz="0.00218702 -0.00816207 0" rpy="0 0 4.97419"/><geometry><box size="0.0023 0.00452834 0.01"/></geometry></collision>
+    <collision><origin xyz="0.00597505 -0.00597505 0" rpy="0 0 5.49779"/><geometry><box size="0.0023 0.00452834 0.01"/></geometry></collision>
+    <collision><origin xyz="0.00816207 -0.00218702 0" rpy="0 0 6.02139"/><geometry><box size="0.0023 0.00452834 0.01"/></geometry></collision>
+  </link>
+  <link name="twist_button_pipette_ejector_sleeve">
+    <inertial><origin xyz="-1.44378e-11 8.24218e-11 0.0914791" rpy="0 0 0"/><mass value="0.00279997"/><inertia ixx="1.08751e-06" ixy="0" ixz="0" iyy="1.08751e-06" iyz="0" izz="7.0785e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/twist_button_pipette_ejector_sleeve.glb"/></geometry></visual>
+    <collision><origin xyz="0.00351074 0.0014542 0.06505" rpy="0 0 0.392699"/><geometry><box size="0.0012 0.00314802 0.0299"/></geometry></collision>
+    <collision><origin xyz="0.0014542 0.00351074 0.06505" rpy="0 0 1.1781"/><geometry><box size="0.0012 0.00314802 0.0299"/></geometry></collision>
+    <collision><origin xyz="-0.0014542 0.00351074 0.06505" rpy="0 0 1.9635"/><geometry><box size="0.0012 0.00314802 0.0299"/></geometry></collision>
+    <collision><origin xyz="-0.00351074 0.0014542 0.06505" rpy="0 0 2.74889"/><geometry><box size="0.0012 0.00314802 0.0299"/></geometry></collision>
+    <collision><origin xyz="-0.00351074 -0.0014542 0.06505" rpy="0 0 3.53429"/><geometry><box size="0.0012 0.00314802 0.0299"/></geometry></collision>
+    <collision><origin xyz="-0.0014542 -0.00351074 0.06505" rpy="0 0 4.31969"/><geometry><box size="0.0012 0.00314802 0.0299"/></geometry></collision>
+    <collision><origin xyz="0.0014542 -0.00351074 0.06505" rpy="0 0 5.10509"/><geometry><box size="0.0012 0.00314802 0.0299"/></geometry></collision>
+    <collision><origin xyz="0.00351074 -0.0014542 0.06505" rpy="0 0 5.89049"/><geometry><box size="0.0012 0.00314802 0.0299"/></geometry></collision>
+    <collision><origin xyz="0.00517373 0.00214303 0.0996" rpy="0 0 0.392699"/><geometry><box size="0.0016 0.00463919 0.0392"/></geometry></collision>
+    <collision><origin xyz="0.00214303 0.00517373 0.0996" rpy="0 0 1.1781"/><geometry><box size="0.0016 0.00463919 0.0392"/></geometry></collision>
+    <collision><origin xyz="-0.00214303 0.00517373 0.0996" rpy="0 0 1.9635"/><geometry><box size="0.0016 0.00463919 0.0392"/></geometry></collision>
+    <collision><origin xyz="-0.00517373 0.00214303 0.0996" rpy="0 0 2.74889"/><geometry><box size="0.0016 0.00463919 0.0392"/></geometry></collision>
+    <collision><origin xyz="-0.00517373 -0.00214303 0.0996" rpy="0 0 3.53429"/><geometry><box size="0.0016 0.00463919 0.0392"/></geometry></collision>
+    <collision><origin xyz="-0.00214303 -0.00517373 0.0996" rpy="0 0 4.31969"/><geometry><box size="0.0016 0.00463919 0.0392"/></geometry></collision>
+    <collision><origin xyz="0.00214303 -0.00517373 0.0996" rpy="0 0 5.10509"/><geometry><box size="0.0016 0.00463919 0.0392"/></geometry></collision>
+    <collision><origin xyz="0.00517373 -0.00214303 0.0996" rpy="0 0 5.89049"/><geometry><box size="0.0016 0.00463919 0.0392"/></geometry></collision>
+  </link>
+  <link name="twist_button_pipette_tip">
+    <inertial><origin xyz="-2.01714e-10 -1.39222e-10 0.0371799" rpy="0 0 0"/><mass value="0.000280701"/><inertia ixx="3.90033e-08" ixy="0" ixz="0" iyy="3.90033e-08" iyz="0" izz="1.9467e-09"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/twist_button_pipette_tip.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.008" rpy="0 0 0"/><geometry><cylinder radius="0.0007" length="0.016"/></geometry></collision>
+    <collision><origin xyz="0.00147821 0.000612293 0.023" rpy="0 0 0.392699"/><geometry><box size="0.0006 0.00132548 0.014"/></geometry></collision>
+    <collision><origin xyz="0.000612293 0.00147821 0.023" rpy="0 0 1.1781"/><geometry><box size="0.0006 0.00132548 0.014"/></geometry></collision>
+    <collision><origin xyz="-0.000612293 0.00147821 0.023" rpy="0 0 1.9635"/><geometry><box size="0.0006 0.00132548 0.014"/></geometry></collision>
+    <collision><origin xyz="-0.00147821 0.000612293 0.023" rpy="0 0 2.74889"/><geometry><box size="0.0006 0.00132548 0.014"/></geometry></collision>
+    <collision><origin xyz="-0.00147821 -0.000612293 0.023" rpy="0 0 3.53429"/><geometry><box size="0.0006 0.00132548 0.014"/></geometry></collision>
+    <collision><origin xyz="-0.000612293 -0.00147821 0.023" rpy="0 0 4.31969"/><geometry><box size="0.0006 0.00132548 0.014"/></geometry></collision>
+    <collision><origin xyz="0.000612293 -0.00147821 0.023" rpy="0 0 5.10509"/><geometry><box size="0.0006 0.00132548 0.014"/></geometry></collision>
+    <collision><origin xyz="0.00147821 -0.000612293 0.023" rpy="0 0 5.89049"/><geometry><box size="0.0006 0.00132548 0.014"/></geometry></collision>
+    <collision><origin xyz="0.0023097 0.000956709 0.03585" rpy="0 0 0.392699"/><geometry><box size="0.0004 0.00207107 0.0117"/></geometry></collision>
+    <collision><origin xyz="0.000956709 0.0023097 0.03585" rpy="0 0 1.1781"/><geometry><box size="0.0004 0.00207107 0.0117"/></geometry></collision>
+    <collision><origin xyz="-0.000956709 0.0023097 0.03585" rpy="0 0 1.9635"/><geometry><box size="0.0004 0.00207107 0.0117"/></geometry></collision>
+    <collision><origin xyz="-0.0023097 0.000956709 0.03585" rpy="0 0 2.74889"/><geometry><box size="0.0004 0.00207107 0.0117"/></geometry></collision>
+    <collision><origin xyz="-0.0023097 -0.000956709 0.03585" rpy="0 0 3.53429"/><geometry><box size="0.0004 0.00207107 0.0117"/></geometry></collision>
+    <collision><origin xyz="-0.000956709 -0.0023097 0.03585" rpy="0 0 4.31969"/><geometry><box size="0.0004 0.00207107 0.0117"/></geometry></collision>
+    <collision><origin xyz="0.000956709 -0.0023097 0.03585" rpy="0 0 5.10509"/><geometry><box size="0.0004 0.00207107 0.0117"/></geometry></collision>
+    <collision><origin xyz="0.0023097 -0.000956709 0.03585" rpy="0 0 5.89049"/><geometry><box size="0.0004 0.00207107 0.0117"/></geometry></collision>
+    <collision><origin xyz="0.00295641 0.00122459 0.04605" rpy="0 0 0.392699"/><geometry><box size="0.0008 0.00265097 0.0071"/></geometry></collision>
+    <collision><origin xyz="0.00122459 0.00295641 0.04605" rpy="0 0 1.1781"/><geometry><box size="0.0008 0.00265097 0.0071"/></geometry></collision>
+    <collision><origin xyz="-0.00122459 0.00295641 0.04605" rpy="0 0 1.9635"/><geometry><box size="0.0008 0.00265097 0.0071"/></geometry></collision>
+    <collision><origin xyz="-0.00295641 0.00122459 0.04605" rpy="0 0 2.74889"/><geometry><box size="0.0008 0.00265097 0.0071"/></geometry></collision>
+    <collision><origin xyz="-0.00295641 -0.00122459 0.04605" rpy="0 0 3.53429"/><geometry><box size="0.0008 0.00265097 0.0071"/></geometry></collision>
+    <collision><origin xyz="-0.00122459 -0.00295641 0.04605" rpy="0 0 4.31969"/><geometry><box size="0.0008 0.00265097 0.0071"/></geometry></collision>
+    <collision><origin xyz="0.00122459 -0.00295641 0.04605" rpy="0 0 5.10509"/><geometry><box size="0.0008 0.00265097 0.0071"/></geometry></collision>
+    <collision><origin xyz="0.00295641 -0.00122459 0.04605" rpy="0 0 5.89049"/><geometry><box size="0.0008 0.00265097 0.0071"/></geometry></collision>
+  </link>
+  <joint name="twist_button_pipette_button_joint" type="prismatic">
+    <parent link="twist_button_pipette_body"/><child link="twist_button_pipette_button"/>
+    <origin xyz="0 0 0.235" rpy="0 0 0"/><axis xyz="0 0 -1"/>
+    <limit lower="0" upper="0.01815" effort="20" velocity="1"/>
+  </joint>
+  <joint name="twist_button_pipette_volume_dial_joint" type="revolute">
+    <parent link="twist_button_pipette_button"/><child link="twist_button_pipette_volume_dial"/>
+    <origin xyz="0 0 0.0195" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-56.549" upper="0" effort="20" velocity="1"/>
+  </joint>
+  <joint name="twist_button_pipette_button_cap_joint" type="continuous">
+    <parent link="twist_button_pipette_volume_dial"/><child link="twist_button_pipette_button_cap"/>
+    <origin xyz="0 0 0.0142" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit effort="20" velocity="1"/>
+  </joint>
+  <joint name="twist_button_pipette_ejector_joint" type="prismatic">
+    <parent link="twist_button_pipette_body"/><child link="twist_button_pipette_ejector"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 0 -1"/>
+    <limit lower="0" upper="0.009" effort="20" velocity="1"/>
+  </joint>
+  <joint name="twist_button_pipette_height_screw_joint" type="revolute">
+    <parent link="twist_button_pipette_ejector"/><child link="twist_button_pipette_height_screw"/>
+    <origin xyz="0 0 0.1215" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-6.283" upper="6.283" effort="20" velocity="1"/>
+  </joint>
+  <joint name="twist_button_pipette_ejector_sleeve_joint" type="prismatic">
+    <parent link="twist_button_pipette_ejector"/><child link="twist_button_pipette_ejector_sleeve"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-0.002" upper="0.002" effort="20" velocity="1"/>
+  </joint>
+  <joint name="twist_button_pipette_tip_joint" type="prismatic">
+    <parent link="twist_button_pipette_body"/><child link="twist_button_pipette_tip"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 0 -1"/>
+    <limit lower="0" upper="0.03" effort="20" velocity="1"/>
+  </joint>
+  <link name="twist_button_pipette_handle_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="twist_button_pipette_handle_grip_fixed" type="fixed"><parent link="twist_button_pipette_body"/><child link="twist_button_pipette_handle_grip"/><origin xyz="0 0 0.18" rpy="0 -1.5708 0"/></joint>
+  <link name="twist_button_pipette_finger_hook"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="twist_button_pipette_finger_hook_fixed" type="fixed"><parent link="twist_button_pipette_body"/><child link="twist_button_pipette_finger_hook"/><origin xyz="0 0.0345 0.2223" rpy="0 0 0"/></joint>
+  <link name="twist_button_pipette_tip_cone"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="twist_button_pipette_tip_cone_fixed" type="fixed"><parent link="twist_button_pipette_body"/><child link="twist_button_pipette_tip_cone"/><origin xyz="0 0 0.0418" rpy="3.14159 0 0"/></joint>
+  <link name="twist_button_pipette_volume_dial_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="twist_button_pipette_volume_dial_grip_fixed" type="fixed"><parent link="twist_button_pipette_volume_dial"/><child link="twist_button_pipette_volume_dial_grip"/><origin xyz="0 0 0.0069" rpy="0 0 0"/></joint>
+  <link name="twist_button_pipette_button_top"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="twist_button_pipette_button_top_fixed" type="fixed"><parent link="twist_button_pipette_button_cap"/><child link="twist_button_pipette_button_top"/><origin xyz="0 0 0.003" rpy="0 0 0"/></joint>
+  <link name="twist_button_pipette_ejector_pad"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="twist_button_pipette_ejector_pad_fixed" type="fixed"><parent link="twist_button_pipette_ejector"/><child link="twist_button_pipette_ejector_pad"/><origin xyz="0 -0.018 0.2517" rpy="0 0 0"/></joint>
+  <link name="twist_button_pipette_height_screw_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="twist_button_pipette_height_screw_grip_fixed" type="fixed"><parent link="twist_button_pipette_height_screw"/><child link="twist_button_pipette_height_screw_grip"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="twist_button_pipette_tip_volume"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="twist_button_pipette_tip_volume_fixed" type="fixed"><parent link="twist_button_pipette_tip"/><child link="twist_button_pipette_tip_volume"/><origin xyz="0 0 0.03" rpy="0 0 0"/></joint>
+  <link name="twist_button_pipette_tip_outlet"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="twist_button_pipette_tip_outlet_fixed" type="fixed"><parent link="twist_button_pipette_tip"/><child link="twist_button_pipette_tip_outlet"/><origin xyz="0 0 0" rpy="3.14159 0 0"/></joint>
+</robot>

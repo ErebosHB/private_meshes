@@ -1,0 +1,22 @@
+{
+  "device": "twist_button_pipette",
+  "rootLink": "twist_button_pipette_body",
+  "units": "metres",
+  "upAxis": "Z",
+  "joints": [
+    "twist_button_pipette_button_joint",
+    "twist_button_pipette_volume_dial_joint",
+    "twist_button_pipette_button_cap_joint",
+    "twist_button_pipette_ejector_joint",
+    "twist_button_pipette_height_screw_joint",
+    "twist_button_pipette_ejector_sleeve_joint",
+    "twist_button_pipette_tip_joint"
+  ],
+  "assetRights": {
+    "author": "Yannick Schröder",
+    "copyright": "Copyright (c) 2026, Yannick Schröder",
+    "license": "BSD-3-Clause",
+    "licenseFile": "LICENSE.txt",
+    "noticeFile": "NOTICE.md"
+  }
+}

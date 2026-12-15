@@ -6,7 +6,7 @@
       "title": "Laboratory",
       "blurb": "Portable laboratory instruments and sample-handling equipment, with articulated and rigid models.",
       "added": "2026-10-22",
-      "count": 10
+      "count": 11
     }
   ],
   "objects": [
@@ -661,6 +661,134 @@
         "poses": "contents.json",
         "mass_total_kg": 0.0608
       }
+    },
+    {
+      "id": "179",
+      "slug": "twist_button_pipette",
+      "name": "Adjustable Pipette, 20–200 µl, Twist Button",
+      "desc": "Hand-held piston pipette for 20 to 200 µl; the push button also sets the volume, and the height of the tip ejector is adjustable.",
+      "size": [
+        0.0276,
+        0.0798,
+        0.2725
+      ],
+      "size_basis": "Visual bounds at zero joint positions, including handles; metres, X/Y/Z.",
+      "joints": [
+        {
+          "name": "twist_button_pipette_button_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.01815,
+          "inspect": 0.01477
+        },
+        {
+          "name": "twist_button_pipette_volume_dial_joint",
+          "type": "revolute",
+          "lower": -56.549,
+          "upper": 0.0,
+          "inspect": -1.57
+        },
+        {
+          "name": "twist_button_pipette_button_cap_joint",
+          "type": "continuous",
+          "lower": null,
+          "upper": null,
+          "inspect": 0.8
+        },
+        {
+          "name": "twist_button_pipette_ejector_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.009,
+          "inspect": 0.009
+        },
+        {
+          "name": "twist_button_pipette_height_screw_joint",
+          "type": "revolute",
+          "lower": -6.283,
+          "upper": 6.283,
+          "inspect": 1.571
+        },
+        {
+          "name": "twist_button_pipette_ejector_sleeve_joint",
+          "type": "prismatic",
+          "lower": -0.002,
+          "upper": 0.002,
+          "inspect": 0.0005
+        },
+        {
+          "name": "twist_button_pipette_tip_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.03,
+          "inspect": 0.016
+        }
+      ],
+      "frames": [
+        {
+          "name": "twist_button_pipette_handle_grip",
+          "link": "twist_button_pipette_body",
+          "purpose": "grasp"
+        },
+        {
+          "name": "twist_button_pipette_finger_hook",
+          "link": "twist_button_pipette_body",
+          "purpose": "wall_mount"
+        },
+        {
+          "name": "twist_button_pipette_tip_cone",
+          "link": "twist_button_pipette_body",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "twist_button_pipette_volume_dial_grip",
+          "link": "twist_button_pipette_volume_dial",
+          "purpose": "control"
+        },
+        {
+          "name": "twist_button_pipette_button_top",
+          "link": "twist_button_pipette_button_cap",
+          "purpose": "control"
+        },
+        {
+          "name": "twist_button_pipette_ejector_pad",
+          "link": "twist_button_pipette_ejector",
+          "purpose": "control"
+        },
+        {
+          "name": "twist_button_pipette_height_screw_grip",
+          "link": "twist_button_pipette_height_screw",
+          "purpose": "control"
+        },
+        {
+          "name": "twist_button_pipette_tip_volume",
+          "link": "twist_button_pipette_tip",
+          "purpose": "container_volume"
+        },
+        {
+          "name": "twist_button_pipette_tip_outlet",
+          "link": "twist_button_pipette_tip",
+          "purpose": "dispense_outlet"
+        }
+      ],
+      "category": "laboratory",
+      "mobility": "articulated",
+      "added": "2026-12-15",
+      "fingerprint": {
+        "type": "pipette",
+        "joints": {
+          "prismatic": 4,
+          "revolute": 2,
+          "continuous": 1
+        },
+        "size_m": [
+          0.0276,
+          0.0798,
+          0.2725
+        ]
+      },
+      "variant_of": "176",
+      "folder": "twist_button_pipette"
     }
   ]
 }

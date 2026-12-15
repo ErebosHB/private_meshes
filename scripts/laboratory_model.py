@@ -349,16 +349,16 @@ def tip_level(ul, inner=TIP_INNER):
     return lo
 
 
-def pipette_tip(seg=48, ribs=12, outer=TIP_OUTER, inner=TIP_INNER, marks=TIP_MARKS):
-    """Disposable tip, outlet at the origin, opening up. Its 8.6 mm collar fits a 9 mm grid, and rings mark the
-    filling heights of marks. The default is the 1000 ul tip of #176 and #177; the pipette cone reaches down to 64 mm in it."""
+def pipette_tip(seg=48, ribs=12, outer=TIP_OUTER, inner=TIP_INNER, marks=TIP_MARKS, rib=0.0080):
+    """Disposable tip, outlet at the origin, opening up, with ribs of length rib on the collar. An 8.6 mm collar fits
+    a 9 mm grid. Rings mark the filling heights of marks. The default is the 1000 ul tip of #176 and #177; the pipette cone reaches down to 64 mm in it."""
     tip = [("milky_pp", lathe(outer + inner[::-1], seg=seg), True)]
     for ul in marks:
         z, h, t = tip_level(ul, inner), 0.0002, 0.00006
         a, b = profile_radius(outer, z - h), profile_radius(outer, z + h)
         tip.append(("grey", lathe([(a - t, z - h), (a + t, z - h), (b + t, z + h), (b - t, z + h)], seg=seg), False))
     for i in range(ribs):
-        tip.append(("milky_pp", box((0.0041, 0, outer[-1][1] - 0.0050), (0.0004, 0.0007, 0.0080), 0.0001, Matrix.Rotation(2 * math.pi * i / ribs, 4, "Z")), True))
+        tip.append(("milky_pp", box((outer[-1][0] - 0.0001, 0, outer[-1][1] - 0.0010 - rib / 2), (0.0004, 0.0007, rib), 0.0001, Matrix.Rotation(2 * math.pi * i / ribs, 4, "Z")), True))
     return tip
 
 
