@@ -1,0 +1,16 @@
+{
+  "device": "autosampler_syringe",
+  "rootLink": "autosampler_syringe_barrel",
+  "units": "metres",
+  "upAxis": "Z",
+  "joints": [
+    "autosampler_syringe_plunger_joint"
+  ],
+  "assetRights": {
+    "author": "Yannick Schröder",
+    "copyright": "Copyright (c) 2026, Yannick Schröder",
+    "license": "BSD-3-Clause",
+    "licenseFile": "LICENSE.txt",
+    "noticeFile": "NOTICE.md"
+  }
+}

@@ -58,9 +58,10 @@ PALETTE = {
     "glass": dict(color=(0.96, 0.98, 0.98), rough=0.02, glass=True),
     "clear_pp": dict(color=(0.93, 0.95, 0.95), rough=0.30, glass=True, alpha=0.5),
     "milky_pp": dict(color=(0.86, 0.87, 0.86), rough=0.35, glass=True, alpha=0.7, transmission=0.45),
+    "steel": dict(color=(0.56, 0.57, 0.58), rough=0.28, metal=True),
     "clear_pet": dict(color=(0.88, 0.91, 0.90), rough=0.28, glass=True, alpha=0.5, transmission=0.8),
 }
-DENSITY = {"board": 905, "accent": 905, "dark": 905, "grey": 905, "ptfe": 2200, "glass": 2230, "clear_pp": 905, "milky_pp": 905, "clear_pet": 1350}
+DENSITY = {"board": 905, "accent": 905, "dark": 905, "grey": 905, "ptfe": 2200, "glass": 2230, "clear_pp": 905, "milky_pp": 905, "clear_pet": 1350, "steel": 7900}
 
 
 def material(name):
@@ -73,6 +74,8 @@ def material(name):
     sh = m.node_tree.nodes.get("Principled BSDF")
     sh.inputs["Base Color"].default_value = (*d["color"], 1)
     sh.inputs["Roughness"].default_value = d["rough"]
+    if d.get("metal"):
+        sh.inputs["Metallic"].default_value = 1.0
     if d.get("glass"):
         sh.inputs["Transmission Weight"].default_value = d.get("transmission", 1.0)
         sh.inputs["IOR"].default_value = 1.47

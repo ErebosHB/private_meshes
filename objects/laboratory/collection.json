@@ -6,7 +6,7 @@
       "title": "Laboratory",
       "blurb": "Portable laboratory instruments and sample-handling equipment, with articulated and rigid models.",
       "added": "2026-10-22",
-      "count": 14
+      "count": 15
     }
   ],
   "objects": [
@@ -979,6 +979,70 @@
       },
       "variant_of": null,
       "folder": "syringe_filter"
+    },
+    {
+      "id": "183",
+      "slug": "autosampler_syringe",
+      "name": "Autosampler Syringe, 25 µl",
+      "desc": "Gas-tight 25 µl glass syringe for autosamplers with a fixed blunt needle, a 60 mm scale and a sliding plunger.",
+      "size": [
+        0.0115,
+        0.0115,
+        0.1435
+      ],
+      "size_basis": "Visual bounds at zero joint positions, including handles; metres, X/Y/Z.",
+      "joints": [
+        {
+          "name": "autosampler_syringe_plunger_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.06,
+          "inspect": 0.048
+        }
+      ],
+      "frames": [
+        {
+          "name": "autosampler_syringe_barrel_grip",
+          "link": "autosampler_syringe_barrel",
+          "purpose": "grasp"
+        },
+        {
+          "name": "autosampler_syringe_collar_seat",
+          "link": "autosampler_syringe_barrel",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "autosampler_syringe_contents_volume",
+          "link": "autosampler_syringe_barrel",
+          "purpose": "container_volume"
+        },
+        {
+          "name": "autosampler_syringe_needle_tip",
+          "link": "autosampler_syringe_barrel",
+          "purpose": "dispense_outlet"
+        },
+        {
+          "name": "autosampler_syringe_plunger_button",
+          "link": "autosampler_syringe_plunger",
+          "purpose": "control"
+        }
+      ],
+      "category": "laboratory",
+      "mobility": "articulated",
+      "added": "2026-12-15",
+      "fingerprint": {
+        "type": "autosampler syringe",
+        "joints": {
+          "prismatic": 1
+        },
+        "size_m": [
+          0.0115,
+          0.0115,
+          0.1435
+        ]
+      },
+      "variant_of": null,
+      "folder": "autosampler_syringe"
     }
   ]
 }

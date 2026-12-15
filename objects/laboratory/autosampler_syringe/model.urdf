@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<robot name="autosampler_syringe">
+  <link name="autosampler_syringe_barrel">
+    <inertial><origin xyz="-7.69008e-11 3.42483e-10 0.0988939" rpy="0 0 0"/><mass value="0.0128046"/><inertia ixx="1.11109e-05" ixy="0" ixz="0" iyy="1.11109e-05" iyz="0" izz="1.15711e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/autosampler_syringe_barrel.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0255" rpy="0 0 0"/><geometry><cylinder radius="0.00036" length="0.051"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0525" rpy="0 0 0"/><geometry><cylinder radius="0.0016" length="0.003"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0587" rpy="0 0 0"/><geometry><cylinder radius="0.004" length="0.0094"/></geometry></collision>
+    <collision><origin xyz="0.00212492 0.000880172 0.09595" rpy="0 0 0.392699"/><geometry><box size="0.0031 0.00190538 0.0651"/></geometry></collision>
+    <collision><origin xyz="0.000880172 0.00212492 0.09595" rpy="0 0 1.1781"/><geometry><box size="0.0031 0.00190538 0.0651"/></geometry></collision>
+    <collision><origin xyz="-0.000880172 0.00212492 0.09595" rpy="0 0 1.9635"/><geometry><box size="0.0031 0.00190538 0.0651"/></geometry></collision>
+    <collision><origin xyz="-0.00212492 0.000880172 0.09595" rpy="0 0 2.74889"/><geometry><box size="0.0031 0.00190538 0.0651"/></geometry></collision>
+    <collision><origin xyz="-0.00212492 -0.000880172 0.09595" rpy="0 0 3.53429"/><geometry><box size="0.0031 0.00190538 0.0651"/></geometry></collision>
+    <collision><origin xyz="-0.000880172 -0.00212492 0.09595" rpy="0 0 4.31969"/><geometry><box size="0.0031 0.00190538 0.0651"/></geometry></collision>
+    <collision><origin xyz="0.000880172 -0.00212492 0.09595" rpy="0 0 5.10509"/><geometry><box size="0.0031 0.00190538 0.0651"/></geometry></collision>
+    <collision><origin xyz="0.00212492 -0.000880172 0.09595" rpy="0 0 5.89049"/><geometry><box size="0.0031 0.00190538 0.0651"/></geometry></collision>
+    <collision><origin xyz="0.00295641 0.00122459 0.13025" rpy="0 0 0.392699"/><geometry><box size="0.0046 0.00265097 0.0035"/></geometry></collision>
+    <collision><origin xyz="0.00122459 0.00295641 0.13025" rpy="0 0 1.1781"/><geometry><box size="0.0046 0.00265097 0.0035"/></geometry></collision>
+    <collision><origin xyz="-0.00122459 0.00295641 0.13025" rpy="0 0 1.9635"/><geometry><box size="0.0046 0.00265097 0.0035"/></geometry></collision>
+    <collision><origin xyz="-0.00295641 0.00122459 0.13025" rpy="0 0 2.74889"/><geometry><box size="0.0046 0.00265097 0.0035"/></geometry></collision>
+    <collision><origin xyz="-0.00295641 -0.00122459 0.13025" rpy="0 0 3.53429"/><geometry><box size="0.0046 0.00265097 0.0035"/></geometry></collision>
+    <collision><origin xyz="-0.00122459 -0.00295641 0.13025" rpy="0 0 4.31969"/><geometry><box size="0.0046 0.00265097 0.0035"/></geometry></collision>
+    <collision><origin xyz="0.00122459 -0.00295641 0.13025" rpy="0 0 5.10509"/><geometry><box size="0.0046 0.00265097 0.0035"/></geometry></collision>
+    <collision><origin xyz="0.00295641 -0.00122459 0.13025" rpy="0 0 5.89049"/><geometry><box size="0.0046 0.00265097 0.0035"/></geometry></collision>
+    <collision><origin xyz="0.0023097 0.000956709 0.1335" rpy="0 0 0.392699"/><geometry><box size="0.0032 0.00207107 0.003"/></geometry></collision>
+    <collision><origin xyz="0.000956709 0.0023097 0.1335" rpy="0 0 1.1781"/><geometry><box size="0.0032 0.00207107 0.003"/></geometry></collision>
+    <collision><origin xyz="-0.000956709 0.0023097 0.1335" rpy="0 0 1.9635"/><geometry><box size="0.0032 0.00207107 0.003"/></geometry></collision>
+    <collision><origin xyz="-0.0023097 0.000956709 0.1335" rpy="0 0 2.74889"/><geometry><box size="0.0032 0.00207107 0.003"/></geometry></collision>
+    <collision><origin xyz="-0.0023097 -0.000956709 0.1335" rpy="0 0 3.53429"/><geometry><box size="0.0032 0.00207107 0.003"/></geometry></collision>
+    <collision><origin xyz="-0.000956709 -0.0023097 0.1335" rpy="0 0 4.31969"/><geometry><box size="0.0032 0.00207107 0.003"/></geometry></collision>
+    <collision><origin xyz="0.000956709 -0.0023097 0.1335" rpy="0 0 5.10509"/><geometry><box size="0.0032 0.00207107 0.003"/></geometry></collision>
+    <collision><origin xyz="0.0023097 -0.000956709 0.1335" rpy="0 0 5.89049"/><geometry><box size="0.0032 0.00207107 0.003"/></geometry></collision>
+  </link>
+  <link name="autosampler_syringe_plunger">
+    <inertial><origin xyz="-1.40867e-10 -7.95708e-10 0.0735126" rpy="0 0 0"/><mass value="0.00253398"/><inertia ixx="3.78618e-07" ixy="0" ixz="0" iyy="3.78618e-07" iyz="0" izz="1.83751e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/autosampler_syringe_plunger.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0365" rpy="0 0 0"/><geometry><cylinder radius="0.0004" length="0.073"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0765" rpy="0 0 0"/><geometry><cylinder radius="0.0043" length="0.007"/></geometry></collision>
+  </link>
+  <joint name="autosampler_syringe_plunger_joint" type="prismatic">
+    <parent link="autosampler_syringe_barrel"/><child link="autosampler_syringe_plunger"/>
+    <origin xyz="0 0 0.0635" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.06" effort="20" velocity="1"/>
+  </joint>
+  <link name="autosampler_syringe_barrel_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="autosampler_syringe_barrel_grip_fixed" type="fixed"><parent link="autosampler_syringe_barrel"/><child link="autosampler_syringe_barrel_grip"/><origin xyz="0 0 0.095" rpy="0 -1.5708 0"/></joint>
+  <link name="autosampler_syringe_collar_seat"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="autosampler_syringe_collar_seat_fixed" type="fixed"><parent link="autosampler_syringe_barrel"/><child link="autosampler_syringe_collar_seat"/><origin xyz="0 0 0.1285" rpy="0 0 0"/></joint>
+  <link name="autosampler_syringe_contents_volume"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="autosampler_syringe_contents_volume_fixed" type="fixed"><parent link="autosampler_syringe_barrel"/><child link="autosampler_syringe_contents_volume"/><origin xyz="0 0 0.0935" rpy="0 0 0"/></joint>
+  <link name="autosampler_syringe_needle_tip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="autosampler_syringe_needle_tip_fixed" type="fixed"><parent link="autosampler_syringe_barrel"/><child link="autosampler_syringe_needle_tip"/><origin xyz="0 0 0" rpy="3.14159 0 0"/></joint>
+  <link name="autosampler_syringe_plunger_button"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="autosampler_syringe_plunger_button_fixed" type="fixed"><parent link="autosampler_syringe_plunger"/><child link="autosampler_syringe_plunger_button"/><origin xyz="0 0 0.0765" rpy="0 0 0"/></joint>
+</robot>
