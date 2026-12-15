@@ -1,0 +1,259 @@
+<?xml version="1.0"?>
+<robot name="bench_meter">
+  <link name="bench_meter_body">
+    <inertial><origin xyz="0.00821247 0.038476 0.0422638" rpy="0 0 0"/><mass value="1.48628"/><inertia ixx="0.0103414" ixy="-0.00136403" ixz="0.000434424" iyy="0.00480551" iyz="-0.000192923" izz="0.0135546"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bench_meter_body.glb"/></geometry></visual>
+    <collision><origin xyz="0 -0.0126216 0.0500874" rpy="0.320995 0 0"/><geometry><box size="0.16 0.209185 0.024"/></geometry></collision>
+    <collision><origin xyz="0 0.086 0.048" rpy="0 0 0"/><geometry><box size="0.16 0.026 0.09"/></geometry></collision>
+    <collision><origin xyz="0 0.106 0.032" rpy="0 0 0"/><geometry><box size="0.16 0.014 0.058"/></geometry></collision>
+    <collision><origin xyz="0 -0.096 0.015" rpy="0 0 0"/><geometry><box size="0.16 0.033 0.024"/></geometry></collision>
+    <collision><origin xyz="0.0807 0.0875 0.024" rpy="0 0 0"/><geometry><box size="0.002 0.036 0.04"/></geometry></collision>
+    <collision><origin xyz="0.11 0.0875 0.0052" rpy="0 0 0"/><geometry><box size="0.06 0.036 0.0024"/></geometry></collision>
+    <collision><origin xyz="0.128 0.0875 0.0021" rpy="0 0 0"/><geometry><cylinder radius="0.01" length="0.0042"/></geometry></collision>
+    <collision><origin xyz="0.12 0.0875 0.0096" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.0068"/></geometry></collision>
+    <collision><origin xyz="0.12 0.0875 0.02" rpy="0 0 0"/><geometry><cylinder radius="0.0038" length="0.016"/></geometry></collision>
+    <collision><origin xyz="-0.064 -0.096 0.0017" rpy="0 0 0"/><geometry><cylinder radius="0.006" length="0.0034"/></geometry></collision>
+    <collision><origin xyz="-0.064 0.095 0.0017" rpy="0 0 0"/><geometry><cylinder radius="0.006" length="0.0034"/></geometry></collision>
+    <collision><origin xyz="0.064 -0.096 0.0017" rpy="0 0 0"/><geometry><cylinder radius="0.006" length="0.0034"/></geometry></collision>
+    <collision><origin xyz="0.064 0.095 0.0017" rpy="0 0 0"/><geometry><cylinder radius="0.006" length="0.0034"/></geometry></collision>
+    <collision><origin xyz="0.0988993 0.109334 0.019676" rpy="0 1.53726 2.63413"/><geometry><cylinder radius="0.0022" length="0.01311"/></geometry></collision>
+    <collision><origin xyz="0.0872431 0.117608 0.0205792" rpy="0 1.48359 2.43229"/><geometry><cylinder radius="0.0022" length="0.0156907"/></geometry></collision>
+    <collision><origin xyz="0.0740625 0.126708 0.0234531" rpy="0 1.31231 2.63633"/><geometry><cylinder radius="0.0022" length="0.01714"/></geometry></collision>
+    <collision><origin xyz="0.0609063 0.133359 0.0278219" rpy="0 1.24605 2.72116"/><geometry><cylinder radius="0.0022" length="0.013653"/></geometry></collision>
+    <collision><origin xyz="0.0577778 0.136759 0.0275333" rpy="0 1.67424 2.06669"/><geometry><cylinder radius="0.0012" length="0.00516496"/></geometry></collision>
+    <collision><origin xyz="0.0387222 0.142898 0.0295074" rpy="0 1.44863 2.92738"/><geometry><cylinder radius="0.0012" length="0.036775"/></geometry></collision>
+    <collision><origin xyz="-0.00955556 0.151389 0.0366741" rpy="0 1.41216 2.99128"/><geometry><cylinder radius="0.0012" length="0.0623664"/></geometry></collision>
+    <collision><origin xyz="-0.0468519 0.155926 0.0475407" rpy="0 0.856529 -3.13078"/><geometry><cylinder radius="0.0012" length="0.0181379"/></geometry></collision>
+    <collision><origin xyz="-0.0550556 0.153556 0.0566444" rpy="0 0.700099 -2.10287"/><geometry><cylinder radius="0.0012" length="0.00827159"/></geometry></collision>
+    <collision><origin xyz="-0.0562037 0.14763 0.0599037" rpy="0 1.54431 -1.51473"/><geometry><cylinder radius="0.0012" length="0.00727324"/></geometry></collision>
+    <collision><origin xyz="-0.0560185 0.140667 0.060037" rpy="0 1.55969 -1.57635"/><geometry><cylinder radius="0.0012" length="0.00666717"/></geometry></collision>
+    <collision><origin xyz="-0.0560185 0.135667 0.060037" rpy="0 1.59301 -1.55968"/><geometry><cylinder radius="0.0012" length="0.00333436"/></geometry></collision>
+    <collision><origin xyz="0.0562222 0.136759 0.0318" rpy="0 1.15056 2.45877"/><geometry><cylinder radius="0.0012" length="0.00784355"/></geometry></collision>
+    <collision><origin xyz="0.0433889 0.142898 0.0360852" rpy="0 1.32663 2.77337"/><geometry><cylinder radius="0.0012" length="0.0222149"/></geometry></collision>
+    <collision><origin xyz="0.0176667 0.151389 0.0425852" rpy="0 1.34132 2.85535"/><geometry><cylinder radius="0.0012" length="0.0335416"/></geometry></collision>
+    <collision><origin xyz="-0.00407407 0.155926 0.0506074" rpy="0 0.965033 -3.1294"/><geometry><cylinder radius="0.0012" length="0.0147787"/></geometry></collision>
+    <collision><origin xyz="-0.0122778 0.153556 0.0571333" rpy="0 0.933525 -2.31856"/><geometry><cylinder radius="0.0012" length="0.00779328"/></geometry></collision>
+    <collision><origin xyz="-0.0142037 0.14763 0.0597259" rpy="0 1.49555 -1.51473"/><geometry><cylinder radius="0.0012" length="0.00729132"/></geometry></collision>
+    <collision><origin xyz="-0.0140185 0.140667 0.060037" rpy="0 1.55969 -1.57635"/><geometry><cylinder radius="0.0012" length="0.00666717"/></geometry></collision>
+    <collision><origin xyz="-0.0140185 0.135667 0.060037" rpy="0 1.59301 -1.55969"/><geometry><cylinder radius="0.0012" length="0.00333436"/></geometry></collision>
+    <collision><origin xyz="0.0554815 0.136759 0.0296667" rpy="0 1.41269 2.57079"/><geometry><cylinder radius="0.0012" length="0.00846846"/></geometry></collision>
+    <collision><origin xyz="0.0456111 0.142898 0.0327963" rpy="0 1.25123 2.59328"/><geometry><cylinder radius="0.0012" length="0.0156798"/></geometry></collision>
+    <collision><origin xyz="0.0306296 0.151389 0.0396296" rpy="0 1.15071 2.65086"/><geometry><cylinder radius="0.0012" length="0.021432"/></geometry></collision>
+    <collision><origin xyz="0.0162963 0.155926 0.0490741" rpy="0 0.843793 -3.12861"/><geometry><cylinder radius="0.0012" length="0.0152688"/></geometry></collision>
+    <collision><origin xyz="0.00809259 0.153556 0.0568889" rpy="0 0.891563 -2.39864"/><geometry><cylinder radius="0.0012" length="0.00872573"/></geometry></collision>
+    <collision><origin xyz="0.0057963 0.14763 0.0598148" rpy="0 1.5199 -1.51473"/><geometry><cylinder radius="0.0012" length="0.00728012"/></geometry></collision>
+    <collision><origin xyz="0.00598148 0.140667 0.060037" rpy="0 1.55969 -1.57635"/><geometry><cylinder radius="0.0012" length="0.00666717"/></geometry></collision>
+    <collision><origin xyz="0.00598148 0.135667 0.060037" rpy="0 1.59301 -1.55969"/><geometry><cylinder radius="0.0012" length="0.00333436"/></geometry></collision>
+    <collision><origin xyz="0.0599259 0.129852 0.0605926" rpy="0 1.41817 1.59002"/><geometry><cylinder radius="0.0015" length="0.00779575"/></geometry></collision>
+    <collision><origin xyz="0.0601111 0.138481 0.0587037" rpy="0 2.04923 1.51659"/><geometry><cylinder radius="0.0015" length="0.01078"/></geometry></collision>
+    <collision><origin xyz="0.0611852 0.14863 0.0501111" rpy="0 2.41497 1.42022"/><geometry><cylinder radius="0.0015" length="0.0163524"/></geometry></collision>
+    <collision><origin xyz="0.0639259 0.15737 0.0347778" rpy="0 2.74318 1.05165"/><geometry><cylinder radius="0.0015" length="0.0200118"/></geometry></collision>
+    <collision><origin xyz="0.0680185 0.164296 0.0199259" rpy="0 2.50478 1.02351"/><geometry><cylinder radius="0.0015" length="0.0140042"/></geometry></collision>
+    <collision><origin xyz="0.0720926 0.171926 0.0131481" rpy="0 1.82069 1.13293"/><geometry><cylinder radius="0.0015" length="0.00928537"/></geometry></collision>
+    <collision><origin xyz="0.0744259 0.18 0.0118889" rpy="0 1.59841 1.46471"/><geometry><cylinder radius="0.0015" length="0.0080483"/></geometry></collision>
+    <collision><origin xyz="0.0749259 0.186 0.0118889" rpy="0 1.51534 1.53378"/><geometry><cylinder radius="0.0015" length="0.0040089"/></geometry></collision>
+    <collision><origin xyz="0.075 0.215 0.017" rpy="0 0 0"/><geometry><box size="0.044 0.06 0.034"/></geometry></collision>
+    <collision><origin xyz="0.075 0.254 0.017" rpy="0 0 0"/><geometry><box size="0.023 0.018 0.004"/></geometry></collision>
+  </link>
+  <link name="bench_meter_arm_base">
+    <inertial><origin xyz="9.97989e-05 -3.79365e-05 0.0294342" rpy="0 0 0"/><mass value="0.015502"/><inertia ixx="2.87637e-06" ixy="-2.34632e-08" ixz="-6.56962e-08" iyy="3.48205e-06" iyz="-4.23748e-09" izz="2.06746e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bench_meter_arm_base.glb"/></geometry></visual>
+    <collision><origin xyz="0.00831492 0.00344415 0.0212" rpy="0 0 0.392699"/><geometry><box size="0.009 0.00745584 0.0156"/></geometry></collision>
+    <collision><origin xyz="0.00344415 0.00831492 0.0212" rpy="0 0 1.1781"/><geometry><box size="0.009 0.00745584 0.0156"/></geometry></collision>
+    <collision><origin xyz="-0.00344415 0.00831492 0.0212" rpy="0 0 1.9635"/><geometry><box size="0.009 0.00745584 0.0156"/></geometry></collision>
+    <collision><origin xyz="-0.00831492 0.00344415 0.0212" rpy="0 0 2.74889"/><geometry><box size="0.009 0.00745584 0.0156"/></geometry></collision>
+    <collision><origin xyz="-0.00831492 -0.00344415 0.0212" rpy="0 0 3.53429"/><geometry><box size="0.009 0.00745584 0.0156"/></geometry></collision>
+    <collision><origin xyz="-0.00344415 -0.00831492 0.0212" rpy="0 0 4.31969"/><geometry><box size="0.009 0.00745584 0.0156"/></geometry></collision>
+    <collision><origin xyz="0.00344415 -0.00831492 0.0212" rpy="0 0 5.10509"/><geometry><box size="0.009 0.00745584 0.0156"/></geometry></collision>
+    <collision><origin xyz="0.00831492 -0.00344415 0.0212" rpy="0 0 5.89049"/><geometry><box size="0.009 0.00745584 0.0156"/></geometry></collision>
+    <collision><origin xyz="0 0 0.032" rpy="0 0 0"/><geometry><cylinder radius="0.0135" length="0.005"/></geometry></collision>
+    <collision><origin xyz="-0.01 0 0.046" rpy="0 0 0"/><geometry><box size="0.004 0.016 0.025"/></geometry></collision>
+    <collision><origin xyz="0.01 0 0.046" rpy="0 0 0"/><geometry><box size="0.004 0.016 0.025"/></geometry></collision>
+    <collision><origin xyz="0.0138 0 0.05" rpy="0 1.5708 0"/><geometry><cylinder radius="0.006" length="0.0044"/></geometry></collision>
+  </link>
+  <link name="bench_meter_lower_arm">
+    <inertial><origin xyz="-0.000188412 0.0173648 0.0984808" rpy="0 0 0"/><mass value="0.0484367"/><inertia ixx="0.000188866" ixy="1.09617e-12" ixz="4.547e-12" iyy="0.000184089" iyz="-3.199e-05" izz="8.30529e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bench_meter_lower_arm.glb"/></geometry></visual>
+    <collision><origin xyz="0 0.0173648 0.0984808" rpy="-0.174533 0 0"/><geometry><box size="0.014 0.017 0.212"/></geometry></collision>
+  </link>
+  <link name="bench_meter_elbow_bracket">
+    <inertial><origin xyz="0.000723157 -0.007 0.013" rpy="0 0 0"/><mass value="0.00749215"/><inertia ixx="1.46773e-06" ixy="0" ixz="0" iyy="2.28991e-06" iyz="5.22013e-07" izz="1.60154e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bench_meter_elbow_bracket.glb"/></geometry></visual>
+    <collision><origin xyz="-0.01 -0.007 0.013" rpy="0.493941 0 0"/><geometry><box size="0.004 0.017 0.0425296"/></geometry></collision>
+    <collision><origin xyz="0.01 -0.007 0.013" rpy="0.493941 0 0"/><geometry><box size="0.004 0.017 0.0425296"/></geometry></collision>
+  </link>
+  <link name="bench_meter_upper_arm">
+    <inertial><origin xyz="-0.000185472 -0.0727742 -0.0610648" rpy="0 0 0"/><mass value="0.0463347"/><inertia ixx="0.000164205" ixy="-6.75355e-12" ixz="-6.62371e-12" iyy="6.96939e-05" iyz="-8.0009e-05" izz="9.79095e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bench_meter_upper_arm.glb"/></geometry></visual>
+    <collision><origin xyz="0 -0.0727742 -0.0610648" rpy="2.26893 0 0"/><geometry><box size="0.014 0.017 0.202"/></geometry></collision>
+  </link>
+  <link name="bench_meter_probe_holder">
+    <inertial><origin xyz="5.85273e-05 -0.0371933 -0.0123044" rpy="0 0 0"/><mass value="0.0421981"/><inertia ixx="3.71348e-05" ixy="-1.11925e-07" ixz="-6.23133e-08" iyy="2.22755e-05" iyz="-7.16949e-06" izz="3.12494e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bench_meter_probe_holder.glb"/></geometry></visual>
+    <collision><origin xyz="0 -0.0236 -0.018" rpy="0 0 0"/><geometry><box size="0.052 0.0192 0.012"/></geometry></collision>
+    <collision><origin xyz="0 -0.0538 -0.018" rpy="0 0 0"/><geometry><box size="0.052 0.014 0.012"/></geometry></collision>
+    <collision><origin xyz="-0.0234 -0.04 -0.018" rpy="0 0 0"/><geometry><box size="0.0052 0.0136 0.012"/></geometry></collision>
+    <collision><origin xyz="0 -0.04 -0.018" rpy="0 0 0"/><geometry><box size="0.0144 0.0136 0.012"/></geometry></collision>
+    <collision><origin xyz="0.0234 -0.04 -0.018" rpy="0 0 0"/><geometry><box size="0.0052 0.0136 0.012"/></geometry></collision>
+    <collision><origin xyz="-0.0146 -0.064 -0.018" rpy="0 0 0"/><geometry><box size="0.0228 0.0064 0.012"/></geometry></collision>
+    <collision><origin xyz="0.0146 -0.064 -0.018" rpy="0 0 0"/><geometry><box size="0.0228 0.0064 0.012"/></geometry></collision>
+    <collision><origin xyz="0 -0.0726 -0.018" rpy="0 0 0"/><geometry><box size="0.052 0.0108 0.012"/></geometry></collision>
+    <collision><origin xyz="0 -0.016 -0.0015" rpy="0 0 0"/><geometry><box size="0.022 0.005 0.021"/></geometry></collision>
+    <collision><origin xyz="-0.01 -0.0042 0" rpy="0 0 0"/><geometry><box size="0.004 0.0254 0.017"/></geometry></collision>
+    <collision><origin xyz="0.01 -0.0042 0" rpy="0 0 0"/><geometry><box size="0.004 0.0254 0.017"/></geometry></collision>
+    <collision><origin xyz="-0.0176 0 0.069" rpy="0 0 0"/><geometry><cylinder radius="0.0012" length="0.126"/></geometry></collision>
+    <collision><origin xyz="0.0186 0 0.069" rpy="0 0 0"/><geometry><cylinder radius="0.0012" length="0.126"/></geometry></collision>
+    <collision><origin xyz="0 -0.0235 0.071" rpy="0 0 0"/><geometry><cylinder radius="0.0012" length="0.118"/></geometry></collision>
+  </link>
+  <link name="bench_meter_ph_probe">
+    <inertial><origin xyz="6.61771e-11 -7.43463e-11 -0.0226918" rpy="0 0 0"/><mass value="0.018846"/><inertia ixx="4.3921e-05" ixy="0" ixz="0" iyy="4.3921e-05" iyz="0" izz="5.09895e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bench_meter_ph_probe.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 -0.06" rpy="0 0 0"/><geometry><cylinder radius="0.006" length="0.12"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0226" rpy="0 0 0"/><geometry><cylinder radius="0.008" length="0.0448"/></geometry></collision>
+    <collision><origin xyz="0 0 0.052" rpy="0 0 0"/><geometry><cylinder radius="0.0025" length="0.014"/></geometry></collision>
+  </link>
+  <link name="bench_meter_ec_probe">
+    <inertial><origin xyz="-1.06553e-11 -1.71605e-11 -0.0290834" rpy="0 0 0"/><mass value="0.0211518"/><inertia ixx="5.37172e-05" ixy="0" ixz="0" iyy="5.37172e-05" iyz="0" izz="4.86817e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bench_meter_ec_probe.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 -0.06" rpy="0 0 0"/><geometry><cylinder radius="0.006" length="0.12"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0226" rpy="0 0 0"/><geometry><cylinder radius="0.008" length="0.0448"/></geometry></collision>
+    <collision><origin xyz="0 0 0.052" rpy="0 0 0"/><geometry><cylinder radius="0.0025" length="0.014"/></geometry></collision>
+  </link>
+  <link name="bench_meter_temperature_probe">
+    <inertial><origin xyz="0 2.48697e-12 -0.0422746" rpy="0 0 0"/><mass value="0.0146864"/><inertia ixx="2.98725e-05" ixy="0" ixz="0" iyy="2.98725e-05" iyz="0" izz="5.5118e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bench_meter_temperature_probe.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 -0.06" rpy="0 0 0"/><geometry><cylinder radius="0.002" length="0.12"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0201" rpy="0 0 0"/><geometry><cylinder radius="0.005" length="0.0398"/></geometry></collision>
+    <collision><origin xyz="0 0 0.047" rpy="0 0 0"/><geometry><cylinder radius="0.0025" length="0.014"/></geometry></collision>
+  </link>
+  <link name="bench_meter_ph_cable_loop">
+    <inertial><origin xyz="-2.2011e-05 0.000244556 -0.02056" rpy="0 0 0"/><mass value="0.000867226"/><inertia ixx="9.83399e-07" ixy="2.6401e-08" ixz="-9.58152e-10" iyy="6.92431e-07" iyz="1.06464e-08" izz="2.96367e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bench_meter_ph_cable_loop.glb"/></geometry></visual>
+    <collision><origin xyz="0.00167942 -0.0186603 0.00502021" rpy="0 0.261799 1.66055"/><geometry><cylinder radius="0.0012" length="0.0103946"/></geometry></collision>
+    <collision><origin xyz="0.00122942 -0.0136603 0.0137155" rpy="0 0.785398 1.66055"/><geometry><cylinder radius="0.0012" length="0.0103946"/></geometry></collision>
+    <collision><origin xyz="0.00045 -0.005 0.0187357" rpy="0 1.309 1.66055"/><geometry><cylinder radius="0.0012" length="0.0103946"/></geometry></collision>
+    <collision><origin xyz="-0.00045 0.005 0.0187357" rpy="0 1.8326 1.66055"/><geometry><cylinder radius="0.0012" length="0.0103946"/></geometry></collision>
+    <collision><origin xyz="-0.00122942 0.0136603 0.0137155" rpy="0 2.35619 1.66055"/><geometry><cylinder radius="0.0012" length="0.0103946"/></geometry></collision>
+    <collision><origin xyz="-0.00167942 0.0186603 0.00502021" rpy="0 2.87979 1.66055"/><geometry><cylinder radius="0.0012" length="0.0103946"/></geometry></collision>
+  </link>
+  <link name="bench_meter_ec_cable_loop">
+    <inertial><origin xyz="2.81064e-05 0.000244408 -0.0205238" rpy="0 0 0"/><mass value="0.000867907"/><inertia ixx="9.84947e-07" ixy="-3.37502e-08" ixz="1.22513e-09" iyy="6.95348e-07" iyz="1.06532e-08" izz="2.98009e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bench_meter_ec_cable_loop.glb"/></geometry></visual>
+    <collision><origin xyz="-0.00214593 -0.0186603 0.00503295" rpy="0 0.261799 1.4563"/><geometry><cylinder radius="0.0012" length="0.010421"/></geometry></collision>
+    <collision><origin xyz="-0.00157093 -0.0136603 0.0137503" rpy="0 0.785398 1.4563"/><geometry><cylinder radius="0.0012" length="0.010421"/></geometry></collision>
+    <collision><origin xyz="-0.000575 -0.005 0.0187832" rpy="0 1.309 1.4563"/><geometry><cylinder radius="0.0012" length="0.010421"/></geometry></collision>
+    <collision><origin xyz="0.000575 0.005 0.0187832" rpy="0 1.8326 1.4563"/><geometry><cylinder radius="0.0012" length="0.010421"/></geometry></collision>
+    <collision><origin xyz="0.00157093 0.0136603 0.0137503" rpy="0 2.35619 1.4563"/><geometry><cylinder radius="0.0012" length="0.010421"/></geometry></collision>
+    <collision><origin xyz="0.00214593 0.0186603 0.00503295" rpy="0 2.87979 1.4563"/><geometry><cylinder radius="0.0012" length="0.010421"/></geometry></collision>
+  </link>
+  <link name="bench_meter_temperature_cable_loop">
+    <inertial><origin xyz="-9.56507e-11 -4.86976e-05 -0.0211697" rpy="0 0 0"/><mass value="0.000882204"/><inertia ixx="1.03327e-06" ixy="0" ixz="0" iyy="7.26816e-07" iyz="-2.19373e-09" izz="3.07112e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/bench_meter_temperature_cable_loop.glb"/></geometry></visual>
+    <collision><origin xyz="0 -0.0188935 0.0050625" rpy="0 0.261799 1.5708"/><geometry><cylinder radius="0.0012" length="0.0104822"/></geometry></collision>
+    <collision><origin xyz="0 -0.013831 0.013831" rpy="0 0.785398 1.5708"/><geometry><cylinder radius="0.0012" length="0.0104822"/></geometry></collision>
+    <collision><origin xyz="0 -0.0050625 0.0188935" rpy="0 1.309 1.5708"/><geometry><cylinder radius="0.0012" length="0.0104822"/></geometry></collision>
+    <collision><origin xyz="0 0.0050625 0.0188935" rpy="0 1.8326 1.5708"/><geometry><cylinder radius="0.0012" length="0.0104822"/></geometry></collision>
+    <collision><origin xyz="0 0.013831 0.013831" rpy="0 2.35619 1.5708"/><geometry><cylinder radius="0.0012" length="0.0104822"/></geometry></collision>
+    <collision><origin xyz="0 0.0188935 0.0050625" rpy="0 2.87979 1.5708"/><geometry><cylinder radius="0.0012" length="0.0104822"/></geometry></collision>
+  </link>
+  <joint name="bench_meter_arm_base_joint" type="revolute">
+    <parent link="bench_meter_body"/><child link="bench_meter_arm_base"/>
+    <origin xyz="0.12 0.0875 0" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-1.571" upper="1.571" effort="20" velocity="1"/>
+  </joint>
+  <joint name="bench_meter_lower_arm_joint" type="revolute">
+    <parent link="bench_meter_arm_base"/><child link="bench_meter_lower_arm"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.436" upper="0.611" effort="20" velocity="1"/>
+  </joint>
+  <joint name="bench_meter_elbow_bracket_joint" type="revolute">
+    <parent link="bench_meter_lower_arm"/><child link="bench_meter_elbow_bracket"/>
+    <origin xyz="0 0.0347296 0.196962" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.611" upper="0.436" effort="20" velocity="1"/>
+    <mimic joint="bench_meter_lower_arm_joint" multiplier="-1" offset="0"/>
+  </joint>
+  <joint name="bench_meter_upper_arm_joint" type="revolute">
+    <parent link="bench_meter_elbow_bracket"/><child link="bench_meter_upper_arm"/>
+    <origin xyz="0 -0.014 0.026" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="-0.175" upper="1.047" effort="20" velocity="1"/>
+  </joint>
+  <joint name="bench_meter_probe_holder_joint" type="revolute">
+    <parent link="bench_meter_upper_arm"/><child link="bench_meter_probe_holder"/>
+    <origin xyz="0 -0.145548 -0.12213" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="-1.047" upper="0.175" effort="20" velocity="1"/>
+    <mimic joint="bench_meter_upper_arm_joint" multiplier="-1" offset="0"/>
+  </joint>
+  <joint name="bench_meter_ph_probe_joint" type="prismatic">
+    <parent link="bench_meter_probe_holder"/><child link="bench_meter_ph_probe"/>
+    <origin xyz="-0.014 -0.04 -0.012" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.14" effort="20" velocity="1"/>
+  </joint>
+  <joint name="bench_meter_ec_probe_joint" type="prismatic">
+    <parent link="bench_meter_probe_holder"/><child link="bench_meter_ec_probe"/>
+    <origin xyz="0.014 -0.04 -0.012" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.14" effort="20" velocity="1"/>
+  </joint>
+  <joint name="bench_meter_temperature_probe_joint" type="prismatic">
+    <parent link="bench_meter_probe_holder"/><child link="bench_meter_temperature_probe"/>
+    <origin xyz="0 -0.064 -0.012" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.14" effort="20" velocity="1"/>
+  </joint>
+  <joint name="bench_meter_ph_cable_loop_joint" type="prismatic">
+    <parent link="bench_meter_probe_holder"/><child link="bench_meter_ph_cable_loop"/>
+    <origin xyz="-0.0158 -0.02 0.132" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.07" effort="20" velocity="1"/>
+    <mimic joint="bench_meter_ph_probe_joint" multiplier="0.5" offset="0"/>
+  </joint>
+  <joint name="bench_meter_ec_cable_loop_joint" type="prismatic">
+    <parent link="bench_meter_probe_holder"/><child link="bench_meter_ec_cable_loop"/>
+    <origin xyz="0.0163 -0.02 0.132" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.07" effort="20" velocity="1"/>
+    <mimic joint="bench_meter_ec_probe_joint" multiplier="0.5" offset="0"/>
+  </joint>
+  <joint name="bench_meter_temperature_cable_loop_joint" type="prismatic">
+    <parent link="bench_meter_probe_holder"/><child link="bench_meter_temperature_cable_loop"/>
+    <origin xyz="0 -0.04375 0.13" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.07" effort="20" velocity="1"/>
+    <mimic joint="bench_meter_temperature_probe_joint" multiplier="0.5" offset="0"/>
+  </joint>
+  <link name="bench_meter_soft_key_1"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_soft_key_1_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_soft_key_1"/><origin xyz="-0.0435 -0.0663138 0.044881" rpy="0.320995 0 0"/></joint>
+  <link name="bench_meter_soft_key_2"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_soft_key_2_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_soft_key_2"/><origin xyz="-0.0145 -0.0663138 0.044881" rpy="0.320995 0 0"/></joint>
+  <link name="bench_meter_soft_key_3"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_soft_key_3_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_soft_key_3"/><origin xyz="0.0145 -0.0663138 0.044881" rpy="0.320995 0 0"/></joint>
+  <link name="bench_meter_soft_key_4"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_soft_key_4_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_soft_key_4"/><origin xyz="0.0435 -0.0663138 0.044881" rpy="0.320995 0 0"/></joint>
+  <link name="bench_meter_cal_key"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_cal_key_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_cal_key"/><origin xyz="-0.0435 -0.0843433 0.0388863" rpy="0.320995 0 0"/></joint>
+  <link name="bench_meter_mode_key"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_mode_key_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_mode_key"/><origin xyz="-0.0145 -0.0843433 0.0388863" rpy="0.320995 0 0"/></joint>
+  <link name="bench_meter_setup_key"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_setup_key_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_setup_key"/><origin xyz="0.0145 -0.0843433 0.0388863" rpy="0.320995 0 0"/></joint>
+  <link name="bench_meter_help_key"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_help_key_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_help_key"/><origin xyz="0.0435 -0.0843433 0.0388863" rpy="0.320995 0 0"/></joint>
+  <link name="bench_meter_ph_input"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_ph_input_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_ph_input"/><origin xyz="-0.056 0.115417 0.06" rpy="-1.5708 0 0"/></joint>
+  <link name="bench_meter_reference_input"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_reference_input_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_reference_input"/><origin xyz="-0.035 0.108417 0.06" rpy="-1.5708 0 0"/></joint>
+  <link name="bench_meter_ec_input"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_ec_input_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_ec_input"/><origin xyz="-0.014 0.109417 0.06" rpy="-1.5708 0 0"/></joint>
+  <link name="bench_meter_temperature_input"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_temperature_input_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_temperature_input"/><origin xyz="0.006 0.109417 0.06" rpy="-1.5708 0 0"/></joint>
+  <link name="bench_meter_power_input"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_power_input_fixed" type="fixed"><parent link="bench_meter_body"/><child link="bench_meter_power_input"/><origin xyz="0.06 0.108417 0.06" rpy="-1.5708 0 0"/></joint>
+  <link name="bench_meter_holder_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_holder_grip_fixed" type="fixed"><parent link="bench_meter_probe_holder"/><child link="bench_meter_holder_grip"/><origin xyz="0 -0.078 -0.018" rpy="1.5708 0 0"/></joint>
+  <link name="bench_meter_ph_probe_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_ph_probe_grip_fixed" type="fixed"><parent link="bench_meter_ph_probe"/><child link="bench_meter_ph_probe_grip"/><origin xyz="0 0 0.02" rpy="0 0 0"/></joint>
+  <link name="bench_meter_ec_probe_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_ec_probe_grip_fixed" type="fixed"><parent link="bench_meter_ec_probe"/><child link="bench_meter_ec_probe_grip"/><origin xyz="0 0 0.02" rpy="0 0 0"/></joint>
+  <link name="bench_meter_temperature_probe_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_temperature_probe_grip_fixed" type="fixed"><parent link="bench_meter_temperature_probe"/><child link="bench_meter_temperature_probe_grip"/><origin xyz="0 0 0.02" rpy="0 0 0"/></joint>
+  <link name="bench_meter_ph_probe_tip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_ph_probe_tip_fixed" type="fixed"><parent link="bench_meter_ph_probe"/><child link="bench_meter_ph_probe_tip"/><origin xyz="0 0 -0.12" rpy="3.14159 0 0"/></joint>
+  <link name="bench_meter_ec_probe_tip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_ec_probe_tip_fixed" type="fixed"><parent link="bench_meter_ec_probe"/><child link="bench_meter_ec_probe_tip"/><origin xyz="0 0 -0.12" rpy="3.14159 0 0"/></joint>
+  <link name="bench_meter_temperature_probe_tip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="bench_meter_temperature_probe_tip_fixed" type="fixed"><parent link="bench_meter_temperature_probe"/><child link="bench_meter_temperature_probe_tip"/><origin xyz="0 0 -0.12" rpy="3.14159 0 0"/></joint>
+</robot>

@@ -45,6 +45,7 @@ class Model:
     sweeps: list         # poses ({link: position}) in which no two links may intersect
     contacts: set = field(default_factory=set)     # frozenset link pairs that touch by design
     pieces: Pieces | None = None
+    mimic: dict = field(default_factory=dict)      # child link: (child link of the leading joint, multiplier)
 
 
 # Collection palette: off-white, clay accent, dark grey; plus grey, PTFE and glass.
@@ -186,6 +187,35 @@ def rounded_box(rings, per_corner=8):
         for i in range(len(a)):
             j = (i + 1) % len(a)
             bm.faces.new((a[i], a[j], b[j], b[i]))
+    bm.faces.new(rows[0])
+    bm.faces.new(rows[-1])
+    return finish(bm)
+
+
+def spline(points, per=12):
+    """Smooth path through the points (Catmull-Rom)."""
+    p = [Vector(q) for q in points]
+    p = [2 * p[0] - p[1], *p, 2 * p[-1] - p[-2]]
+    out = []
+    for a, b, c, d in zip(p, p[1:], p[2:], p[3:]):
+        for i in range(per):
+            t = i / per
+            out.append(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+    return out + [p[-2]]
+
+
+def tube(path, r, seg=12):
+    """Cable: a round solid along a path."""
+    bm, rows, up = bmesh.new(), [], None
+    path = [Vector(q) for q in path]
+    for i, c in enumerate(path):
+        d = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+        up = (d.orthogonal() if up is None else up - d * up.dot(d)).normalized()
+        v = d.cross(up)
+        rows.append([bm.verts.new(c + r * (up * math.cos(2 * math.pi * k / seg) + v * math.sin(2 * math.pi * k / seg))) for k in range(seg)])
+    for a, b in zip(rows, rows[1:]):
+        for k in range(seg):
+            bm.faces.new((a[k], a[(k + 1) % seg], b[(k + 1) % seg], b[k]))
     bm.faces.new(rows[0])
     bm.faces.new(rows[-1])
     return finish(bm)
@@ -377,6 +407,17 @@ def ring(r, t, z0, z1, n=12):
     return out
 
 
+def path_shapes(path, r, every=8):
+    """Cylinders along a cable path."""
+    pts = [Vector(q) for q in path]
+    pts = pts[:-1:every] + [pts[-1]]
+    out = []
+    for a, b in zip(pts, pts[1:]):
+        d = b - a
+        out.append(("cylinder", tuple((a + b) / 2), (0, math.acos(d.z / d.length), math.atan2(d.y, d.x)), (r, d.length)))
+    return out
+
+
 def cone_ring(r0, z0, r1, z1, t, n=12):
     """Sloped shoulder between two radii as n tilted boxes."""
     out = []
@@ -488,7 +529,11 @@ def urdf(model, masses):
         out += [f'  <joint name="{model.slug}_{link}_joint" type="{kind}">',
                 f'    <parent link="{model.slug}_{parent}"/><child link="{model.slug}_{link}"/>',
                 f'    <origin xyz="{vec(xyz)}" rpy="0 0 0"/><axis xyz="{vec(axis)}"/>',
-                f'    <limit {bounds}effort="20" velocity="1"/>', "  </joint>"]
+                f'    <limit {bounds}effort="20" velocity="1"/>']
+        if link in model.mimic:
+            lead, factor = model.mimic[link]
+            out.append(f'    <mimic joint="{model.slug}_{lead}_joint" multiplier="{num(factor)}" offset="0"/>')
+        out.append("  </joint>")
     for name, parent, xyz, rpy, _ in model.frames:
         # a negligible inertial keeps loaders from assigning a default 1 kg to frame links
         out.append(f'  <link name="{model.slug}_{name}"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/>'
@@ -522,7 +567,8 @@ def link_mesh(name, plist):
 
 def set_pose(model, objs, values):
     for link, (_, kind, xyz, axis, *_rest) in model.joints.items():
-        ob, q = objs[link], values.get(link, 0.0)
+        lead, factor = model.mimic.get(link, (link, 1.0))
+        ob, q = objs[link], factor * values.get(lead, 0.0)
         if kind == "prismatic":
             ob.location = Vector(xyz) + Vector(axis) * q
         else:
@@ -531,7 +577,8 @@ def set_pose(model, objs, values):
 
 
 def inspection(model):
-    return {link: j[6] for link, j in model.joints.items()}
+    pose = {link: j[6] for link, j in model.joints.items()}
+    return pose | {link: factor * pose[lead] for link, (lead, factor) in model.mimic.items()}
 
 
 def build_scene(model):
@@ -721,7 +768,7 @@ def run(model):
     if model.pieces:
         (folder / "piece.urdf").write_text(piece_urdf(model), encoding="utf-8")
         (folder / "contents.json").write_text(contents(model), encoding="utf-8")
-    joints = [dict(name=f"{model.slug}_{k}_joint", type=j[1], lower=j[4], upper=j[5], inspect=j[6]) for k, j in model.joints.items()]
+    joints = [dict(name=f"{model.slug}_{k}_joint", type=j[1], lower=j[4], upper=j[5], inspect=inspection(model)[k]) for k, j in model.joints.items()]
     frames = [dict(name=f"{model.slug}_{n}", link=f"{model.slug}_{p}", purpose=u) for n, p, _, _, u in model.frames]
     print("ENTRY " + json.dumps(dict(size=size, joints=joints, frames=frames, triangles=tris,
                                      mass={k: round(m[0], 4) for k, m in masses.items()})))

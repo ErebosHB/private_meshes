@@ -1,0 +1,26 @@
+{
+  "device": "bench_meter",
+  "rootLink": "bench_meter_body",
+  "units": "metres",
+  "upAxis": "Z",
+  "joints": [
+    "bench_meter_arm_base_joint",
+    "bench_meter_lower_arm_joint",
+    "bench_meter_elbow_bracket_joint",
+    "bench_meter_upper_arm_joint",
+    "bench_meter_probe_holder_joint",
+    "bench_meter_ph_probe_joint",
+    "bench_meter_ec_probe_joint",
+    "bench_meter_temperature_probe_joint",
+    "bench_meter_ph_cable_loop_joint",
+    "bench_meter_ec_cable_loop_joint",
+    "bench_meter_temperature_cable_loop_joint"
+  ],
+  "assetRights": {
+    "author": "Yannick Schröder",
+    "copyright": "Copyright (c) 2026, Yannick Schröder",
+    "license": "BSD-3-Clause",
+    "licenseFile": "LICENSE.txt",
+    "noticeFile": "NOTICE.md"
+  }
+}

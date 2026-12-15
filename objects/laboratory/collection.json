@@ -6,7 +6,7 @@
       "title": "Laboratory",
       "blurb": "Portable laboratory instruments and sample-handling equipment, with articulated and rigid models.",
       "added": "2026-10-22",
-      "count": 15
+      "count": 16
     }
   ],
   "objects": [
@@ -1043,6 +1043,216 @@
       },
       "variant_of": null,
       "folder": "autosampler_syringe"
+    },
+    {
+      "id": "184",
+      "slug": "bench_meter",
+      "name": "Bench Meter with Electrode Arm",
+      "desc": "Two-channel pH and conductivity bench meter with a screen and eight touch keys, an electrode arm that keeps its holder level, and three probes that lift out, with all their cables.",
+      "size": [
+        0.226,
+        0.3788,
+        0.3042
+      ],
+      "size_basis": "Visual bounds at zero joint positions, including handles; metres, X/Y/Z.",
+      "joints": [
+        {
+          "name": "bench_meter_arm_base_joint",
+          "type": "revolute",
+          "lower": -1.571,
+          "upper": 1.571,
+          "inspect": 1.2
+        },
+        {
+          "name": "bench_meter_lower_arm_joint",
+          "type": "revolute",
+          "lower": -0.436,
+          "upper": 0.611,
+          "inspect": 0.2
+        },
+        {
+          "name": "bench_meter_elbow_bracket_joint",
+          "type": "revolute",
+          "lower": -0.611,
+          "upper": 0.436,
+          "inspect": -0.2
+        },
+        {
+          "name": "bench_meter_upper_arm_joint",
+          "type": "revolute",
+          "lower": -0.175,
+          "upper": 1.047,
+          "inspect": 0.8
+        },
+        {
+          "name": "bench_meter_probe_holder_joint",
+          "type": "revolute",
+          "lower": -1.047,
+          "upper": 0.175,
+          "inspect": -0.8
+        },
+        {
+          "name": "bench_meter_ph_probe_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.14,
+          "inspect": 0.14
+        },
+        {
+          "name": "bench_meter_ec_probe_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.14,
+          "inspect": 0.0
+        },
+        {
+          "name": "bench_meter_temperature_probe_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.14,
+          "inspect": 0.0
+        },
+        {
+          "name": "bench_meter_ph_cable_loop_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.07,
+          "inspect": 0.07
+        },
+        {
+          "name": "bench_meter_ec_cable_loop_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.07,
+          "inspect": 0.0
+        },
+        {
+          "name": "bench_meter_temperature_cable_loop_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.07,
+          "inspect": 0.0
+        }
+      ],
+      "frames": [
+        {
+          "name": "bench_meter_soft_key_1",
+          "link": "bench_meter_body",
+          "purpose": "control"
+        },
+        {
+          "name": "bench_meter_soft_key_2",
+          "link": "bench_meter_body",
+          "purpose": "control"
+        },
+        {
+          "name": "bench_meter_soft_key_3",
+          "link": "bench_meter_body",
+          "purpose": "control"
+        },
+        {
+          "name": "bench_meter_soft_key_4",
+          "link": "bench_meter_body",
+          "purpose": "control"
+        },
+        {
+          "name": "bench_meter_cal_key",
+          "link": "bench_meter_body",
+          "purpose": "control"
+        },
+        {
+          "name": "bench_meter_mode_key",
+          "link": "bench_meter_body",
+          "purpose": "control"
+        },
+        {
+          "name": "bench_meter_setup_key",
+          "link": "bench_meter_body",
+          "purpose": "control"
+        },
+        {
+          "name": "bench_meter_help_key",
+          "link": "bench_meter_body",
+          "purpose": "control"
+        },
+        {
+          "name": "bench_meter_ph_input",
+          "link": "bench_meter_body",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "bench_meter_reference_input",
+          "link": "bench_meter_body",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "bench_meter_ec_input",
+          "link": "bench_meter_body",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "bench_meter_temperature_input",
+          "link": "bench_meter_body",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "bench_meter_power_input",
+          "link": "bench_meter_body",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "bench_meter_holder_grip",
+          "link": "bench_meter_probe_holder",
+          "purpose": "grasp"
+        },
+        {
+          "name": "bench_meter_ph_probe_grip",
+          "link": "bench_meter_ph_probe",
+          "purpose": "grasp"
+        },
+        {
+          "name": "bench_meter_ec_probe_grip",
+          "link": "bench_meter_ec_probe",
+          "purpose": "grasp"
+        },
+        {
+          "name": "bench_meter_temperature_probe_grip",
+          "link": "bench_meter_temperature_probe",
+          "purpose": "grasp"
+        },
+        {
+          "name": "bench_meter_ph_probe_tip",
+          "link": "bench_meter_ph_probe",
+          "purpose": "sensor_tip"
+        },
+        {
+          "name": "bench_meter_ec_probe_tip",
+          "link": "bench_meter_ec_probe",
+          "purpose": "sensor_tip"
+        },
+        {
+          "name": "bench_meter_temperature_probe_tip",
+          "link": "bench_meter_temperature_probe",
+          "purpose": "sensor_tip"
+        }
+      ],
+      "category": "laboratory",
+      "mobility": "articulated",
+      "added": "2026-12-15",
+      "fingerprint": {
+        "type": "bench meter",
+        "joints": {
+          "revolute": 5,
+          "prismatic": 6
+        },
+        "size_m": [
+          0.226,
+          0.3788,
+          0.3042
+        ]
+      },
+      "variant_of": null,
+      "folder": "bench_meter"
     }
   ]
 }
