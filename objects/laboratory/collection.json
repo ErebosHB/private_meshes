@@ -6,7 +6,7 @@
       "title": "Laboratory",
       "blurb": "Portable laboratory instruments and sample-handling equipment, with articulated and rigid models.",
       "added": "2026-10-22",
-      "count": 12
+      "count": 13
     }
   ],
   "objects": [
@@ -861,6 +861,80 @@
       },
       "variant_of": null,
       "folder": "sample_cup"
+    },
+    {
+      "id": "181",
+      "slug": "disposable_syringe",
+      "name": "Disposable Syringe, Luer Slip, 5 ml",
+      "desc": "Two-part 5 ml syringe with a transparent barrel, a scale up to 6 ml, a Luer slip cone and a sliding plunger.",
+      "size": [
+        0.025,
+        0.0166,
+        0.087
+      ],
+      "size_basis": "Visual bounds at zero joint positions, including handles; metres, X/Y/Z.",
+      "joints": [
+        {
+          "name": "disposable_syringe_plunger_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.04929,
+          "inspect": 0.04107
+        }
+      ],
+      "frames": [
+        {
+          "name": "disposable_syringe_barrel_grip",
+          "link": "disposable_syringe_barrel",
+          "purpose": "grasp"
+        },
+        {
+          "name": "disposable_syringe_finger_flange",
+          "link": "disposable_syringe_barrel",
+          "purpose": "grasp"
+        },
+        {
+          "name": "disposable_syringe_contents_volume",
+          "link": "disposable_syringe_barrel",
+          "purpose": "container_volume"
+        },
+        {
+          "name": "disposable_syringe_luer_cone",
+          "link": "disposable_syringe_barrel",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "disposable_syringe_outlet",
+          "link": "disposable_syringe_barrel",
+          "purpose": "dispense_outlet"
+        },
+        {
+          "name": "disposable_syringe_thumb_rest",
+          "link": "disposable_syringe_plunger",
+          "purpose": "control"
+        },
+        {
+          "name": "disposable_syringe_plunger_grip",
+          "link": "disposable_syringe_plunger",
+          "purpose": "grasp"
+        }
+      ],
+      "category": "laboratory",
+      "mobility": "articulated",
+      "added": "2026-12-15",
+      "fingerprint": {
+        "type": "syringe",
+        "joints": {
+          "prismatic": 1
+        },
+        "size_m": [
+          0.025,
+          0.0166,
+          0.087
+        ]
+      },
+      "variant_of": null,
+      "folder": "disposable_syringe"
     }
   ]
 }

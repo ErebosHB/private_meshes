@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<robot name="disposable_syringe">
+  <link name="disposable_syringe_barrel">
+    <inertial><origin xyz="-3.10721e-09 -7.30534e-10 0.0411867" rpy="0 0 0"/><mass value="0.00209983"/><inertia ixx="1.18536e-06" ixy="0" ixz="0" iyy="1.1973e-06" iyz="0" izz="9.48348e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/disposable_syringe_barrel.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0045" rpy="0 0 0"/><geometry><cylinder radius="0.0021" length="0.009"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0097" rpy="0 0 0"/><geometry><cylinder radius="0.0066" length="0.0014"/></geometry></collision>
+    <collision><origin xyz="0.00647318 0.0012876 0.0421" rpy="0 0 0.19635"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="0.0054877 0.00366676 0.0421" rpy="0 0 0.589049"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="0.00366676 0.0054877 0.0421" rpy="0 0 0.981748"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="0.0012876 0.00647318 0.0421" rpy="0 0 1.37445"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="-0.0012876 0.00647318 0.0421" rpy="0 0 1.76715"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="-0.00366676 0.0054877 0.0421" rpy="0 0 2.15984"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="-0.0054877 0.00366676 0.0421" rpy="0 0 2.55254"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="-0.00647318 0.0012876 0.0421" rpy="0 0 2.94524"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="-0.00647318 -0.0012876 0.0421" rpy="0 0 3.33794"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="-0.0054877 -0.00366676 0.0421" rpy="0 0 3.73064"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="-0.00366676 -0.0054877 0.0421" rpy="0 0 4.12334"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="-0.0012876 -0.00647318 0.0421" rpy="0 0 4.51604"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="0.0012876 -0.00647318 0.0421" rpy="0 0 4.90874"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="0.00366676 -0.0054877 0.0421" rpy="0 0 5.30144"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="0.0054877 -0.00366676 0.0421" rpy="0 0 5.69414"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="0.00647318 -0.0012876 0.0421" rpy="0 0 6.08684"/><geometry><box size="0.0005 0.00262564 0.0634"/></geometry></collision>
+    <collision><origin xyz="-0.0097 0 0.073" rpy="0 0 0"/><geometry><box size="0.0056 0.013 0.0016"/></geometry></collision>
+    <collision><origin xyz="0.0097 0 0.073" rpy="0 0 0"/><geometry><box size="0.0056 0.013 0.0016"/></geometry></collision>
+  </link>
+  <link name="disposable_syringe_plunger">
+    <inertial><origin xyz="-5.50424e-11 -6.3704e-11 0.0353546" rpy="0 0 0"/><mass value="0.0028023"/><inertia ixx="1.87856e-06" ixy="0" ixz="0" iyy="1.87856e-06" iyz="0" izz="3.85149e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/disposable_syringe_plunger.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.003" rpy="0 0 0"/><geometry><cylinder radius="0.0061" length="0.006"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0745" rpy="0 0 0"/><geometry><cylinder radius="0.0073" length="0.0018"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0398" rpy="0 0 0"/><geometry><box size="0.0112 0.0013 0.0676"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0398" rpy="0 0 0"/><geometry><box size="0.0013 0.0112 0.0676"/></geometry></collision>
+  </link>
+  <joint name="disposable_syringe_plunger_joint" type="prismatic">
+    <parent link="disposable_syringe_barrel"/><child link="disposable_syringe_plunger"/>
+    <origin xyz="0 0 0.0116" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.04929" effort="20" velocity="1"/>
+  </joint>
+  <link name="disposable_syringe_barrel_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="disposable_syringe_barrel_grip_fixed" type="fixed"><parent link="disposable_syringe_barrel"/><child link="disposable_syringe_barrel_grip"/><origin xyz="0 0 0.04" rpy="0 -1.5708 0"/></joint>
+  <link name="disposable_syringe_finger_flange"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="disposable_syringe_finger_flange_fixed" type="fixed"><parent link="disposable_syringe_barrel"/><child link="disposable_syringe_finger_flange"/><origin xyz="0 0 0.0722" rpy="0 0 0"/></joint>
+  <link name="disposable_syringe_contents_volume"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="disposable_syringe_contents_volume_fixed" type="fixed"><parent link="disposable_syringe_barrel"/><child link="disposable_syringe_contents_volume"/><origin xyz="0 0 0.0362429" rpy="0 0 0"/></joint>
+  <link name="disposable_syringe_luer_cone"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="disposable_syringe_luer_cone_fixed" type="fixed"><parent link="disposable_syringe_barrel"/><child link="disposable_syringe_luer_cone"/><origin xyz="0 0 0" rpy="3.14159 0 0"/></joint>
+  <link name="disposable_syringe_outlet"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="disposable_syringe_outlet_fixed" type="fixed"><parent link="disposable_syringe_barrel"/><child link="disposable_syringe_outlet"/><origin xyz="0 0 0" rpy="3.14159 0 0"/></joint>
+  <link name="disposable_syringe_thumb_rest"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="disposable_syringe_thumb_rest_fixed" type="fixed"><parent link="disposable_syringe_plunger"/><child link="disposable_syringe_thumb_rest"/><origin xyz="0 0 0.0754" rpy="0 0 0"/></joint>
+  <link name="disposable_syringe_plunger_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="disposable_syringe_plunger_grip_fixed" type="fixed"><parent link="disposable_syringe_plunger"/><child link="disposable_syringe_plunger_grip"/><origin xyz="0 0 0.0736" rpy="0 0 0"/></joint>
+</robot>
