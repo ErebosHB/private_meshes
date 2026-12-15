@@ -1,0 +1,18 @@
+{
+  "device": "laboratory_bottle",
+  "rootLink": "laboratory_bottle_body",
+  "units": "metres",
+  "upAxis": "Z",
+  "joints": [
+    "laboratory_bottle_pouring_ring_joint",
+    "laboratory_bottle_cap_carriage_joint",
+    "laboratory_bottle_cap_joint"
+  ],
+  "assetRights": {
+    "author": "Yannick Schröder",
+    "copyright": "Copyright (c) 2026, Yannick Schröder",
+    "license": "BSD-3-Clause",
+    "licenseFile": "LICENSE.txt",
+    "noticeFile": "NOTICE.md"
+  }
+}

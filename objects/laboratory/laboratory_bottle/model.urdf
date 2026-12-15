@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<robot name="laboratory_bottle">
+  <link name="laboratory_bottle_body">
+    <inertial><origin xyz="3.67775e-06 3.67771e-06 0.0957519" rpy="0 0 0"/><mass value="0.524411"/><inertia ixx="0.0029122" ixy="-2.36619e-08" ixz="-2.38895e-07" iyy="0.0029122" iyz="-2.04879e-07" izz="0.000986856"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/laboratory_bottle_body.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.003" rpy="0 0 0"/><geometry><cylinder radius="0.0505" length="0.006"/></geometry></collision>
+    <collision><origin xyz="0.0473304 0.0126821 0.079" rpy="0 0 0.261799"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="0.0346482 0.0346482 0.079" rpy="0 0 0.785398"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="0.0126821 0.0473304 0.079" rpy="0 0 1.309"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="-0.0126821 0.0473304 0.079" rpy="0 0 1.8326"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="-0.0346482 0.0346482 0.079" rpy="0 0 2.35619"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="-0.0473304 0.0126821 0.079" rpy="0 0 2.87979"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="-0.0473304 -0.0126821 0.079" rpy="0 0 3.40339"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="-0.0346482 -0.0346482 0.079" rpy="0 0 3.92699"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="-0.0126821 -0.0473304 0.079" rpy="0 0 4.45059"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="0.0126821 -0.0473304 0.079" rpy="0 0 4.97419"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="0.0346482 -0.0346482 0.079" rpy="0 0 5.49779"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="0.0473304 -0.0126821 0.079" rpy="0 0 6.02139"/><geometry><box size="0.003 0.026259 0.146"/></geometry></collision>
+    <collision><origin xyz="0.0347733 0.00931749 0.166" rpy="0 -0.728855 0.261799"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="0.0254558 0.0254558 0.166" rpy="0 -0.728855 0.785398"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="0.00931749 0.0347733 0.166" rpy="0 -0.728855 1.309"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="-0.00931749 0.0347733 0.166" rpy="0 -0.728855 1.8326"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="-0.0254558 0.0254558 0.166" rpy="0 -0.728855 2.35619"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="-0.0347733 0.00931749 0.166" rpy="0 -0.728855 2.87979"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="-0.0347733 -0.00931749 0.166" rpy="0 -0.728855 3.40339"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="-0.0254558 -0.0254558 0.166" rpy="0 -0.728855 3.92699"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="-0.00931749 -0.0347733 0.166" rpy="0 -0.728855 4.45059"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="0.00931749 -0.0347733 0.166" rpy="0 -0.728855 4.97419"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="0.0254558 -0.0254558 0.166" rpy="0 -0.728855 5.49779"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="0.0347733 -0.00931749 0.166" rpy="0 -0.728855 6.02139"/><geometry><box size="0.003 0.0192923 0.0375366"/></geometry></collision>
+    <collision><origin xyz="0.0207873 0.00861038 0.1915" rpy="0 0 0.392699"/><geometry><box size="0.005 0.0186396 0.023"/></geometry></collision>
+    <collision><origin xyz="0.00861038 0.0207873 0.1915" rpy="0 0 1.1781"/><geometry><box size="0.005 0.0186396 0.023"/></geometry></collision>
+    <collision><origin xyz="-0.00861038 0.0207873 0.1915" rpy="0 0 1.9635"/><geometry><box size="0.005 0.0186396 0.023"/></geometry></collision>
+    <collision><origin xyz="-0.0207873 0.00861038 0.1915" rpy="0 0 2.74889"/><geometry><box size="0.005 0.0186396 0.023"/></geometry></collision>
+    <collision><origin xyz="-0.0207873 -0.00861038 0.1915" rpy="0 0 3.53429"/><geometry><box size="0.005 0.0186396 0.023"/></geometry></collision>
+    <collision><origin xyz="-0.00861038 -0.0207873 0.1915" rpy="0 0 4.31969"/><geometry><box size="0.005 0.0186396 0.023"/></geometry></collision>
+    <collision><origin xyz="0.00861038 -0.0207873 0.1915" rpy="0 0 5.10509"/><geometry><box size="0.005 0.0186396 0.023"/></geometry></collision>
+    <collision><origin xyz="0.0207873 -0.00861038 0.1915" rpy="0 0 5.89049"/><geometry><box size="0.005 0.0186396 0.023"/></geometry></collision>
+    <collision><origin xyz="0.0176281 0.00472345 0.214" rpy="0 0 0.261799"/><geometry><box size="0.0045 0.00978015 0.022"/></geometry></collision>
+    <collision><origin xyz="0.0129047 0.0129047 0.214" rpy="0 0 0.785398"/><geometry><box size="0.0045 0.00978015 0.022"/></geometry></collision>
+    <collision><origin xyz="0.00472345 0.0176281 0.214" rpy="0 0 1.309"/><geometry><box size="0.0045 0.00978015 0.022"/></geometry></collision>
+    <collision><origin xyz="-0.00472345 0.0176281 0.214" rpy="0 0 1.8326"/><geometry><box size="0.0045 0.00978015 0.022"/></geometry></collision>
+    <collision><origin xyz="-0.0129047 0.0129047 0.214" rpy="0 0 2.35619"/><geometry><box size="0.0045 0.00978015 0.022"/></geometry></collision>
+    <collision><origin xyz="-0.0176281 0.00472345 0.214" rpy="0 0 2.87979"/><geometry><box size="0.0045 0.00978015 0.022"/></geometry></collision>
+    <collision><origin xyz="-0.0176281 -0.00472345 0.214" rpy="0 0 3.40339"/><geometry><box size="0.0045 0.00978015 0.022"/></geometry></collision>
+    <collision><origin xyz="-0.0129047 -0.0129047 0.214" rpy="0 0 3.92699"/><geometry><box size="0.0045 0.00978015 0.022"/></geometry></collision>
+    <collision><origin xyz="-0.00472345 -0.0176281 0.214" rpy="0 0 4.45059"/><geometry><box size="0.0045 0.00978015 0.022"/></geometry></collision>
+    <collision><origin xyz="0.00472345 -0.0176281 0.214" rpy="0 0 4.97419"/><geometry><box size="0.0045 0.00978015 0.022"/></geometry></collision>
+    <collision><origin xyz="0.0129047 -0.0129047 0.214" rpy="0 0 5.49779"/><geometry><box size="0.0045 0.00978015 0.022"/></geometry></collision>
+    <collision><origin xyz="0.0176281 -0.00472345 0.214" rpy="0 0 6.02139"/><geometry><box size="0.0045 0.00978015 0.022"/></geometry></collision>
+  </link>
+  <link name="laboratory_bottle_pouring_ring">
+    <inertial><origin xyz="-1.21849e-10 -2.53489e-10 0.0049557" rpy="0 0 0"/><mass value="0.00144303"/><inertia ixx="3.02864e-07" ixy="0" ixz="0" iyy="3.02864e-07" iyz="0" izz="5.92999e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/laboratory_bottle_pouring_ring.glb"/></geometry></visual>
+    <collision><origin xyz="0.0205742 0.00551285 0.0028" rpy="0 0 0.261799"/><geometry><box size="0.001 0.0114146 0.0056"/></geometry></collision>
+    <collision><origin xyz="0.0150614 0.0150614 0.0028" rpy="0 0 0.785398"/><geometry><box size="0.001 0.0114146 0.0056"/></geometry></collision>
+    <collision><origin xyz="0.00551285 0.0205742 0.0028" rpy="0 0 1.309"/><geometry><box size="0.001 0.0114146 0.0056"/></geometry></collision>
+    <collision><origin xyz="-0.00551285 0.0205742 0.0028" rpy="0 0 1.8326"/><geometry><box size="0.001 0.0114146 0.0056"/></geometry></collision>
+    <collision><origin xyz="-0.0150614 0.0150614 0.0028" rpy="0 0 2.35619"/><geometry><box size="0.001 0.0114146 0.0056"/></geometry></collision>
+    <collision><origin xyz="-0.0205742 0.00551285 0.0028" rpy="0 0 2.87979"/><geometry><box size="0.001 0.0114146 0.0056"/></geometry></collision>
+    <collision><origin xyz="-0.0205742 -0.00551285 0.0028" rpy="0 0 3.40339"/><geometry><box size="0.001 0.0114146 0.0056"/></geometry></collision>
+    <collision><origin xyz="-0.0150614 -0.0150614 0.0028" rpy="0 0 3.92699"/><geometry><box size="0.001 0.0114146 0.0056"/></geometry></collision>
+    <collision><origin xyz="-0.00551285 -0.0205742 0.0028" rpy="0 0 4.45059"/><geometry><box size="0.001 0.0114146 0.0056"/></geometry></collision>
+    <collision><origin xyz="0.00551285 -0.0205742 0.0028" rpy="0 0 4.97419"/><geometry><box size="0.001 0.0114146 0.0056"/></geometry></collision>
+    <collision><origin xyz="0.0150614 -0.0150614 0.0028" rpy="0 0 5.49779"/><geometry><box size="0.001 0.0114146 0.0056"/></geometry></collision>
+    <collision><origin xyz="0.0205742 -0.00551285 0.0028" rpy="0 0 6.02139"/><geometry><box size="0.001 0.0114146 0.0056"/></geometry></collision>
+    <collision><origin xyz="0.0181594 0.0048658 0.00655" rpy="0 0 0.261799"/><geometry><box size="0.006 0.0100749 0.0017"/></geometry></collision>
+    <collision><origin xyz="0.0132936 0.0132936 0.00655" rpy="0 0 0.785398"/><geometry><box size="0.006 0.0100749 0.0017"/></geometry></collision>
+    <collision><origin xyz="0.0048658 0.0181594 0.00655" rpy="0 0 1.309"/><geometry><box size="0.006 0.0100749 0.0017"/></geometry></collision>
+    <collision><origin xyz="-0.0048658 0.0181594 0.00655" rpy="0 0 1.8326"/><geometry><box size="0.006 0.0100749 0.0017"/></geometry></collision>
+    <collision><origin xyz="-0.0132936 0.0132936 0.00655" rpy="0 0 2.35619"/><geometry><box size="0.006 0.0100749 0.0017"/></geometry></collision>
+    <collision><origin xyz="-0.0181594 0.0048658 0.00655" rpy="0 0 2.87979"/><geometry><box size="0.006 0.0100749 0.0017"/></geometry></collision>
+    <collision><origin xyz="-0.0181594 -0.0048658 0.00655" rpy="0 0 3.40339"/><geometry><box size="0.006 0.0100749 0.0017"/></geometry></collision>
+    <collision><origin xyz="-0.0132936 -0.0132936 0.00655" rpy="0 0 3.92699"/><geometry><box size="0.006 0.0100749 0.0017"/></geometry></collision>
+    <collision><origin xyz="-0.0048658 -0.0181594 0.00655" rpy="0 0 4.45059"/><geometry><box size="0.006 0.0100749 0.0017"/></geometry></collision>
+    <collision><origin xyz="0.0048658 -0.0181594 0.00655" rpy="0 0 4.97419"/><geometry><box size="0.006 0.0100749 0.0017"/></geometry></collision>
+    <collision><origin xyz="0.0132936 -0.0132936 0.00655" rpy="0 0 5.49779"/><geometry><box size="0.006 0.0100749 0.0017"/></geometry></collision>
+    <collision><origin xyz="0.0181594 -0.0048658 0.00655" rpy="0 0 6.02139"/><geometry><box size="0.006 0.0100749 0.0017"/></geometry></collision>
+  </link>
+  <link name="laboratory_bottle_cap_carriage">
+    <inertial><origin xyz="6.15288e-10 -5.57605e-10 0.0247004" rpy="0 0 0"/><mass value="0.000326596"/><inertia ixx="1.17344e-08" ixy="0" ixz="0" iyy="1.17344e-08" iyz="0" izz="2.34478e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/laboratory_bottle_cap_carriage.glb"/></geometry></visual>
+  </link>
+  <link name="laboratory_bottle_cap">
+    <inertial><origin xyz="3.00548e-10 -5.20982e-09 0.014244" rpy="0 0 0"/><mass value="0.0151306"/><inertia ixx="5.19653e-06" ixy="0" ixz="0" iyy="5.19653e-06" iyz="0" izz="8.38232e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/laboratory_bottle_cap.glb"/></geometry></visual>
+    <collision><origin xyz="0.0238584 0.00639283 0.0119" rpy="0 0 0.261799"/><geometry><box size="0.0034 0.0132367 0.0238"/></geometry></collision>
+    <collision><origin xyz="0.0174655 0.0174655 0.0119" rpy="0 0 0.785398"/><geometry><box size="0.0034 0.0132367 0.0238"/></geometry></collision>
+    <collision><origin xyz="0.00639283 0.0238584 0.0119" rpy="0 0 1.309"/><geometry><box size="0.0034 0.0132367 0.0238"/></geometry></collision>
+    <collision><origin xyz="-0.00639283 0.0238584 0.0119" rpy="0 0 1.8326"/><geometry><box size="0.0034 0.0132367 0.0238"/></geometry></collision>
+    <collision><origin xyz="-0.0174655 0.0174655 0.0119" rpy="0 0 2.35619"/><geometry><box size="0.0034 0.0132367 0.0238"/></geometry></collision>
+    <collision><origin xyz="-0.0238584 0.00639283 0.0119" rpy="0 0 2.87979"/><geometry><box size="0.0034 0.0132367 0.0238"/></geometry></collision>
+    <collision><origin xyz="-0.0238584 -0.00639283 0.0119" rpy="0 0 3.40339"/><geometry><box size="0.0034 0.0132367 0.0238"/></geometry></collision>
+    <collision><origin xyz="-0.0174655 -0.0174655 0.0119" rpy="0 0 3.92699"/><geometry><box size="0.0034 0.0132367 0.0238"/></geometry></collision>
+    <collision><origin xyz="-0.00639283 -0.0238584 0.0119" rpy="0 0 4.45059"/><geometry><box size="0.0034 0.0132367 0.0238"/></geometry></collision>
+    <collision><origin xyz="0.00639283 -0.0238584 0.0119" rpy="0 0 4.97419"/><geometry><box size="0.0034 0.0132367 0.0238"/></geometry></collision>
+    <collision><origin xyz="0.0174655 -0.0174655 0.0119" rpy="0 0 5.49779"/><geometry><box size="0.0034 0.0132367 0.0238"/></geometry></collision>
+    <collision><origin xyz="0.0238584 -0.00639283 0.0119" rpy="0 0 6.02139"/><geometry><box size="0.0034 0.0132367 0.0238"/></geometry></collision>
+    <collision><origin xyz="0 0 0.025" rpy="0 0 0"/><geometry><cylinder radius="0.0262" length="0.002"/></geometry></collision>
+  </link>
+  <joint name="laboratory_bottle_pouring_ring_joint" type="prismatic">
+    <parent link="laboratory_bottle_body"/><child link="laboratory_bottle_pouring_ring"/>
+    <origin xyz="0 0 0.2194" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.03" effort="20" velocity="1"/>
+  </joint>
+  <joint name="laboratory_bottle_cap_carriage_joint" type="prismatic">
+    <parent link="laboratory_bottle_body"/><child link="laboratory_bottle_cap_carriage"/>
+    <origin xyz="0 0 0.204" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.06" effort="20" velocity="1"/>
+  </joint>
+  <joint name="laboratory_bottle_cap_joint" type="continuous">
+    <parent link="laboratory_bottle_cap_carriage"/><child link="laboratory_bottle_cap"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit effort="20" velocity="1"/>
+  </joint>
+  <link name="laboratory_bottle_contents_volume"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="laboratory_bottle_contents_volume_fixed" type="fixed"><parent link="laboratory_bottle_body"/><child link="laboratory_bottle_contents_volume"/><origin xyz="0 0 0.08" rpy="0 0 0"/></joint>
+  <link name="laboratory_bottle_bottle_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="laboratory_bottle_bottle_grip_fixed" type="fixed"><parent link="laboratory_bottle_body"/><child link="laboratory_bottle_bottle_grip"/><origin xyz="0 0 0.085" rpy="0 -1.5708 0"/></joint>
+  <link name="laboratory_bottle_neck_thread"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="laboratory_bottle_neck_thread_fixed" type="fixed"><parent link="laboratory_bottle_body"/><child link="laboratory_bottle_neck_thread"/><origin xyz="0 0 0.225" rpy="0 0 0"/></joint>
+  <link name="laboratory_bottle_cap_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="laboratory_bottle_cap_grip_fixed" type="fixed"><parent link="laboratory_bottle_cap"/><child link="laboratory_bottle_cap_grip"/><origin xyz="0 0 0.014" rpy="0 0 0"/></joint>
+  <link name="laboratory_bottle_pouring_ring_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="laboratory_bottle_pouring_ring_grip_fixed" type="fixed"><parent link="laboratory_bottle_pouring_ring"/><child link="laboratory_bottle_pouring_ring_grip"/><origin xyz="0 0 0.004" rpy="0 0 0"/></joint>
+  <link name="laboratory_bottle_pour_edge"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="laboratory_bottle_pour_edge_fixed" type="fixed"><parent link="laboratory_bottle_pouring_ring"/><child link="laboratory_bottle_pour_edge"/><origin xyz="0 -0.022 0.0073" rpy="0 0 0"/></joint>
+</robot>

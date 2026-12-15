@@ -6,7 +6,7 @@
       "title": "Laboratory",
       "blurb": "Portable laboratory instruments and sample-handling equipment, with articulated and rigid models.",
       "added": "2026-10-22",
-      "count": 6
+      "count": 7
     }
   ],
   "objects": [
@@ -334,6 +334,90 @@
       },
       "variant_of": null,
       "folder": "bottle_top_dispenser"
+    },
+    {
+      "id": "175",
+      "slug": "laboratory_bottle",
+      "name": "Laboratory Bottle, Screw Cap",
+      "desc": "One-litre borosilicate glass laboratory bottle with a 45 mm neck thread, a ribbed screw cap that turns and lifts off, and a removable pouring ring.",
+      "size": [
+        0.101,
+        0.1011,
+        0.23
+      ],
+      "size_basis": "Visual bounds at zero joint positions, including handles; metres, X/Y/Z.",
+      "joints": [
+        {
+          "name": "laboratory_bottle_pouring_ring_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.03,
+          "inspect": 0.016
+        },
+        {
+          "name": "laboratory_bottle_cap_carriage_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.06,
+          "inspect": 0.05
+        },
+        {
+          "name": "laboratory_bottle_cap_joint",
+          "type": "continuous",
+          "lower": null,
+          "upper": null,
+          "inspect": 0.0
+        }
+      ],
+      "frames": [
+        {
+          "name": "laboratory_bottle_contents_volume",
+          "link": "laboratory_bottle_body",
+          "purpose": "container_volume"
+        },
+        {
+          "name": "laboratory_bottle_bottle_grip",
+          "link": "laboratory_bottle_body",
+          "purpose": "grasp"
+        },
+        {
+          "name": "laboratory_bottle_neck_thread",
+          "link": "laboratory_bottle_body",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "laboratory_bottle_cap_grip",
+          "link": "laboratory_bottle_cap",
+          "purpose": "grasp"
+        },
+        {
+          "name": "laboratory_bottle_pouring_ring_grip",
+          "link": "laboratory_bottle_pouring_ring",
+          "purpose": "grasp"
+        },
+        {
+          "name": "laboratory_bottle_pour_edge",
+          "link": "laboratory_bottle_pouring_ring",
+          "purpose": "pour_edge"
+        }
+      ],
+      "category": "laboratory",
+      "mobility": "articulated",
+      "added": "2026-12-15",
+      "fingerprint": {
+        "type": "laboratory bottle",
+        "joints": {
+          "prismatic": 2,
+          "continuous": 1
+        },
+        "size_m": [
+          0.101,
+          0.1011,
+          0.23
+        ]
+      },
+      "variant_of": null,
+      "folder": "laboratory_bottle"
     }
   ]
 }
