@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<robot name="gantry_autosampler_piece">
+  <link name="gantry_autosampler_piece">
+    <inertial><origin xyz="-2.92869e-06 9.65489e-06 0.0153767" rpy="0 0 0"/><mass value="0.00263829"/><inertia ixx="2.94396e-07" ixy="0" ixz="1.12243e-10" iyy="2.94397e-07" iyz="-3.44778e-10" izz="6.28279e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/gantry_autosampler_piece.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0116" rpy="0 0 0"/><geometry><cylinder radius="0.0058" length="0.0232"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0247" rpy="0 0 0"/><geometry><cylinder radius="0.0042" length="0.003"/></geometry></collision>
+    <collision><origin xyz="0 0 0.02935" rpy="0 0 0"/><geometry><cylinder radius="0.0056" length="0.0063"/></geometry></collision>
+  </link>
+</robot>

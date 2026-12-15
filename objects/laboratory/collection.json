@@ -6,7 +6,7 @@
       "title": "Laboratory",
       "blurb": "Portable laboratory instruments and sample-handling equipment, with articulated and rigid models.",
       "added": "2026-10-22",
-      "count": 16
+      "count": 17
     }
   ],
   "objects": [
@@ -1253,6 +1253,312 @@
       },
       "variant_of": null,
       "folder": "bench_meter"
+    },
+    {
+      "id": "185",
+      "slug": "gantry_autosampler",
+      "name": "Gantry Autosampler",
+      "desc": "Bench-top sampling robot: a three-axis gantry with a syringe, needle guide and plunger drive, a stack of three drawers with two 54-position trays and loose vials, a wash station, an injection valve, a hand terminal and the external cables.",
+      "size": [
+        0.8638,
+        0.7923,
+        0.648
+      ],
+      "size_basis": "Visual bounds at zero joint positions, including handles; metres, X/Y/Z.",
+      "joints": [
+        {
+          "name": "gantry_autosampler_x_carriage_joint",
+          "type": "prismatic",
+          "lower": -0.34,
+          "upper": 0.34,
+          "inspect": 0.05
+        },
+        {
+          "name": "gantry_autosampler_y_arm_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.24,
+          "inspect": 0.1
+        },
+        {
+          "name": "gantry_autosampler_z_slide_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.17,
+          "inspect": 0.09
+        },
+        {
+          "name": "gantry_autosampler_needle_guide_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.043,
+          "inspect": 0.0
+        },
+        {
+          "name": "gantry_autosampler_plunger_holder_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.06,
+          "inspect": 0.03
+        },
+        {
+          "name": "gantry_autosampler_cover_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.19,
+          "inspect": 0.19
+        },
+        {
+          "name": "gantry_autosampler_drawer_bottom_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.24,
+          "inspect": 0.0
+        },
+        {
+          "name": "gantry_autosampler_drawer_middle_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.24,
+          "inspect": 0.0
+        },
+        {
+          "name": "gantry_autosampler_drawer_top_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.24,
+          "inspect": 0.24
+        },
+        {
+          "name": "gantry_autosampler_tray_front_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.06,
+          "inspect": 0.0
+        },
+        {
+          "name": "gantry_autosampler_tray_rear_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.06,
+          "inspect": 0.0
+        },
+        {
+          "name": "gantry_autosampler_terminal_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.1,
+          "inspect": 0.0
+        },
+        {
+          "name": "gantry_autosampler_terminal_cable_joint",
+          "type": "revolute",
+          "lower": 0.0,
+          "upper": 0.3402,
+          "inspect": 0.0
+        },
+        {
+          "name": "gantry_autosampler_jog_wheel_joint",
+          "type": "continuous",
+          "lower": null,
+          "upper": null,
+          "inspect": 0.8
+        },
+        {
+          "name": "gantry_autosampler_select_button_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.0015,
+          "inspect": 0.0
+        }
+      ],
+      "frames": [
+        {
+          "name": "gantry_autosampler_needle_tip",
+          "link": "gantry_autosampler_z_slide",
+          "purpose": "dispense_outlet"
+        },
+        {
+          "name": "gantry_autosampler_needle_guide_face",
+          "link": "gantry_autosampler_needle_guide",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "gantry_autosampler_syringe_adapter_grip",
+          "link": "gantry_autosampler_z_slide",
+          "purpose": "grasp"
+        },
+        {
+          "name": "gantry_autosampler_plunger_screw",
+          "link": "gantry_autosampler_plunger_holder",
+          "purpose": "control"
+        },
+        {
+          "name": "gantry_autosampler_cover_grip",
+          "link": "gantry_autosampler_cover",
+          "purpose": "grasp"
+        },
+        {
+          "name": "gantry_autosampler_injection_port",
+          "link": "gantry_autosampler_base",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "gantry_autosampler_solvent_bottle",
+          "link": "gantry_autosampler_base",
+          "purpose": "container_volume"
+        },
+        {
+          "name": "gantry_autosampler_wash_port_1",
+          "link": "gantry_autosampler_base",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "gantry_autosampler_wash_port_2",
+          "link": "gantry_autosampler_base",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "gantry_autosampler_waste_port",
+          "link": "gantry_autosampler_base",
+          "purpose": "tool_attachment"
+        },
+        {
+          "name": "gantry_autosampler_drawer_bottom_grip",
+          "link": "gantry_autosampler_drawer_bottom",
+          "purpose": "grasp"
+        },
+        {
+          "name": "gantry_autosampler_drawer_bottom_front_plate",
+          "link": "gantry_autosampler_drawer_bottom",
+          "purpose": "place_surface"
+        },
+        {
+          "name": "gantry_autosampler_drawer_bottom_rear_plate",
+          "link": "gantry_autosampler_drawer_bottom",
+          "purpose": "place_surface"
+        },
+        {
+          "name": "gantry_autosampler_drawer_middle_grip",
+          "link": "gantry_autosampler_drawer_middle",
+          "purpose": "grasp"
+        },
+        {
+          "name": "gantry_autosampler_drawer_middle_front_plate",
+          "link": "gantry_autosampler_drawer_middle",
+          "purpose": "place_surface"
+        },
+        {
+          "name": "gantry_autosampler_drawer_middle_rear_plate",
+          "link": "gantry_autosampler_drawer_middle",
+          "purpose": "place_surface"
+        },
+        {
+          "name": "gantry_autosampler_drawer_top_grip",
+          "link": "gantry_autosampler_drawer_top",
+          "purpose": "grasp"
+        },
+        {
+          "name": "gantry_autosampler_drawer_top_front_plate",
+          "link": "gantry_autosampler_drawer_top",
+          "purpose": "place_surface"
+        },
+        {
+          "name": "gantry_autosampler_drawer_top_rear_plate",
+          "link": "gantry_autosampler_drawer_top",
+          "purpose": "place_surface"
+        },
+        {
+          "name": "gantry_autosampler_tray_front_grip",
+          "link": "gantry_autosampler_tray_front",
+          "purpose": "grasp"
+        },
+        {
+          "name": "gantry_autosampler_tray_rear_grip",
+          "link": "gantry_autosampler_tray_rear",
+          "purpose": "grasp"
+        },
+        {
+          "name": "gantry_autosampler_tray_front_position_1",
+          "link": "gantry_autosampler_tray_front",
+          "purpose": "sample_holder"
+        },
+        {
+          "name": "gantry_autosampler_tray_rear_position_1",
+          "link": "gantry_autosampler_tray_rear",
+          "purpose": "sample_holder"
+        },
+        {
+          "name": "gantry_autosampler_terminal_grip",
+          "link": "gantry_autosampler_terminal",
+          "purpose": "grasp"
+        },
+        {
+          "name": "gantry_autosampler_f1_key",
+          "link": "gantry_autosampler_terminal",
+          "purpose": "control"
+        },
+        {
+          "name": "gantry_autosampler_f2_key",
+          "link": "gantry_autosampler_terminal",
+          "purpose": "control"
+        },
+        {
+          "name": "gantry_autosampler_f3_key",
+          "link": "gantry_autosampler_terminal",
+          "purpose": "control"
+        },
+        {
+          "name": "gantry_autosampler_f4_key",
+          "link": "gantry_autosampler_terminal",
+          "purpose": "control"
+        },
+        {
+          "name": "gantry_autosampler_esc_key",
+          "link": "gantry_autosampler_terminal",
+          "purpose": "control"
+        },
+        {
+          "name": "gantry_autosampler_stop_key",
+          "link": "gantry_autosampler_terminal",
+          "purpose": "control"
+        },
+        {
+          "name": "gantry_autosampler_jog_wheel_rim",
+          "link": "gantry_autosampler_jog_wheel",
+          "purpose": "control"
+        },
+        {
+          "name": "gantry_autosampler_select_button_top",
+          "link": "gantry_autosampler_select_button",
+          "purpose": "control"
+        }
+      ],
+      "category": "laboratory",
+      "mobility": "articulated",
+      "added": "2026-12-15",
+      "fingerprint": {
+        "type": "gantry autosampler",
+        "joints": {
+          "prismatic": 13,
+          "revolute": 1,
+          "continuous": 1
+        },
+        "size_m": [
+          0.8638,
+          0.7923,
+          0.648
+        ]
+      },
+      "variant_of": null,
+      "folder": "gantry_autosampler",
+      "contents": {
+        "piece": "2 ml screw vial with cap",
+        "count": 4,
+        "piece_model": "piece.urdf",
+        "poses": "contents.json",
+        "mass_total_kg": 0.01055
+      }
     }
   ]
 }

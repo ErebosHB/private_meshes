@@ -1,0 +1,30 @@
+{
+  "device": "gantry_autosampler",
+  "rootLink": "gantry_autosampler_base",
+  "units": "metres",
+  "upAxis": "Z",
+  "joints": [
+    "gantry_autosampler_x_carriage_joint",
+    "gantry_autosampler_y_arm_joint",
+    "gantry_autosampler_z_slide_joint",
+    "gantry_autosampler_needle_guide_joint",
+    "gantry_autosampler_plunger_holder_joint",
+    "gantry_autosampler_cover_joint",
+    "gantry_autosampler_drawer_bottom_joint",
+    "gantry_autosampler_drawer_middle_joint",
+    "gantry_autosampler_drawer_top_joint",
+    "gantry_autosampler_tray_front_joint",
+    "gantry_autosampler_tray_rear_joint",
+    "gantry_autosampler_terminal_joint",
+    "gantry_autosampler_terminal_cable_joint",
+    "gantry_autosampler_jog_wheel_joint",
+    "gantry_autosampler_select_button_joint"
+  ],
+  "assetRights": {
+    "author": "Yannick Schröder",
+    "copyright": "Copyright (c) 2026, Yannick Schröder",
+    "license": "BSD-3-Clause",
+    "licenseFile": "LICENSE.txt",
+    "noticeFile": "NOTICE.md"
+  }
+}

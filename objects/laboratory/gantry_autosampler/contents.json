@@ -1,0 +1,16 @@
+{
+ "piece_urdf": "piece.urdf",
+ "frame": "gantry_autosampler_base",
+ "piece": "2 ml screw vial with cap",
+ "count": 4,
+ "mass_each": 0.002638,
+ "mass_total": 0.01055,
+ "poses_format": "x y z qx qy qz qw in the root link frame",
+ "names": ["front_1", "front_2", "front_10", "front_11"],
+ "poses": [
+  [-0.206, 0.1278, 0.1344, 0, 0, 0, 1],
+  [-0.192, 0.1278, 0.1344, 0, 0, 0, 1],
+  [-0.206, 0.1138, 0.1344, 0, 0, 0, 1],
+  [-0.192, 0.1138, 0.1344, 0, 0, 0, 1]
+ ]
+}

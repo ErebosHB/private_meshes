@@ -59,10 +59,11 @@ PALETTE = {
     "glass": dict(color=(0.96, 0.98, 0.98), rough=0.02, glass=True),
     "clear_pp": dict(color=(0.93, 0.95, 0.95), rough=0.30, glass=True, alpha=0.5),
     "milky_pp": dict(color=(0.86, 0.87, 0.86), rough=0.35, glass=True, alpha=0.7, transmission=0.45),
+    "amber": dict(color=(0.30, 0.09, 0.02), rough=0.05, glass=True, alpha=0.8, transmission=0.85),
     "steel": dict(color=(0.56, 0.57, 0.58), rough=0.28, metal=True),
     "clear_pet": dict(color=(0.88, 0.91, 0.90), rough=0.28, glass=True, alpha=0.5, transmission=0.8),
 }
-DENSITY = {"board": 905, "accent": 905, "dark": 905, "grey": 905, "ptfe": 2200, "glass": 2230, "clear_pp": 905, "milky_pp": 905, "clear_pet": 1350, "steel": 7900}
+DENSITY = {"board": 905, "accent": 905, "dark": 905, "grey": 905, "ptfe": 2200, "glass": 2230, "clear_pp": 905, "milky_pp": 905, "clear_pet": 1350, "steel": 7900, "amber": 2230, "print": 905}
 
 
 def material(name):
@@ -571,8 +572,10 @@ def set_pose(model, objs, values):
         ob, q = objs[link], factor * values.get(lead, 0.0)
         if kind == "prismatic":
             ob.location = Vector(xyz) + Vector(axis) * q
-        else:
+        elif max(map(abs, axis)) == 1:
             ob.rotation_euler = Vector(axis) * q
+        else:
+            ob.rotation_euler = Matrix.Rotation(q, 3, Vector(axis)).to_euler()
     bpy.context.view_layer.update()
 
 
