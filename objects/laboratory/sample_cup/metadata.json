@@ -1,0 +1,17 @@
+{
+  "device": "sample_cup",
+  "rootLink": "sample_cup_body",
+  "units": "metres",
+  "upAxis": "Z",
+  "joints": [
+    "sample_cup_cap_carriage_joint",
+    "sample_cup_cap_joint"
+  ],
+  "assetRights": {
+    "author": "Yannick Schröder",
+    "copyright": "Copyright (c) 2026, Yannick Schröder",
+    "license": "BSD-3-Clause",
+    "licenseFile": "LICENSE.txt",
+    "noticeFile": "NOTICE.md"
+  }
+}

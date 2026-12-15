@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<robot name="sample_cup">
+  <link name="sample_cup_body">
+    <inertial><origin xyz="4.75037e-05 4.74957e-05 0.0311558" rpy="0 0 0"/><mass value="0.0157727"/><inertia ixx="1.30197e-05" ixy="-1.19186e-08" ixz="-2.67835e-08" iyy="1.30197e-05" iyz="-1.99107e-08" izz="1.00318e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/sample_cup_body.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0011" rpy="0 0 0"/><geometry><cylinder radius="0.0254" length="0.0022"/></geometry></collision>
+    <collision><origin xyz="0.0252552 0.00502358 0.0292" rpy="0 0.0277706 0.19635"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="0.0214103 0.0143059 0.0292" rpy="0 0.0277706 0.589049"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="0.0143059 0.0214103 0.0292" rpy="0 0.0277706 0.981748"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="0.00502358 0.0252552 0.0292" rpy="0 0.0277706 1.37445"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="-0.00502358 0.0252552 0.0292" rpy="0 0.0277706 1.76715"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="-0.0143059 0.0214103 0.0292" rpy="0 0.0277706 2.15984"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="-0.0214103 0.0143059 0.0292" rpy="0 0.0277706 2.55254"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="-0.0252552 0.00502358 0.0292" rpy="0 0.0277706 2.94524"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="-0.0252552 -0.00502358 0.0292" rpy="0 0.0277706 3.33794"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="-0.0214103 -0.0143059 0.0292" rpy="0 0.0277706 3.73064"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="-0.0143059 -0.0214103 0.0292" rpy="0 0.0277706 4.12334"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="-0.00502358 -0.0252552 0.0292" rpy="0 0.0277706 4.51604"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="0.00502358 -0.0252552 0.0292" rpy="0 0.0277706 4.90874"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="0.0143059 -0.0214103 0.0292" rpy="0 0.0277706 5.30144"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="0.0214103 -0.0143059 0.0292" rpy="0 0.0277706 5.69414"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="0.0252552 -0.00502358 0.0292" rpy="0 0.0277706 6.08684"/><geometry><box size="0.0014 0.010244 0.0540208"/></geometry></collision>
+    <collision><origin xyz="0.0265793 0.00528695 0.063" rpy="0 0 0.19635"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.0225328 0.015056 0.063" rpy="0 0 0.589049"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.015056 0.0225328 0.063" rpy="0 0 0.981748"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.00528695 0.0265793 0.063" rpy="0 0 1.37445"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.00528695 0.0265793 0.063" rpy="0 0 1.76715"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.015056 0.0225328 0.063" rpy="0 0 2.15984"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.0225328 0.015056 0.063" rpy="0 0 2.55254"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.0265793 0.00528695 0.063" rpy="0 0 2.94524"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.0265793 -0.00528695 0.063" rpy="0 0 3.33794"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.0225328 -0.015056 0.063" rpy="0 0 3.73064"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.015056 -0.0225328 0.063" rpy="0 0 4.12334"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.00528695 -0.0265793 0.063" rpy="0 0 4.51604"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.00528695 -0.0265793 0.063" rpy="0 0 4.90874"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.015056 -0.0225328 0.063" rpy="0 0 5.30144"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.0225328 -0.015056 0.063" rpy="0 0 5.69414"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.0265793 -0.00528695 0.063" rpy="0 0 6.08684"/><geometry><box size="0.0018 0.0107811 0.0136"/></geometry></collision>
+  </link>
+  <link name="sample_cup_cap_carriage">
+    <inertial><origin xyz="7.87568e-10 -2.36271e-10 0.01405" rpy="0 0 0"/><mass value="0.000318941"/><inertia ixx="1.78957e-08" ixy="0" ixz="0" iyy="1.78957e-08" iyz="0" izz="3.57785e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/sample_cup_cap_carriage.glb"/></geometry></visual>
+  </link>
+  <link name="sample_cup_cap">
+    <inertial><origin xyz="-2.25538e-11 -2.30941e-09 0.00969334" rpy="0 0 0"/><mass value="0.00756105"/><inertia ixx="2.99579e-06" ixy="0" ixz="0" iyy="2.99579e-06" iyz="0" izz="5.6652e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/sample_cup_cap.glb"/></geometry></visual>
+    <collision><origin xyz="0.0295707 0.00588197 0.0068" rpy="0 0 0.19635"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.0250688 0.0167504 0.0068" rpy="0 0 0.589049"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.0167504 0.0250688 0.0068" rpy="0 0 0.981748"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.00588197 0.0295707 0.0068" rpy="0 0 1.37445"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.00588197 0.0295707 0.0068" rpy="0 0 1.76715"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.0167504 0.0250688 0.0068" rpy="0 0 2.15984"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.0250688 0.0167504 0.0068" rpy="0 0 2.55254"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.0295707 0.00588197 0.0068" rpy="0 0 2.94524"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.0295707 -0.00588197 0.0068" rpy="0 0 3.33794"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.0250688 -0.0167504 0.0068" rpy="0 0 3.73064"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.0167504 -0.0250688 0.0068" rpy="0 0 4.12334"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="-0.00588197 -0.0295707 0.0068" rpy="0 0 4.51604"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.00588197 -0.0295707 0.0068" rpy="0 0 4.90874"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.0167504 -0.0250688 0.0068" rpy="0 0 5.30144"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.0250688 -0.0167504 0.0068" rpy="0 0 5.69414"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="0.0295707 -0.00588197 0.0068" rpy="0 0 6.08684"/><geometry><box size="0.0018 0.0119944 0.0136"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0143" rpy="0 0 0"/><geometry><cylinder radius="0.031" length="0.0014"/></geometry></collision>
+  </link>
+  <joint name="sample_cup_cap_carriage_joint" type="prismatic">
+    <parent link="sample_cup_body"/><child link="sample_cup_cap_carriage"/>
+    <origin xyz="0 0 0.0568" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.04" effort="20" velocity="1"/>
+  </joint>
+  <joint name="sample_cup_cap_joint" type="continuous">
+    <parent link="sample_cup_cap_carriage"/><child link="sample_cup_cap"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit effort="20" velocity="1"/>
+  </joint>
+  <link name="sample_cup_contents_volume"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="sample_cup_contents_volume_fixed" type="fixed"><parent link="sample_cup_body"/><child link="sample_cup_contents_volume"/><origin xyz="0 0 0.03" rpy="0 0 0"/></joint>
+  <link name="sample_cup_cup_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="sample_cup_cup_grip_fixed" type="fixed"><parent link="sample_cup_body"/><child link="sample_cup_cup_grip"/><origin xyz="0 0 0.03" rpy="0 -1.5708 0"/></joint>
+  <link name="sample_cup_pour_edge"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="sample_cup_pour_edge_fixed" type="fixed"><parent link="sample_cup_body"/><child link="sample_cup_pour_edge"/><origin xyz="0 -0.0268 0.0698" rpy="0 0 0"/></joint>
+  <link name="sample_cup_cap_seat"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="sample_cup_cap_seat_fixed" type="fixed"><parent link="sample_cup_body"/><child link="sample_cup_cap_seat"/><origin xyz="0 0 0.0568" rpy="0 0 0"/></joint>
+  <link name="sample_cup_cap_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="sample_cup_cap_grip_fixed" type="fixed"><parent link="sample_cup_cap"/><child link="sample_cup_cap_grip"/><origin xyz="0 0 0.0075" rpy="0 0 0"/></joint>
+</robot>

@@ -207,11 +207,11 @@ def on_cylinder(r, phi, z):
     return Vector((r * math.sin(phi), -r * math.cos(phi), z))
 
 
-def patch(r, phi0, phi1, z0, z1):
-    """Printed mark: a thin open surface that follows a vertical cylinder."""
+def patch(r, phi0, phi1, z0, z1, r1=None):
+    """Printed mark: a thin open surface that follows a vertical cylinder, or a cone with radius r1 at z1."""
     bm = bmesh.new()
     n = max(1, math.ceil((phi1 - phi0) / math.radians(4)))
-    cols = [[bm.verts.new(on_cylinder(r, phi0 + (phi1 - phi0) * i / n, z)) for z in (z0, z1)] for i in range(n + 1)]
+    cols = [[bm.verts.new(on_cylinder(q, phi0 + (phi1 - phi0) * i / n, z)) for q, z in ((r, z0), (r if r1 is None else r1, z1))] for i in range(n + 1)]
     for a, b in zip(cols, cols[1:]):
         bm.faces.new((a[0], b[0], b[1], a[1]))
     return bm
