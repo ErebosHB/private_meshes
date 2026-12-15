@@ -32,7 +32,7 @@
     <collision><origin xyz="0.0106252 -0.00284701 0.00545" rpy="0 0 6.02139"/><geometry><box size="0.0038 0.00589488 0.0099"/></geometry></collision>
   </link>
   <link name="adjustable_pipette_ejector">
-    <inertial><origin xyz="-5.47626e-09 -0.00794409 0.166211" rpy="0 0 0"/><mass value="0.0050593"/><inertia ixx="2.55563e-05" ixy="0" ixz="8.3166e-12" iyy="2.49693e-05" iyz="3.66609e-06" izz="7.61866e-07"/></inertial>
+    <inertial><origin xyz="-5.19096e-09 -0.00753621 0.162636" rpy="0 0 0"/><mass value="0.00533312"/><inertia ixx="2.69142e-05" ixy="0" ixz="8.41922e-12" iyy="2.63108e-05" iyz="3.80978e-06" izz="7.84115e-07"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/adjustable_pipette_ejector.glb"/></geometry></visual>
     <collision><origin xyz="0.00480417 0.00198995 0.10825" rpy="0 0 0.392699"/><geometry><box size="0.002 0.00430782 0.0735"/></geometry></collision>
     <collision><origin xyz="0.00198995 0.00480417 0.10825" rpy="0 0 1.1781"/><geometry><box size="0.002 0.00430782 0.0735"/></geometry></collision>
@@ -46,33 +46,33 @@
     <collision><origin xyz="0 -0.0253 0.26" rpy="0 0 0"/><geometry><box size="0.018 0.016 0.006"/></geometry></collision>
   </link>
   <link name="adjustable_pipette_tip">
-    <inertial><origin xyz="1.16701e-10 3.56444e-10 0.0527806" rpy="0 0 0"/><mass value="0.000700189"/><inertia ixx="1.96232e-07" ixy="0" ixz="0" iyy="1.96232e-07" iyz="0" izz="8.44501e-09"/></inertial>
+    <inertial><origin xyz="1.44223e-10 2.86887e-10 0.0475883" rpy="0 0 0"/><mass value="0.000569648"/><inertia ixx="1.91244e-07" ixy="0" ixz="0" iyy="1.91244e-07" iyz="0" izz="5.94511e-09"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/adjustable_pipette_tip.glb"/></geometry></visual>
     <collision><origin xyz="0 0 0.01" rpy="0 0 0"/><geometry><cylinder radius="0.0012" length="0.02"/></geometry></collision>
-    <collision><origin xyz="0.00240209 0.000994977 0.032" rpy="0 0 0.392699"/><geometry><box size="0.0008 0.00215391 0.024"/></geometry></collision>
-    <collision><origin xyz="0.000994977 0.00240209 0.032" rpy="0 0 1.1781"/><geometry><box size="0.0008 0.00215391 0.024"/></geometry></collision>
-    <collision><origin xyz="-0.000994977 0.00240209 0.032" rpy="0 0 1.9635"/><geometry><box size="0.0008 0.00215391 0.024"/></geometry></collision>
-    <collision><origin xyz="-0.00240209 0.000994977 0.032" rpy="0 0 2.74889"/><geometry><box size="0.0008 0.00215391 0.024"/></geometry></collision>
-    <collision><origin xyz="-0.00240209 -0.000994977 0.032" rpy="0 0 3.53429"/><geometry><box size="0.0008 0.00215391 0.024"/></geometry></collision>
-    <collision><origin xyz="-0.000994977 -0.00240209 0.032" rpy="0 0 4.31969"/><geometry><box size="0.0008 0.00215391 0.024"/></geometry></collision>
-    <collision><origin xyz="0.000994977 -0.00240209 0.032" rpy="0 0 5.10509"/><geometry><box size="0.0008 0.00215391 0.024"/></geometry></collision>
-    <collision><origin xyz="0.00240209 -0.000994977 0.032" rpy="0 0 5.89049"/><geometry><box size="0.0008 0.00215391 0.024"/></geometry></collision>
-    <collision><origin xyz="0.00351074 0.0014542 0.052" rpy="0 0 0.392699"/><geometry><box size="0.0008 0.00314802 0.016"/></geometry></collision>
-    <collision><origin xyz="0.0014542 0.00351074 0.052" rpy="0 0 1.1781"/><geometry><box size="0.0008 0.00314802 0.016"/></geometry></collision>
-    <collision><origin xyz="-0.0014542 0.00351074 0.052" rpy="0 0 1.9635"/><geometry><box size="0.0008 0.00314802 0.016"/></geometry></collision>
-    <collision><origin xyz="-0.00351074 0.0014542 0.052" rpy="0 0 2.74889"/><geometry><box size="0.0008 0.00314802 0.016"/></geometry></collision>
-    <collision><origin xyz="-0.00351074 -0.0014542 0.052" rpy="0 0 3.53429"/><geometry><box size="0.0008 0.00314802 0.016"/></geometry></collision>
-    <collision><origin xyz="-0.0014542 -0.00351074 0.052" rpy="0 0 4.31969"/><geometry><box size="0.0008 0.00314802 0.016"/></geometry></collision>
-    <collision><origin xyz="0.0014542 -0.00351074 0.052" rpy="0 0 5.10509"/><geometry><box size="0.0008 0.00314802 0.016"/></geometry></collision>
-    <collision><origin xyz="0.00351074 -0.0014542 0.052" rpy="0 0 5.89049"/><geometry><box size="0.0008 0.00314802 0.016"/></geometry></collision>
-    <collision><origin xyz="0.00401888 0.00166467 0.0655" rpy="0 0 0.392699"/><geometry><box size="0.0011 0.00360366 0.011"/></geometry></collision>
-    <collision><origin xyz="0.00166467 0.00401888 0.0655" rpy="0 0 1.1781"/><geometry><box size="0.0011 0.00360366 0.011"/></geometry></collision>
-    <collision><origin xyz="-0.00166467 0.00401888 0.0655" rpy="0 0 1.9635"/><geometry><box size="0.0011 0.00360366 0.011"/></geometry></collision>
-    <collision><origin xyz="-0.00401888 0.00166467 0.0655" rpy="0 0 2.74889"/><geometry><box size="0.0011 0.00360366 0.011"/></geometry></collision>
-    <collision><origin xyz="-0.00401888 -0.00166467 0.0655" rpy="0 0 3.53429"/><geometry><box size="0.0011 0.00360366 0.011"/></geometry></collision>
-    <collision><origin xyz="-0.00166467 -0.00401888 0.0655" rpy="0 0 4.31969"/><geometry><box size="0.0011 0.00360366 0.011"/></geometry></collision>
-    <collision><origin xyz="0.00166467 -0.00401888 0.0655" rpy="0 0 5.10509"/><geometry><box size="0.0011 0.00360366 0.011"/></geometry></collision>
-    <collision><origin xyz="0.00401888 -0.00166467 0.0655" rpy="0 0 5.89049"/><geometry><box size="0.0011 0.00360366 0.011"/></geometry></collision>
+    <collision><origin xyz="0.00203253 0.000841904 0.032" rpy="0 0 0.392699"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="0.000841904 0.00203253 0.032" rpy="0 0 1.1781"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="-0.000841904 0.00203253 0.032" rpy="0 0 1.9635"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="-0.00203253 0.000841904 0.032" rpy="0 0 2.74889"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="-0.00203253 -0.000841904 0.032" rpy="0 0 3.53429"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="-0.000841904 -0.00203253 0.032" rpy="0 0 4.31969"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="0.000841904 -0.00203253 0.032" rpy="0 0 5.10509"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="0.00203253 -0.000841904 0.032" rpy="0 0 5.89049"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="0.00240209 0.000994977 0.0515" rpy="0 0 0.392699"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="0.000994977 0.00240209 0.0515" rpy="0 0 1.1781"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="-0.000994977 0.00240209 0.0515" rpy="0 0 1.9635"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="-0.00240209 0.000994977 0.0515" rpy="0 0 2.74889"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="-0.00240209 -0.000994977 0.0515" rpy="0 0 3.53429"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="-0.000994977 -0.00240209 0.0515" rpy="0 0 4.31969"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="0.000994977 -0.00240209 0.0515" rpy="0 0 5.10509"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="0.00240209 -0.000994977 0.0515" rpy="0 0 5.89049"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="0.00351074 0.0014542 0.0654" rpy="0 0 0.392699"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="0.0014542 0.00351074 0.0654" rpy="0 0 1.1781"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="-0.0014542 0.00351074 0.0654" rpy="0 0 1.9635"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="-0.00351074 0.0014542 0.0654" rpy="0 0 2.74889"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="-0.00351074 -0.0014542 0.0654" rpy="0 0 3.53429"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="-0.0014542 -0.00351074 0.0654" rpy="0 0 4.31969"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="0.0014542 -0.00351074 0.0654" rpy="0 0 5.10509"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="0.00351074 -0.0014542 0.0654" rpy="0 0 5.89049"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
   </link>
   <joint name="adjustable_pipette_button_joint" type="prismatic">
     <parent link="adjustable_pipette_body"/><child link="adjustable_pipette_button"/>

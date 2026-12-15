@@ -6,7 +6,7 @@
       "title": "Laboratory",
       "blurb": "Portable laboratory instruments and sample-handling equipment, with articulated and rigid models.",
       "added": "2026-10-22",
-      "count": 8
+      "count": 9
     }
   ],
   "objects": [
@@ -519,6 +519,77 @@
       },
       "variant_of": null,
       "folder": "adjustable_pipette"
+    },
+    {
+      "id": "177",
+      "slug": "pipette_tip_rack",
+      "name": "Pipette Tip Rack, 96 Tips",
+      "desc": "Tray box with a hinged clear lid for 1000 µl pipette tips; 96 tips hang in an 8 × 12 grid as loose bodies.",
+      "size": [
+        0.122,
+        0.0898,
+        0.079
+      ],
+      "size_basis": "Visual bounds at zero joint positions, including handles; metres, X/Y/Z.",
+      "joints": [
+        {
+          "name": "pipette_tip_rack_lid_joint",
+          "type": "revolute",
+          "lower": 0.0,
+          "upper": 1.92,
+          "inspect": 1.75
+        }
+      ],
+      "frames": [
+        {
+          "name": "pipette_tip_rack_box_grip",
+          "link": "pipette_tip_rack_body",
+          "purpose": "grasp"
+        },
+        {
+          "name": "pipette_tip_rack_tips_volume",
+          "link": "pipette_tip_rack_body",
+          "purpose": "container_volume"
+        },
+        {
+          "name": "pipette_tip_rack_tip_a1",
+          "link": "pipette_tip_rack_body",
+          "purpose": "tip_pickup"
+        },
+        {
+          "name": "pipette_tip_rack_lid_tab",
+          "link": "pipette_tip_rack_lid",
+          "purpose": "grasp"
+        },
+        {
+          "name": "pipette_tip_rack_lid_top",
+          "link": "pipette_tip_rack_lid",
+          "purpose": "place_surface"
+        }
+      ],
+      "category": "laboratory",
+      "mobility": "articulated",
+      "added": "2026-12-15",
+      "fingerprint": {
+        "type": "pipette tip rack",
+        "joints": {
+          "revolute": 1
+        },
+        "size_m": [
+          0.122,
+          0.0898,
+          0.079
+        ]
+      },
+      "variant_of": null,
+      "folder": "pipette_tip_rack",
+      "contents": {
+        "piece": "pipette tip",
+        "count": 96,
+        "piece_model": "piece.urdf",
+        "poses": "contents.json",
+        "mass_total_kg": 0.05376
+      }
     }
   ]
 }

@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<robot name="pipette_tip_rack_piece">
+  <link name="pipette_tip_rack_piece">
+    <inertial><origin xyz="-9.51677e-11 1.1896e-10 0.0473371" rpy="0 0 0"/><mass value="0.000559966"/><inertia ixx="1.878e-07" ixy="0" ixz="0" iyy="1.878e-07" iyz="0" izz="5.77521e-09"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/pipette_tip_rack_piece.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.01" rpy="0 0 0"/><geometry><cylinder radius="0.0012" length="0.02"/></geometry></collision>
+    <collision><origin xyz="0.00203253 0.000841904 0.032" rpy="0 0 0.392699"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="0.000841904 0.00203253 0.032" rpy="0 0 1.1781"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="-0.000841904 0.00203253 0.032" rpy="0 0 1.9635"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="-0.00203253 0.000841904 0.032" rpy="0 0 2.74889"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="-0.00203253 -0.000841904 0.032" rpy="0 0 3.53429"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="-0.000841904 -0.00203253 0.032" rpy="0 0 4.31969"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="0.000841904 -0.00203253 0.032" rpy="0 0 5.10509"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="0.00203253 -0.000841904 0.032" rpy="0 0 5.89049"/><geometry><box size="0.0008 0.00182254 0.024"/></geometry></collision>
+    <collision><origin xyz="0.00240209 0.000994977 0.0515" rpy="0 0 0.392699"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="0.000994977 0.00240209 0.0515" rpy="0 0 1.1781"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="-0.000994977 0.00240209 0.0515" rpy="0 0 1.9635"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="-0.00240209 0.000994977 0.0515" rpy="0 0 2.74889"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="-0.00240209 -0.000994977 0.0515" rpy="0 0 3.53429"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="-0.000994977 -0.00240209 0.0515" rpy="0 0 4.31969"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="0.000994977 -0.00240209 0.0515" rpy="0 0 5.10509"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="0.00240209 -0.000994977 0.0515" rpy="0 0 5.89049"/><geometry><box size="0.0006 0.00215391 0.015"/></geometry></collision>
+    <collision><origin xyz="0.00351074 0.0014542 0.0654" rpy="0 0 0.392699"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="0.0014542 0.00351074 0.0654" rpy="0 0 1.1781"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="-0.0014542 0.00351074 0.0654" rpy="0 0 1.9635"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="-0.00351074 0.0014542 0.0654" rpy="0 0 2.74889"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="-0.00351074 -0.0014542 0.0654" rpy="0 0 3.53429"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="-0.0014542 -0.00351074 0.0654" rpy="0 0 4.31969"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="0.0014542 -0.00351074 0.0654" rpy="0 0 5.10509"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+    <collision><origin xyz="0.00351074 -0.0014542 0.0654" rpy="0 0 5.89049"/><geometry><box size="0.0004 0.00314802 0.0112"/></geometry></collision>
+  </link>
+</robot>

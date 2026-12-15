@@ -14,7 +14,8 @@ import bpy
 from mathutils import Matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from laboratory_model import Model, box, cut, cyl, front_text, lathe, loft, ring, run, text  # noqa: E402
+from laboratory_model import (Model, box, cut, cyl, front_text, lathe, loft, pipette_tip, pipette_tip_collisions,  # noqa: E402
+                              ring, run, text)
 
 PISTON_R = 0.0046
 STROKE = round(1e-6 / (math.pi * PISTON_R ** 2), 5)      # button travel for 1000 ul: first stop
@@ -23,7 +24,6 @@ UL_PER_TURN = 200
 RING_RANGE = round(900 / UL_PER_TURN * 2 * math.pi, 3)   # 1000 ul down to 100 ul
 RING_SHOWN = -1.57                                       # a quarter turn back: 950 ul
 
-TIP_L = 0.0710                 # tip length; its top edge on the fitted cone
 CONE_Z = 0.0640                # lower end of the tip cone
 SLEEVE_Z = 0.0715              # lower end of the ejector sleeve
 EJECT, TIP_DROP = 0.0090, 0.0300
@@ -71,17 +71,13 @@ def parts():
         volume_ring.append((mat, box((0.0122, 0, 0.0052), (0.0016, 0.0013, 0.0078), 0.0004, Matrix.Rotation(2 * math.pi * i / 30, 4, "Z")), True))
 
     # thumb pad and sleeve are one part; the rail that joins them runs inside the handle
-    ejector = [("grey", lathe([(0.0041, SLEEVE_Z), (0.0050, SLEEVE_Z), (0.0053, SLEEVE_Z + 0.0004), (0.0070, 0.1420), (0.0070, 0.1560), (0.0058, 0.1560), (0.0058, 0.1420)], seg=48), True),
+    ejector = [("grey", lathe([(0.0038, SLEEVE_Z), (0.0050, SLEEVE_Z), (0.0053, SLEEVE_Z + 0.0004), (0.0070, 0.1420), (0.0070, 0.1560), (0.0058, 0.1560), (0.0058, 0.1420)], seg=48), True),
                ("accent", box((0, -FRONT - 0.0019, 0.2505), (0.0120, 0.0026, 0.0210), 0.0008), True),
                ("accent", loft([((0, y, z), X, Z, a, b, 2.8) for y, z, a, b in (
                    (-0.0168, 0.2590, 0.0078, 0.0024), (-0.0176, 0.2590, 0.0086, 0.0032), (-0.0220, 0.2592, 0.0092, 0.0030), (-0.0280, 0.2600, 0.0090, 0.0026),
                    (-0.0320, 0.2610, 0.0078, 0.0022), (-0.0335, 0.2614, 0.0060, 0.0014))], seg=40), True)]
 
-    tip = [("clear_pp", lathe([(0.0004, 0.0), (0.0007, 0.0), (0.0012, 0.0120), (0.0024, 0.0320), (0.0036, 0.0560), (0.0042, 0.0600), (0.0046, 0.0606), (0.0046, TIP_L),
-                               (0.00375, TIP_L), (0.0032, CONE_Z - 0.0004), (0.0031, 0.0560), (0.0019, 0.0320), (0.0008, 0.0120)], seg=48), True)]
-    for i in range(12):
-        tip.append(("clear_pp", box((0.0046, 0, 0.0660), (0.0008, 0.0008, 0.0080), 0.0002, Matrix.Rotation(2 * math.pi * i / 12, 4, "Z")), True))
-    return {"body": body, "button": button, "volume_ring": volume_ring, "ejector": ejector, "tip": tip}
+    return {"body": body, "button": button, "volume_ring": volume_ring, "ejector": ejector, "tip": pipette_tip()}
 
 
 # child: parent, type, origin, axis, lower, upper, inspection position
@@ -113,7 +109,7 @@ def collisions():
         "volume_ring": ring(0.0129, 0.0038, 0.0005, 0.0104),
         "ejector": ring(0.0062, 0.0020, SLEEVE_Z, 0.1450, 8) + [("box", (0, -FRONT - 0.0019, 0.2505), (0, 0, 0), (0.0120, 0.0026, 0.0210)),
                                                                 ("box", (0, -0.0253, 0.2600), (0, 0, 0), (0.0180, 0.0160, 0.0060))],
-        "tip": [cyl((0, 0, 0.0100), 0.0012, 0.0200)] + ring(0.0030, 0.0008, 0.0200, 0.0440, 8) + ring(0.0042, 0.0008, 0.0440, 0.0600, 8) + ring(0.0049, 0.0011, 0.0600, TIP_L, 8),
+        "tip": pipette_tip_collisions(),
     }
 
 

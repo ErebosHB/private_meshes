@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<robot name="pipette_tip_rack">
+  <link name="pipette_tip_rack_body">
+    <inertial><origin xyz="-0.000236929 -0.000229837 0.0301235" rpy="0 0 0"/><mass value="0.0551842"/><inertia ixx="8.67227e-05" ixy="-5.47449e-07" ixz="2.45859e-08" iyy="0.000129838" iyz="-5.36085e-07" izz="0.000151716"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/pipette_tip_rack_body.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.00075" rpy="0 0 0"/><geometry><box size="0.122 0.084 0.0015"/></geometry></collision>
+    <collision><origin xyz="0 -0.0413 0.032" rpy="0 0 0"/><geometry><box size="0.122 0.0014 0.064"/></geometry></collision>
+    <collision><origin xyz="-0.0603 0 0.032" rpy="0 0 0"/><geometry><box size="0.0014 0.084 0.064"/></geometry></collision>
+    <collision><origin xyz="0 0.0413 0.032" rpy="0 0 0"/><geometry><box size="0.122 0.0014 0.064"/></geometry></collision>
+    <collision><origin xyz="0.0603 0 0.032" rpy="0 0 0"/><geometry><box size="0.0014 0.084 0.064"/></geometry></collision>
+    <collision><origin xyz="0 -0.0377 0.063" rpy="0 0 0"/><geometry><box size="0.1192 0.0058 0.002"/></geometry></collision>
+    <collision><origin xyz="0 -0.027 0.063" rpy="0 0 0"/><geometry><box size="0.1192 0.0024 0.002"/></geometry></collision>
+    <collision><origin xyz="0 -0.018 0.063" rpy="0 0 0"/><geometry><box size="0.1192 0.0024 0.002"/></geometry></collision>
+    <collision><origin xyz="0 -0.009 0.063" rpy="0 0 0"/><geometry><box size="0.1192 0.0024 0.002"/></geometry></collision>
+    <collision><origin xyz="0 0 0.063" rpy="0 0 0"/><geometry><box size="0.1192 0.0024 0.002"/></geometry></collision>
+    <collision><origin xyz="0 0.009 0.063" rpy="0 0 0"/><geometry><box size="0.1192 0.0024 0.002"/></geometry></collision>
+    <collision><origin xyz="0 0.018 0.063" rpy="0 0 0"/><geometry><box size="0.1192 0.0024 0.002"/></geometry></collision>
+    <collision><origin xyz="0 0.027 0.063" rpy="0 0 0"/><geometry><box size="0.1192 0.0024 0.002"/></geometry></collision>
+    <collision><origin xyz="0 0.0377 0.063" rpy="0 0 0"/><geometry><box size="0.1192 0.0058 0.002"/></geometry></collision>
+    <collision><origin xyz="-0.0562 0 0.063" rpy="0 0 0"/><geometry><box size="0.0068 0.0812 0.002"/></geometry></collision>
+    <collision><origin xyz="-0.045 0 0.063" rpy="0 0 0"/><geometry><box size="0.0024 0.0812 0.002"/></geometry></collision>
+    <collision><origin xyz="-0.036 0 0.063" rpy="0 0 0"/><geometry><box size="0.0024 0.0812 0.002"/></geometry></collision>
+    <collision><origin xyz="-0.027 0 0.063" rpy="0 0 0"/><geometry><box size="0.0024 0.0812 0.002"/></geometry></collision>
+    <collision><origin xyz="-0.018 0 0.063" rpy="0 0 0"/><geometry><box size="0.0024 0.0812 0.002"/></geometry></collision>
+    <collision><origin xyz="-0.009 0 0.063" rpy="0 0 0"/><geometry><box size="0.0024 0.0812 0.002"/></geometry></collision>
+    <collision><origin xyz="0 0 0.063" rpy="0 0 0"/><geometry><box size="0.0024 0.0812 0.002"/></geometry></collision>
+    <collision><origin xyz="0.009 0 0.063" rpy="0 0 0"/><geometry><box size="0.0024 0.0812 0.002"/></geometry></collision>
+    <collision><origin xyz="0.018 0 0.063" rpy="0 0 0"/><geometry><box size="0.0024 0.0812 0.002"/></geometry></collision>
+    <collision><origin xyz="0.027 0 0.063" rpy="0 0 0"/><geometry><box size="0.0024 0.0812 0.002"/></geometry></collision>
+    <collision><origin xyz="0.036 0 0.063" rpy="0 0 0"/><geometry><box size="0.0024 0.0812 0.002"/></geometry></collision>
+    <collision><origin xyz="0.045 0 0.063" rpy="0 0 0"/><geometry><box size="0.0024 0.0812 0.002"/></geometry></collision>
+    <collision><origin xyz="0.0562 0 0.063" rpy="0 0 0"/><geometry><box size="0.0068 0.0812 0.002"/></geometry></collision>
+  </link>
+  <link name="pipette_tip_rack_lid">
+    <inertial><origin xyz="-2.20416e-08 -0.0439587 0.0108714" rpy="0 0 0"/><mass value="0.0174456"/><inertia ixx="1.53683e-05" ixy="-1.30214e-12" ixz="0" iyy="2.58879e-05" iyz="-6.26097e-09" izz="4.04257e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/pipette_tip_rack_lid.glb"/></geometry></visual>
+    <collision><origin xyz="0 -0.044 0.0141" rpy="0 0 0"/><geometry><box size="0.122 0.084 0.0012"/></geometry></collision>
+    <collision><origin xyz="0 -0.0872 -0.001" rpy="0 0 0"/><geometry><box size="0.024 0.0016 0.0106"/></geometry></collision>
+    <collision><origin xyz="0 -0.0854 0.00735" rpy="0 0 0"/><geometry><box size="0.122 0.0012 0.0147"/></geometry></collision>
+    <collision><origin xyz="-0.0604 -0.044 0.00735" rpy="0 0 0"/><geometry><box size="0.0012 0.084 0.0147"/></geometry></collision>
+    <collision><origin xyz="0 -0.0026 0.00735" rpy="0 0 0"/><geometry><box size="0.122 0.0012 0.0147"/></geometry></collision>
+    <collision><origin xyz="0.0604 -0.044 0.00735" rpy="0 0 0"/><geometry><box size="0.0012 0.084 0.0147"/></geometry></collision>
+  </link>
+  <joint name="pipette_tip_rack_lid_joint" type="revolute">
+    <parent link="pipette_tip_rack_body"/><child link="pipette_tip_rack_lid"/>
+    <origin xyz="0 0.044 0.0643" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.92" effort="20" velocity="1"/>
+  </joint>
+  <link name="pipette_tip_rack_box_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="pipette_tip_rack_box_grip_fixed" type="fixed"><parent link="pipette_tip_rack_body"/><child link="pipette_tip_rack_box_grip"/><origin xyz="0 0 0.032" rpy="0 0 0"/></joint>
+  <link name="pipette_tip_rack_tips_volume"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="pipette_tip_rack_tips_volume_fixed" type="fixed"><parent link="pipette_tip_rack_body"/><child link="pipette_tip_rack_tips_volume"/><origin xyz="0 0 0.033" rpy="0 0 0"/></joint>
+  <link name="pipette_tip_rack_tip_a1"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="pipette_tip_rack_tip_a1_fixed" type="fixed"><parent link="pipette_tip_rack_body"/><child link="pipette_tip_rack_tip_a1"/><origin xyz="-0.0495 0.0315 0.0042" rpy="0 0 0"/></joint>
+  <link name="pipette_tip_rack_lid_tab"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="pipette_tip_rack_lid_tab_fixed" type="fixed"><parent link="pipette_tip_rack_lid"/><child link="pipette_tip_rack_lid_tab"/><origin xyz="0 -0.088 -0.0043" rpy="0 0 0"/></joint>
+  <link name="pipette_tip_rack_lid_top"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="pipette_tip_rack_lid_top_fixed" type="fixed"><parent link="pipette_tip_rack_lid"/><child link="pipette_tip_rack_lid_top"/><origin xyz="0 -0.044 0.0147" rpy="0 0 0"/></joint>
+</robot>

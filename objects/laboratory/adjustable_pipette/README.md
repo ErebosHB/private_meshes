@@ -12,9 +12,9 @@ Licensed under BSD-3-Clause (see LICENSE.txt and NOTICE.md); keep both with ever
 
 Coordinates are metres, Z up, front (volume display and ejector pad) toward negative Y. The pipette is upright and the origin is the outlet of the fitted tip, so a target point for the tip is a target pose for the root link. It does not stand on its own.
 Use a unique URDF parser prefix for each instance.
-Size: 300 mm long with the tip, 237 mm without; the tip is 71 mm long.
+Size: 300 mm long with the tip, 237 mm without; the tip is 71 mm long, holds 1000 µl below the cone and has rings at 100, 250, 500 and 750 µl.
 Collision uses boxes and cylinders for the handle, cone and button, and rings of boxes for the tip, ejector sleeve and volume ring.
-Masses/inertias are approximate model parameters (89 g in total, tip 0.7 g), not manufacturer specifications.
+Masses/inertias are approximate model parameters (89 g in total, tip 0.6 g), not manufacturer specifications.
 
 ## Moving parts
 
