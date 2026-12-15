@@ -5,6 +5,9 @@
 - **Copyright:** Copyright (c) 2026, Vanessa Hassouna
 - **Licence:** BSD 3-Clause License, see [LICENSE.txt](LICENSE.txt) (SPDX: `BSD-3-Clause`)
 
+The devices #174–#185 (`bottle_top_dispenser` to `gantry_autosampler`) are not part of these assets:
+they are by Yannick Schröder, Copyright (c) 2026, under the same licence, and carry their own notices.
+
 The room, workbench, drawer, glassware and instrument models were developed
 procedurally for this laboratory project, with AI-assisted implementation.
 The authoring scripts construct their geometry and materials; the device

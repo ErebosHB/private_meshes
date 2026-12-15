@@ -2,17 +2,31 @@
 
 - **Author and design direction:** Vanessa Hassouna (33067562+sunava@users.noreply.github.com)
 - **Developed for:** AICOR Solutions
-- **Copyright:** Copyright (c) 2026, Vanessa Hassouna
+- **Copyright:** Copyright (c) 2026, Vanessa Hassouna; Copyright (c) 2026, Yannick Schröder for the
+  laboratory devices #174–#185
 - **Licence:** BSD 3-Clause License, see [LICENSE.txt](LICENSE.txt) (SPDX: `BSD-3-Clause`), for the content
-  listed under "Covered"
+  listed under "Covered" and "Contribution by Yannick Schröder: laboratory devices #174–#185"
 
 ## Covered
 
 - `environments/aicor_medical_lab/` and `objects/laboratory/` (including the centrifuge manuals): the AICOR laboratory
-  assets and the manuals of the simulated centrifuge.
+  assets and the manuals of the simulated centrifuge, except the devices #174–#185 named below.
 - `objects/articulated/`: objects #151 and later, and the entries and rows that describe
   them in `collection.json` and the catalogue READMEs.
 - The repository's top-level `README.md`, `NOTICE.md` and `rights.json`.
+
+## Contribution by Yannick Schröder: laboratory devices #174–#185
+
+Copyright (c) 2026, Yannick Schröder, licensed under the BSD 3-Clause License, see
+[LICENSE.txt](LICENSE.txt) (SPDX: `BSD-3-Clause`):
+
+- in `objects/laboratory/`: `bottle_top_dispenser/`, `laboratory_bottle/`, `adjustable_pipette/`,
+  `pipette_tip_rack/`, `refill_tip_rack/`, `twist_button_pipette/`, `sample_cup/`,
+  `disposable_syringe/`, `syringe_filter/`, `autosampler_syringe/`, `bench_meter/` and
+  `gantry_autosampler/`. Each folder carries its own `LICENSE.txt` and names him in its
+  `NOTICE.md` and `README.md`;
+- their entries in `objects/laboratory/collection.json` and the lines that describe them in the READMEs;
+- the scripts that build them: `scripts/laboratory_model.py` and the `scripts/build_<folder>.py` of each.
 
 ## Licence pending: contribution by Yannick Schroeder
 
