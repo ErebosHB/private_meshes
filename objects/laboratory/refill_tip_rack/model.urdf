@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<robot name="refill_tip_rack">
+  <link name="refill_tip_rack_base">
+    <inertial><origin xyz="-0.000162252 -0.000386119 0.0328127" rpy="0 0 0"/><mass value="0.0805922"/><inertia ixx="0.00015253" ixy="-5.55121e-07" ixz="9.39486e-08" iyy="0.000224211" iyz="2.2368e-07" izz="0.000255908"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/refill_tip_rack_base.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.001" rpy="0 0 0"/><geometry><box size="0.12776 0.08548 0.002"/></geometry></collision>
+    <collision><origin xyz="0 -0.04174 0.04335" rpy="0 0 0"/><geometry><box size="0.12776 0.002 0.0867"/></geometry></collision>
+    <collision><origin xyz="-0.06288 0 0.0345" rpy="0 0 0"/><geometry><box size="0.002 0.08548 0.069"/></geometry></collision>
+    <collision><origin xyz="-0.06288 -0.03137 0.07785" rpy="0 0 0"/><geometry><box size="0.002 0.02274 0.0177"/></geometry></collision>
+    <collision><origin xyz="-0.06288 0.03137 0.07785" rpy="0 0 0"/><geometry><box size="0.002 0.02274 0.0177"/></geometry></collision>
+    <collision><origin xyz="0 0.04174 0.04335" rpy="0 0 0"/><geometry><box size="0.12776 0.002 0.0867"/></geometry></collision>
+    <collision><origin xyz="0.06288 0 0.0345" rpy="0 0 0"/><geometry><box size="0.002 0.08548 0.069"/></geometry></collision>
+    <collision><origin xyz="0.06288 -0.03137 0.07785" rpy="0 0 0"/><geometry><box size="0.002 0.02274 0.0177"/></geometry></collision>
+    <collision><origin xyz="0.06288 0.03137 0.07785" rpy="0 0 0"/><geometry><box size="0.002 0.02274 0.0177"/></geometry></collision>
+  </link>
+  <link name="refill_tip_rack_insert">
+    <inertial><origin xyz="-1.13859e-07 8.92697e-08 0.056468" rpy="0 0 0"/><mass value="0.0380346"/><inertia ixx="7.03051e-05" ixy="4.97693e-11" ixz="8.50315e-11" iyy="0.000100754" iyz="4.80879e-11" izz="0.000106004"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/refill_tip_rack_insert.glb"/></geometry></visual>
+    <collision><origin xyz="0 -0.0363 0.0922" rpy="0 0 0"/><geometry><box size="0.111 0.003 0.001"/></geometry></collision>
+    <collision><origin xyz="0 -0.027 0.0922" rpy="0 0 0"/><geometry><box size="0.111 0.0024 0.001"/></geometry></collision>
+    <collision><origin xyz="0 -0.018 0.0922" rpy="0 0 0"/><geometry><box size="0.111 0.0024 0.001"/></geometry></collision>
+    <collision><origin xyz="0 -0.009 0.0922" rpy="0 0 0"/><geometry><box size="0.111 0.0024 0.001"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0922" rpy="0 0 0"/><geometry><box size="0.111 0.0024 0.001"/></geometry></collision>
+    <collision><origin xyz="0 0.009 0.0922" rpy="0 0 0"/><geometry><box size="0.111 0.0024 0.001"/></geometry></collision>
+    <collision><origin xyz="0 0.018 0.0922" rpy="0 0 0"/><geometry><box size="0.111 0.0024 0.001"/></geometry></collision>
+    <collision><origin xyz="0 0.027 0.0922" rpy="0 0 0"/><geometry><box size="0.111 0.0024 0.001"/></geometry></collision>
+    <collision><origin xyz="0 0.0363 0.0922" rpy="0 0 0"/><geometry><box size="0.111 0.003 0.001"/></geometry></collision>
+    <collision><origin xyz="-0.05415 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0027 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="-0.045 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0024 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="-0.036 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0024 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="-0.027 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0024 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="-0.018 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0024 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="-0.009 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0024 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0024 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="0.009 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0024 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="0.018 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0024 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="0.027 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0024 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="0.036 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0024 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="0.045 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0024 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="0.05415 0 0.0922" rpy="0 0 0"/><geometry><box size="0.0027 0.0756 0.001"/></geometry></collision>
+    <collision><origin xyz="-0.05595 0 0.0419" rpy="0 -0.0178979 0"/><geometry><box size="0.0006 0.076 0.0838"/></geometry></collision>
+    <collision><origin xyz="0 -0.0386 0.0419" rpy="0.0214764 0 0"/><geometry><box size="0.111 0.0006 0.0838"/></geometry></collision>
+    <collision><origin xyz="-0.0557 0 0.08825" rpy="0 0 0"/><geometry><box size="0.0006 0.0762 0.0089"/></geometry></collision>
+    <collision><origin xyz="0 -0.0379 0.08825" rpy="0 0 0"/><geometry><box size="0.1116 0.0006 0.0089"/></geometry></collision>
+    <collision><origin xyz="-0.0595 0 0.0842" rpy="0 0 0"/><geometry><box size="0.007 0.084 0.0008"/></geometry></collision>
+    <collision><origin xyz="0 -0.0401 0.0842" rpy="0 0 0"/><geometry><box size="0.126 0.0038 0.0008"/></geometry></collision>
+    <collision><origin xyz="0.05595 0 0.0419" rpy="0 0.0178979 0"/><geometry><box size="0.0006 0.076 0.0838"/></geometry></collision>
+    <collision><origin xyz="0 0.0386 0.0419" rpy="-0.0214764 0 0"/><geometry><box size="0.111 0.0006 0.0838"/></geometry></collision>
+    <collision><origin xyz="0.0557 0 0.08825" rpy="0 0 0"/><geometry><box size="0.0006 0.0762 0.0089"/></geometry></collision>
+    <collision><origin xyz="0 0.0379 0.08825" rpy="0 0 0"/><geometry><box size="0.1116 0.0006 0.0089"/></geometry></collision>
+    <collision><origin xyz="0.0595 0 0.0842" rpy="0 0 0"/><geometry><box size="0.007 0.084 0.0008"/></geometry></collision>
+    <collision><origin xyz="0 0.0401 0.0842" rpy="0 0 0"/><geometry><box size="0.126 0.0038 0.0008"/></geometry></collision>
+  </link>
+  <joint name="refill_tip_rack_insert_joint" type="prismatic">
+    <parent link="refill_tip_rack_base"/><child link="refill_tip_rack_insert"/>
+    <origin xyz="0 0 0.003" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.1" effort="20" velocity="1"/>
+  </joint>
+  <link name="refill_tip_rack_base_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="refill_tip_rack_base_grip_fixed" type="fixed"><parent link="refill_tip_rack_base"/><child link="refill_tip_rack_base_grip"/><origin xyz="0 0 0.04" rpy="0 0 0"/></joint>
+  <link name="refill_tip_rack_insert_seat"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="refill_tip_rack_insert_seat_fixed" type="fixed"><parent link="refill_tip_rack_base"/><child link="refill_tip_rack_insert_seat"/><origin xyz="0 0 0.003" rpy="0 0 0"/></joint>
+  <link name="refill_tip_rack_insert_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="refill_tip_rack_insert_grip_fixed" type="fixed"><parent link="refill_tip_rack_insert"/><child link="refill_tip_rack_insert_grip"/><origin xyz="0 0 0.0838" rpy="0 0 0"/></joint>
+  <link name="refill_tip_rack_tips_volume"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="refill_tip_rack_tips_volume_fixed" type="fixed"><parent link="refill_tip_rack_insert"/><child link="refill_tip_rack_tips_volume"/><origin xyz="0 0 0.045" rpy="0 0 0"/></joint>
+  <link name="refill_tip_rack_tip_a1"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="refill_tip_rack_tip_a1_fixed" type="fixed"><parent link="refill_tip_rack_insert"/><child link="refill_tip_rack_tip_a1"/><origin xyz="-0.0495 0.0315 0.0027" rpy="0 0 0"/></joint>
+</robot>

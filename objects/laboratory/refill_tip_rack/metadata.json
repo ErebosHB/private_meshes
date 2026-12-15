@@ -1,0 +1,16 @@
+{
+  "device": "refill_tip_rack",
+  "rootLink": "refill_tip_rack_base",
+  "units": "metres",
+  "upAxis": "Z",
+  "joints": [
+    "refill_tip_rack_insert_joint"
+  ],
+  "assetRights": {
+    "author": "Yannick Schröder",
+    "copyright": "Copyright (c) 2026, Yannick Schröder",
+    "license": "BSD-3-Clause",
+    "licenseFile": "LICENSE.txt",
+    "noticeFile": "NOTICE.md"
+  }
+}

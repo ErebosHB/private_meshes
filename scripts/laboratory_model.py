@@ -31,6 +31,7 @@ class Pieces:
     collisions: list     # [(kind, centre, rpy, dimensions)]
     poses: list          # [x, y, z, qx, qy, qz, qw] in the root link frame
     names: list          # one name per pose
+    carrier: str | None = None     # link that takes the pieces along when it moves
 
 
 @dataclass
@@ -57,8 +58,9 @@ PALETTE = {
     "glass": dict(color=(0.96, 0.98, 0.98), rough=0.02, glass=True),
     "clear_pp": dict(color=(0.93, 0.95, 0.95), rough=0.30, glass=True, alpha=0.5),
     "milky_pp": dict(color=(0.86, 0.87, 0.86), rough=0.35, glass=True, alpha=0.7, transmission=0.45),
+    "clear_pet": dict(color=(0.88, 0.91, 0.90), rough=0.28, glass=True, alpha=0.5, transmission=0.8),
 }
-DENSITY = {"board": 905, "accent": 905, "dark": 905, "grey": 905, "ptfe": 2200, "glass": 2230, "clear_pp": 905, "milky_pp": 905}
+DENSITY = {"board": 905, "accent": 905, "dark": 905, "grey": 905, "ptfe": 2200, "glass": 2230, "clear_pp": 905, "milky_pp": 905, "clear_pet": 1350}
 
 
 def material(name):
@@ -326,37 +328,37 @@ def profile_radius(profile, z):
     return profile[-1][0]
 
 
-def tip_volume(z):
-    """Inner volume of the tip up to height z, in ul."""
+def tip_volume(z, inner=TIP_INNER):
+    """Inner volume of a tip up to height z, in ul."""
     total = 0.0
-    for (r0, z0), (_, z1) in zip(TIP_INNER, TIP_INNER[1:]):
+    for (r0, z0), (_, z1) in zip(inner, inner[1:]):
         if z <= z0:
             break
         top = min(z, z1)
-        r = profile_radius(TIP_INNER, top)
+        r = profile_radius(inner, top)
         total += math.pi / 3 * (top - z0) * (r0 * r0 + r0 * r + r * r)
     return total * 1e9
 
 
-def tip_level(ul):
+def tip_level(ul, inner=TIP_INNER):
     """Height of the liquid surface for a filled volume."""
-    lo, hi = 0.0, TIP_L
+    lo, hi = 0.0, inner[-1][1]
     for _ in range(40):
         mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if tip_volume(mid) < ul else (lo, mid)
+        lo, hi = (mid, hi) if tip_volume(mid, inner) < ul else (lo, mid)
     return lo
 
 
-def pipette_tip(seg=48, ribs=12):
-    """Disposable 1000 ul tip, outlet at the origin, opening up. Its 8.6 mm collar fits a 9 mm grid, the cone
-    of the pipette reaches down to 64 mm, and rings mark the filling heights of TIP_MARKS."""
-    tip = [("milky_pp", lathe(TIP_OUTER + TIP_INNER[::-1], seg=seg), True)]
-    for ul in TIP_MARKS:
-        z, h, t = tip_level(ul), 0.0002, 0.00006
-        a, b = profile_radius(TIP_OUTER, z - h), profile_radius(TIP_OUTER, z + h)
+def pipette_tip(seg=48, ribs=12, outer=TIP_OUTER, inner=TIP_INNER, marks=TIP_MARKS):
+    """Disposable tip, outlet at the origin, opening up. Its 8.6 mm collar fits a 9 mm grid, and rings mark the
+    filling heights of marks. The default is the 1000 ul tip of #176 and #177; the pipette cone reaches down to 64 mm in it."""
+    tip = [("milky_pp", lathe(outer + inner[::-1], seg=seg), True)]
+    for ul in marks:
+        z, h, t = tip_level(ul, inner), 0.0002, 0.00006
+        a, b = profile_radius(outer, z - h), profile_radius(outer, z + h)
         tip.append(("grey", lathe([(a - t, z - h), (a + t, z - h), (b + t, z + h), (b - t, z + h)], seg=seg), False))
     for i in range(ribs):
-        tip.append(("milky_pp", box((0.0041, 0, 0.0660), (0.0004, 0.0007, 0.0080), 0.0001, Matrix.Rotation(2 * math.pi * i / ribs, 4, "Z")), True))
+        tip.append(("milky_pp", box((0.0041, 0, outer[-1][1] - 0.0050), (0.0004, 0.0007, 0.0080), 0.0001, Matrix.Rotation(2 * math.pi * i / ribs, 4, "Z")), True))
     return tip
 
 
@@ -387,6 +389,19 @@ def cone_ring(r0, z0, r1, z1, t, n=12):
 
 def cyl(c, r, length, rpy=(0, 0, 0)):
     return ("cylinder", c, rpy, (r, length))
+
+
+def grid_bars(rows, columns, pitch, half, limit_x, limit_y, z0, z1):
+    """Tray with a centred grid of square openings (half width half) as bars between them, out to the limits."""
+    out = []
+    for n, limit, axis in ((rows, limit_y, 1), (columns, limit_x, 0)):
+        first = -(n - 1) / 2 * pitch
+        edges = [(-limit, first - half)] + [(first + k * pitch + half, first + (k + 1) * pitch - half) for k in range(n - 1)] + [(-first + half, limit)]
+        for a, b in edges:
+            c, size = [0, 0, (z0 + z1) / 2], [2 * limit_x, 2 * limit_y, z1 - z0]
+            c[axis], size[axis] = (a + b) / 2, b - a
+            out.append(("box", tuple(c), (0, 0, 0), tuple(size)))
+    return out
 
 # ------------------------------------------------------------------------------------------ mass
 def pipette_tip_collisions():
@@ -535,6 +550,7 @@ def build_scene(model):
         e.parent, e.location, e.rotation_euler = objs[parent], xyz, rpy
         e["purpose"] = purpose
         scene.collection.objects.link(e)
+    bpy.context.view_layer.update()
     if model.pieces:
         me = link_mesh(f"{model.slug}_piece", model.pieces.parts)
         col = bpy.data.collections.new(f"{model.slug}_contents")
@@ -544,6 +560,9 @@ def build_scene(model):
             ob.rotation_mode = "QUATERNION"
             ob.location, ob.rotation_quaternion = q[:3], (q[6], *q[3:6])
             col.objects.link(ob)
+            if model.pieces.carrier:
+                ob.parent = objs[model.pieces.carrier]
+                ob.matrix_parent_inverse = ob.parent.matrix_world.inverted()
     scene.frame_start, scene.frame_end = 1, 120
     for frame, pose in ((1, {}), (60, inspection(model)), (120, {})):
         set_pose(model, objs, pose)
@@ -575,27 +594,28 @@ def export_glbs(objs, folder):
 
 
 # ------------------------------------------------------------------------------------------ checks
+def bvh(ob):
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bm.transform(ob.matrix_world)
+    tree = BVHTree.FromBMesh(bm)
+    bm.free()
+    return tree
+
+
+def loose_objects(model):
+    return list(bpy.data.collections[f"{model.slug}_contents"].objects) if model.pieces else []
+
+
 def check_clearance(model, objs):
     """No two links may intersect anywhere along the joint ranges, except at designed contacts."""
-    problems = set()
-    loose = []
-    if model.pieces:
-        for ob in bpy.data.collections[f"{model.slug}_contents"].objects:
-            bm = bmesh.new()
-            bm.from_mesh(ob.data)
-            bm.transform(ob.matrix_world)
-            loose.append((ob.name, BVHTree.FromBMesh(bm)))
-            bm.free()
-        problems |= {(a[0], b[0], "{}") for i, a in enumerate(loose) for b in loose[i + 1:] if a[1].overlap(b[1])}
+    loose = [(ob.name, bvh(ob)) for ob in loose_objects(model)]
+    problems = {(a[0], b[0], "{}") for i, a in enumerate(loose) for b in loose[i + 1:] if a[1].overlap(b[1])}
     for pose in model.sweeps:
         set_pose(model, objs, pose)
-        trees = {}
-        for link, ob in objs.items():
-            bm = bmesh.new()
-            bm.from_mesh(ob.data)
-            bm.transform(ob.matrix_world)
-            trees[link] = BVHTree.FromBMesh(bm)
-            bm.free()
+        if loose and model.pieces.carrier:
+            loose = [(ob.name, bvh(ob)) for ob in loose_objects(model)]
+        trees = {link: bvh(ob) for link, ob in objs.items()}
         problems |= {(n, link, "piece") for link, tree in trees.items() for n, t in loose if t.overlap(tree)}
         names = list(trees)
         for i, a in enumerate(names):
@@ -606,8 +626,8 @@ def check_clearance(model, objs):
     return len(model.sweeps), sorted(problems)
 
 
-def world_points(objs):
-    return [ob.matrix_world @ v.co for ob in objs.values() for v in ob.data.vertices]
+def world_points(obs):
+    return [ob.matrix_world @ v.co for ob in obs for v in ob.data.vertices]
 
 
 # ------------------------------------------------------------------------------------------ render
@@ -688,7 +708,7 @@ def run(model):
     objs, masses = build_scene(model)
     poses, problems = check_clearance(model, objs)
     print(f"CLEARANCE {poses} poses, {len(problems)} intersections", *problems, sep="\n  ")
-    rest = world_points(objs)
+    rest = world_points(objs.values())
     size = [round(max(p[i] for p in rest) - min(p[i] for p in rest), 4) for i in range(3)]
     bpy.context.scene.frame_set(1)
     bpy.ops.wm.save_as_mainfile(filepath=str(folder / "model.blend"), compress=True)
@@ -707,7 +727,8 @@ def run(model):
     for ob in objs.values():
         ob.animation_data_clear()
     set_pose(model, objs, inspection(model))
-    studio(rest + world_points(objs))
+    moved = loose_objects(model) if model.pieces and model.pieces.carrier else []
+    studio(rest + world_points([*objs.values(), *moved]))
     (folder / "renders").mkdir(exist_ok=True)
     for name, pose in (("rest", {}), ("open", inspection(model))):
         set_pose(model, objs, pose)

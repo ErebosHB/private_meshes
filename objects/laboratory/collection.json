@@ -6,7 +6,7 @@
       "title": "Laboratory",
       "blurb": "Portable laboratory instruments and sample-handling equipment, with articulated and rigid models.",
       "added": "2026-10-22",
-      "count": 9
+      "count": 10
     }
   ],
   "objects": [
@@ -589,6 +589,77 @@
         "piece_model": "piece.urdf",
         "poses": "contents.json",
         "mass_total_kg": 0.05376
+      }
+    },
+    {
+      "id": "178",
+      "slug": "refill_tip_rack",
+      "name": "Refill Tip Rack with Reusable Base, 96 Tips",
+      "desc": "Thin-walled refill insert with 96 loose 1250 µl pipette tips; the insert lifts out of a reusable base and can be swapped.",
+      "size": [
+        0.128,
+        0.0861,
+        0.0957
+      ],
+      "size_basis": "Visual bounds at zero joint positions, without the loose tips; metres, X/Y/Z.",
+      "joints": [
+        {
+          "name": "refill_tip_rack_insert_joint",
+          "type": "prismatic",
+          "lower": 0.0,
+          "upper": 0.1,
+          "inspect": 0.055
+        }
+      ],
+      "frames": [
+        {
+          "name": "refill_tip_rack_base_grip",
+          "link": "refill_tip_rack_base",
+          "purpose": "grasp"
+        },
+        {
+          "name": "refill_tip_rack_insert_seat",
+          "link": "refill_tip_rack_base",
+          "purpose": "insert_seat"
+        },
+        {
+          "name": "refill_tip_rack_insert_grip",
+          "link": "refill_tip_rack_insert",
+          "purpose": "grasp"
+        },
+        {
+          "name": "refill_tip_rack_tips_volume",
+          "link": "refill_tip_rack_insert",
+          "purpose": "container_volume"
+        },
+        {
+          "name": "refill_tip_rack_tip_a1",
+          "link": "refill_tip_rack_insert",
+          "purpose": "tip_pickup"
+        }
+      ],
+      "category": "laboratory",
+      "mobility": "articulated",
+      "added": "2026-12-15",
+      "fingerprint": {
+        "type": "refill pipette tip rack",
+        "joints": {
+          "prismatic": 1
+        },
+        "size_m": [
+          0.128,
+          0.0861,
+          0.0957
+        ]
+      },
+      "variant_of": null,
+      "folder": "refill_tip_rack",
+      "contents": {
+        "piece": "pipette tip",
+        "count": 96,
+        "piece_model": "piece.urdf",
+        "poses": "contents.json",
+        "mass_total_kg": 0.0608
       }
     }
   ]

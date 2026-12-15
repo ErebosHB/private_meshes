@@ -14,7 +14,7 @@ import bmesh
 from mathutils import Matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from laboratory_model import (TIP_HOLE_R, TIP_L, TIP_SHOULDER, Model, Pieces, box, cut, front_text, lathe, pipette_tip,  # noqa: E402
+from laboratory_model import (TIP_HOLE_R, TIP_L, TIP_SHOULDER, Model, Pieces, box, cut, front_text, grid_bars, lathe, pipette_tip,  # noqa: E402
                               pipette_tip_collisions, rounded_box, run, top_text)
 
 PITCH, ROWS, COLUMNS = 0.0090, "ABCDEFGH", 12
@@ -90,13 +90,7 @@ def collisions():
     for s in (-1, 1):
         body.append(("box", (0, s * (HY - 0.0007), DECK_Z / 2), (0, 0, 0), (2 * HX, 0.0014, DECK_Z)))
         body.append(("box", (s * (HX - 0.0007), 0, DECK_Z / 2), (0, 0, 0), (0.0014, 2 * HY, DECK_Z)))
-    for n, limit, axis in ((len(ROWS), HY - 0.0014, 1), (COLUMNS, HX - 0.0014, 0)):
-        first = -(n - 1) / 2 * PITCH
-        edges = [(-limit, first - half)] + [(first + k * PITCH + half, first + (k + 1) * PITCH - half) for k in range(n - 1)] + [(-first + half, limit)]
-        for a, b in edges:
-            c, size = [0, 0, DECK_Z - 0.0010], [2 * (HX - 0.0014), 2 * (HY - 0.0014), 0.0020]
-            c[axis], size[axis] = (a + b) / 2, b - a
-            body.append(("box", tuple(c), (0, 0, 0), tuple(size)))
+    body += grid_bars(len(ROWS), COLUMNS, PITCH, half, HX - 0.0014, HY - 0.0014, DECK_Z - 0.0020, DECK_Z)
     lid = [("box", (0, 0, TOP_Z - 0.0006), (0, 0, 0), (2 * HX, 2 * HY, 0.0012)), ("box", (0, -HY - 0.0012, 0.0633), (0, 0, 0), (0.0240, 0.0016, 0.0106))]
     z, h = (HINGE[2] + TOP_Z) / 2, TOP_Z - HINGE[2]
     for s in (-1, 1):
