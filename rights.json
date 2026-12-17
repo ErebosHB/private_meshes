@@ -17,9 +17,10 @@
       "author": "Yannick Schröder",
       "copyright": "Copyright (c) 2026, Yannick Schröder",
       "license": "BSD-3-Clause",
-      "licensedOn": "2026-12-15",
+      "licensedOn": "2026-12-01",
       "covers": [
-        "objects/laboratory #174-#185 (each folder has its own LICENSE.txt), their entries in objects/laboratory/collection.json and README lines, and scripts/laboratory_model.py with the scripts/build_<folder>.py of each"
+        "objects/produce/: the produce models (each model folder has its own LICENSE.txt)",
+        "objects/laboratory #174-#185 (each folder has its own LICENSE.txt), their entries in objects/laboratory/collection.json and README lines, and scripts/laboratory_model.py with the scripts/build_<folder>.py of each (added 2026-12-15)"
       ]
     }
   ]

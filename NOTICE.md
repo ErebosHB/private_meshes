@@ -3,9 +3,9 @@
 - **Author and design direction:** Vanessa Hassouna (33067562+sunava@users.noreply.github.com)
 - **Developed for:** AICOR Solutions
 - **Copyright:** Copyright (c) 2026, Vanessa Hassouna; Copyright (c) 2026, Yannick Schröder for the
-  laboratory devices #174–#185
+  laboratory devices #174–#185 and the produce models
 - **Licence:** BSD 3-Clause License, see [LICENSE.txt](LICENSE.txt) (SPDX: `BSD-3-Clause`), for the content
-  listed under "Covered" and "Contribution by Yannick Schröder: laboratory devices #174–#185"
+  listed under "Covered" and "Contribution by Yannick Schröder"
 
 ## Covered
 
@@ -15,7 +15,7 @@
   them in `collection.json` and the catalogue READMEs.
 - The repository's top-level `README.md`, `NOTICE.md` and `rights.json`.
 
-## Contribution by Yannick Schröder: laboratory devices #174–#185
+## Contribution by Yannick Schröder: laboratory devices #174–#185 and the produce models
 
 Copyright (c) 2026, Yannick Schröder, licensed under the BSD 3-Clause License, see
 [LICENSE.txt](LICENSE.txt) (SPDX: `BSD-3-Clause`):
@@ -26,7 +26,9 @@ Copyright (c) 2026, Yannick Schröder, licensed under the BSD 3-Clause License, 
   `gantry_autosampler/`. Each folder carries its own `LICENSE.txt` and names him in its
   `NOTICE.md` and `README.md`;
 - their entries in `objects/laboratory/collection.json` and the lines that describe them in the READMEs;
-- the scripts that build them: `scripts/laboratory_model.py` and the `scripts/build_<folder>.py` of each.
+- the scripts that build them: `scripts/laboratory_model.py` and the `scripts/build_<folder>.py` of each;
+- the produce models in `objects/produce/`. Each model folder carries its own `LICENSE.txt` and
+  names him in its `NOTICE.md` and `README.md`.
 
 ## Licence pending: contribution by Yannick Schroeder
 

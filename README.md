@@ -3,7 +3,7 @@
 Reusable 3D objects and assembled environments, developed for AICOR Solutions.
 
 **Author and design direction:** Vanessa Hassouna (33067562+sunava@users.noreply.github.com).
-Laboratory devices #174–#185: Yannick Schröder.
+Laboratory devices #174–#185 and the produce models: Yannick Schröder.
 Licensed under the [BSD 3-Clause License](LICENSE.txt) within the scope described
 in [NOTICE.md](NOTICE.md). Objects #001–#150 retain their pending licence status.
 
@@ -33,6 +33,8 @@ objects/                         independently loadable models
     syringe_filter/
     tube_rack/
     twist_button_pipette/
+  produce/                       fruits and vegetables split into their parts
+    avocado/                     skin, flesh and pit as painted glTF parts
 environments/                    assembled scenes and their configuration
   aicor_medical_lab/             room, equipment, placements and sample vessels
 ```
