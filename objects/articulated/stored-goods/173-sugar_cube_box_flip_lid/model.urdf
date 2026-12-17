@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<robot name="sugar_cube_box_flip_lid">
+  <link name="sugar_cube_box_flip_lid_body">
+    <inertial><origin xyz="0 -0.000892473 0.0461934" rpy="0 0 0"/><mass value="0.0211892"/><inertia ixx="4.30251e-05" ixy="0" ixz="0" iyy="6.13715e-05" iyz="-1.64399e-07" izz="5.27085e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/sugar_cube_box_flip_lid_body.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0015" rpy="0 0 0"/><geometry><box size="0.11 0.07 0.003"/></geometry></collision>
+    <collision><origin xyz="0 -0.0335 0.0557" rpy="0 0 0"/><geometry><box size="0.11 0.003 0.1114"/></geometry></collision>
+    <collision><origin xyz="0 0.0335 0.0557" rpy="0 0 0"/><geometry><box size="0.11 0.003 0.1114"/></geometry></collision>
+    <collision><origin xyz="-0.0535 0 0.0557" rpy="0 0 0"/><geometry><box size="0.003 0.0688 0.1114"/></geometry></collision>
+    <collision><origin xyz="0.0535 0 0.0557" rpy="0 0 0"/><geometry><box size="0.003 0.0688 0.1114"/></geometry></collision>
+  </link>
+  <link name="sugar_cube_box_flip_lid_lid">
+    <inertial><origin xyz="0 -0.042283 -0.00209495" rpy="0 0 0"/><mass value="0.00407467"/><inertia ixx="2.2253e-06" ixy="0" ixz="0" iyy="4.20052e-06" iyz="-2.04912e-07" izz="6.27922e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/sugar_cube_box_flip_lid_lid.glb"/></geometry></visual>
+    <collision><origin xyz="0 -0.035 -0.0015" rpy="0 0 0"/><geometry><box size="0.11 0.07 0.003"/></geometry></collision>
+    <collision><origin xyz="0 -0.0691 -0.009" rpy="0 0 0"/><geometry><box size="0.1112 0.003 0.018"/></geometry></collision>
+  </link>
+  <joint name="sugar_cube_box_flip_lid_lid_joint" type="revolute">
+    <parent link="sugar_cube_box_flip_lid_body"/><child link="sugar_cube_box_flip_lid_lid"/>
+    <origin xyz="0 0.035 0.112" rpy="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="0" upper="2.6" effort="5.0" velocity="1.0"/>
+  </joint>
+  <link name="sugar_cube_box_flip_lid_contents_volume"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="sugar_cube_box_flip_lid_contents_volume_fixed" type="fixed">
+    <parent link="sugar_cube_box_flip_lid_body"/><child link="sugar_cube_box_flip_lid_contents_volume"/>
+    <origin xyz="0 0 0.056" rpy="0 0 0"/>
+  </joint>
+  <link name="sugar_cube_box_flip_lid_body_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="sugar_cube_box_flip_lid_body_grip_fixed" type="fixed">
+    <parent link="sugar_cube_box_flip_lid_body"/><child link="sugar_cube_box_flip_lid_body_grip"/>
+    <origin xyz="0 0 0.0616" rpy="0 0 0"/>
+  </joint>
+  <link name="sugar_cube_box_flip_lid_lid_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="sugar_cube_box_flip_lid_lid_grip_fixed" type="fixed">
+    <parent link="sugar_cube_box_flip_lid_lid"/><child link="sugar_cube_box_flip_lid_lid_grip"/>
+    <origin xyz="0 -0.066 -0.002" rpy="0 0 0"/>
+  </joint>
+  <link name="sugar_cube_box_flip_lid_pour_edge"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="sugar_cube_box_flip_lid_pour_edge_fixed" type="fixed">
+    <parent link="sugar_cube_box_flip_lid_body"/><child link="sugar_cube_box_flip_lid_pour_edge"/>
+    <origin xyz="0 -0.035 0.112" rpy="0 0 0"/>
+  </joint>
+</robot>
