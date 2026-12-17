@@ -2,9 +2,10 @@
 
 - **Author and design direction:** Vanessa Hassouna (33067562+sunava@users.noreply.github.com)
 - **Developed for:** AICOR Solutions
-- **Copyright:** Copyright (c) 2026, Vanessa Hassouna
+- **Copyright:** Copyright (c) 2026, Vanessa Hassouna; Copyright (c) 2026, Yannick Schröder for the
+  produce models
 - **Licence:** BSD 3-Clause License, see [LICENSE.txt](LICENSE.txt) (SPDX: `BSD-3-Clause`), for the content
-  listed under "Covered"
+  listed under "Covered" and "Contribution by Yannick Schröder: the produce models"
 
 ## Covered
 
@@ -13,6 +14,12 @@
 - `objects/articulated/`: objects #151 and later, and the entries and rows that describe
   them in `collection.json` and the catalogue READMEs.
 - The repository's top-level `README.md`, `NOTICE.md` and `rights.json`.
+
+## Contribution by Yannick Schröder: the produce models
+
+`objects/produce/`: Copyright (c) 2026, Yannick Schröder, licensed under the BSD 3-Clause
+License, see [LICENSE.txt](LICENSE.txt) (SPDX: `BSD-3-Clause`). Each model folder carries its
+own `LICENSE.txt` and names him in its `NOTICE.md` and `README.md`.
 
 ## Licence pending: contribution by Yannick Schroeder
 

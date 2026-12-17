@@ -2,7 +2,7 @@
   "author": "Vanessa Hassouna",
   "authorEmail": "33067562+sunava@users.noreply.github.com",
   "developedFor": "AICOR Solutions",
-  "copyright": "Copyright (c) 2026, Vanessa Hassouna",
+  "copyright": "Copyright (c) 2026, Vanessa Hassouna; Copyright (c) 2026, Yannick Schröder (each for the parts listed in NOTICE.md)",
   "license": "BSD-3-Clause",
   "licenseNotice": "Licensed under the BSD 3-Clause License. The AICOR name and logo artwork, fonts, the PR2 model and the CRAM/CRAMERA software are not covered and keep their own terms.",
   "priorLicenses": [
@@ -11,5 +11,16 @@
   ],
   "licenseFile": "LICENSE.txt",
   "noticeFile": "NOTICE.md",
-  "licensePending": "objects/articulated #001-#150, PROMPT.md, collection.json and the catalogue READMEs as contributed by Yannick Schroeder (commit c9cb1b3); see NOTICE.md"
+  "licensePending": "objects/articulated #001-#150, PROMPT.md, collection.json and the catalogue READMEs as contributed by Yannick Schroeder (commit c9cb1b3); see NOTICE.md",
+  "contributions": [
+    {
+      "author": "Yannick Schröder",
+      "copyright": "Copyright (c) 2026, Yannick Schröder",
+      "license": "BSD-3-Clause",
+      "licensedOn": "2026-12-01",
+      "covers": [
+        "objects/produce/: the produce models (each model folder has its own LICENSE.txt)"
+      ]
+    }
+  ]
 }
