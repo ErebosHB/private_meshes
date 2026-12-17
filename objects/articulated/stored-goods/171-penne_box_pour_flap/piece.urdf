@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<robot name="penne_box_pour_flap_piece">
+  <link name="penne_box_pour_flap_piece">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.0011"/><inertia ixx="1.25136e-07" ixy="0" ixz="0" iyy="1.25136e-07" iyz="0" izz="1.2672e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/penne_box_pour_flap_piece.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.0048" length="0.036"/></geometry></collision>
+  </link>
+</robot>

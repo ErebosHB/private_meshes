@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<robot name="penne_box_pour_flap">
+  <link name="penne_box_pour_flap_body">
+    <inertial><origin xyz="-0.00182788 0.00181055 0.116572" rpy="0 0 0"/><mass value="0.0534799"/><inertia ixx="0.000409867" ixy="-1.7699e-07" ixz="1.25252e-05" iyy="0.000556307" iyz="-2.4566e-07" izz="0.000238902"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/penne_box_pour_flap_body.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0015" rpy="0 0 0"/><geometry><box size="0.165 0.07 0.003"/></geometry></collision>
+    <collision><origin xyz="0 -0.0335 0.1222" rpy="0 0 0"/><geometry><box size="0.165 0.003 0.2444"/></geometry></collision>
+    <collision><origin xyz="0 0.0335 0.1222" rpy="0 0 0"/><geometry><box size="0.165 0.003 0.2444"/></geometry></collision>
+    <collision><origin xyz="-0.081 0 0.1222" rpy="0 0 0"/><geometry><box size="0.003 0.0688 0.2444"/></geometry></collision>
+    <collision><origin xyz="0.081 0 0.1222" rpy="0 0 0"/><geometry><box size="0.003 0.0688 0.2444"/></geometry></collision>
+    <collision><origin xyz="-0.035 0 0.2435" rpy="0 0 0"/><geometry><box size="0.095 0.07 0.003"/></geometry></collision>
+  </link>
+  <link name="penne_box_pour_flap_pour_flap">
+    <inertial><origin xyz="-0.035 0 -0.0003" rpy="0 0 0"/><mass value="0.002058"/><inertia ixx="8.40412e-07" ixy="0" ixz="0" iyy="8.40412e-07" iyz="0" izz="1.6807e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/penne_box_pour_flap_pour_flap.glb"/></geometry></visual>
+    <collision><origin xyz="-0.035 0 -0.0015" rpy="0 0 0"/><geometry><box size="0.07 0.07 0.003"/></geometry></collision>
+  </link>
+  <joint name="penne_box_pour_flap_pour_flap_joint" type="revolute">
+    <parent link="penne_box_pour_flap_body"/><child link="penne_box_pour_flap_pour_flap"/>
+    <origin xyz="0.0825 0 0.245" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.92" effort="5.0" velocity="1.0"/>
+  </joint>
+  <link name="penne_box_pour_flap_contents_volume"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="penne_box_pour_flap_contents_volume_fixed" type="fixed">
+    <parent link="penne_box_pour_flap_body"/><child link="penne_box_pour_flap_contents_volume"/>
+    <origin xyz="0 0 0.1225" rpy="0 0 0"/>
+  </joint>
+  <link name="penne_box_pour_flap_body_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="penne_box_pour_flap_body_grip_fixed" type="fixed">
+    <parent link="penne_box_pour_flap_body"/><child link="penne_box_pour_flap_body_grip"/>
+    <origin xyz="0 0 0.13475" rpy="0 0 0"/>
+  </joint>
+  <link name="penne_box_pour_flap_pour_flap_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="penne_box_pour_flap_pour_flap_grip_fixed" type="fixed">
+    <parent link="penne_box_pour_flap_pour_flap"/><child link="penne_box_pour_flap_pour_flap_grip"/>
+    <origin xyz="-0.066 0 -0.002" rpy="0 0 0"/>
+  </joint>
+  <link name="penne_box_pour_flap_pour_edge"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="penne_box_pour_flap_pour_edge_fixed" type="fixed">
+    <parent link="penne_box_pour_flap_body"/><child link="penne_box_pour_flap_pour_edge"/>
+    <origin xyz="0.0825 0 0.245" rpy="0 0 0"/>
+  </joint>
+</robot>

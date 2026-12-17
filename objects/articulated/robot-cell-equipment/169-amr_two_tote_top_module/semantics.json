@@ -1,0 +1,39 @@
+{
+ "generator": "scripts/annotate_semantics.py",
+ "urdf": "model.urdf",
+ "object": {
+  "id": "169",
+  "name": "AMR Top Module, Two Totes",
+  "type": "amr top module",
+  "category": "robot-cell-equipment",
+  "category_title": "Robot Cell Equipment",
+  "group": "Other"
+ },
+ "annotation_classes": {
+  "Door": "semantic_digital_twin.semantic_annotations.semantic_annotations.Door",
+  "Handle": "semantic_digital_twin.semantic_annotations.semantic_annotations.Handle",
+  "NaturalLanguageWithTypeDescription": "semantic_digital_twin.semantic_annotations.natural_language.NaturalLanguageWithTypeDescription"
+ },
+ "annotations": [
+  {
+   "link": "amr_two_tote_top_module_body",
+   "annotation": "NaturalLanguageWithTypeDescription",
+   "description": "AMR Top Module, Two Totes",
+   "type_description": "amr top module",
+   "attached_to": null,
+   "part_of": null
+  },
+  {
+   "link": "amr_two_tote_top_module_cover",
+   "annotation": "Door",
+   "attached_to": "amr_two_tote_top_module_body",
+   "part_of": null
+  },
+  {
+   "link": "amr_two_tote_top_module_cover_grip",
+   "annotation": "Handle",
+   "attached_to": "amr_two_tote_top_module_cover",
+   "part_of": "amr_two_tote_top_module_cover"
+  }
+ ]
+}

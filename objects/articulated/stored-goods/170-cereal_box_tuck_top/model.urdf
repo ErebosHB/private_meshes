@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<robot name="cereal_box_tuck_top">
+  <link name="cereal_box_tuck_top_body">
+    <inertial><origin xyz="0 -0.0018696 0.131121" rpy="0 0 0"/><mass value="0.0756465"/><inertia ixx="0.000654484" ixy="0" ixz="0" iyy="0.000936549" iyz="-7.57864e-07" izz="0.000424954"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/cereal_box_tuck_top_body.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0015" rpy="0 0 0"/><geometry><box size="0.195 0.07 0.003"/></geometry></collision>
+    <collision><origin xyz="0 -0.0335 0.1447" rpy="0 0 0"/><geometry><box size="0.195 0.003 0.2894"/></geometry></collision>
+    <collision><origin xyz="0 0.0335 0.1447" rpy="0 0 0"/><geometry><box size="0.195 0.003 0.2894"/></geometry></collision>
+    <collision><origin xyz="-0.096 0 0.1447" rpy="0 0 0"/><geometry><box size="0.003 0.0688 0.2894"/></geometry></collision>
+    <collision><origin xyz="0.096 0 0.1447" rpy="0 0 0"/><geometry><box size="0.003 0.0688 0.2894"/></geometry></collision>
+  </link>
+  <link name="cereal_box_tuck_top_lid">
+    <inertial><origin xyz="0 -0.0422257 -0.00291699" rpy="0 0 0"/><mass value="0.00746088"/><inertia ixx="3.87288e-06" ixy="0" ixz="0" iyy="2.3441e-05" iyz="-4.681e-07" izz="2.68351e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/cereal_box_tuck_top_lid.glb"/></geometry></visual>
+    <collision><origin xyz="0 -0.035 -0.0015" rpy="0 0 0"/><geometry><box size="0.195 0.07 0.003"/></geometry></collision>
+    <collision><origin xyz="0 -0.065 -0.0116" rpy="0 0 0"/><geometry><box size="0.187 0.003 0.022"/></geometry></collision>
+  </link>
+  <joint name="cereal_box_tuck_top_lid_joint" type="revolute">
+    <parent link="cereal_box_tuck_top_body"/><child link="cereal_box_tuck_top_lid"/>
+    <origin xyz="0 0.035 0.29" rpy="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="0" upper="2.6" effort="5.0" velocity="1.0"/>
+  </joint>
+  <link name="cereal_box_tuck_top_left_dust_flap">
+    <inertial><origin xyz="0.015 0 -0.0003" rpy="0 0 0"/><mass value="0.00084168"/><inertia ixx="3.13007e-07" ixy="0" ixz="0" iyy="6.31513e-08" iyz="0" izz="3.76108e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/cereal_box_tuck_top_left_dust_flap.glb"/></geometry></visual>
+    <collision><origin xyz="0.015 0 -0.0015" rpy="0 0 0"/><geometry><box size="0.03 0.0668 0.003"/></geometry></collision>
+  </link>
+  <joint name="cereal_box_tuck_top_left_dust_flap_joint" type="revolute">
+    <parent link="cereal_box_tuck_top_body"/><child link="cereal_box_tuck_top_left_dust_flap"/>
+    <origin xyz="-0.0969 0 0.2894" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0" upper="1.92" effort="5.0" velocity="1.0"/>
+  </joint>
+  <link name="cereal_box_tuck_top_right_dust_flap">
+    <inertial><origin xyz="-0.015 0 -0.0003" rpy="0 0 0"/><mass value="0.00084168"/><inertia ixx="3.13007e-07" ixy="0" ixz="0" iyy="6.31513e-08" iyz="0" izz="3.76108e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="assets/cereal_box_tuck_top_right_dust_flap.glb"/></geometry></visual>
+    <collision><origin xyz="-0.015 0 -0.0015" rpy="0 0 0"/><geometry><box size="0.03 0.0668 0.003"/></geometry></collision>
+  </link>
+  <joint name="cereal_box_tuck_top_right_dust_flap_joint" type="revolute">
+    <parent link="cereal_box_tuck_top_body"/><child link="cereal_box_tuck_top_right_dust_flap"/>
+    <origin xyz="0.0969 0 0.2894" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.92" effort="5.0" velocity="1.0"/>
+  </joint>
+  <link name="cereal_box_tuck_top_contents_volume"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="cereal_box_tuck_top_contents_volume_fixed" type="fixed">
+    <parent link="cereal_box_tuck_top_body"/><child link="cereal_box_tuck_top_contents_volume"/>
+    <origin xyz="0 0 0.145" rpy="0 0 0"/>
+  </joint>
+  <link name="cereal_box_tuck_top_body_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="cereal_box_tuck_top_body_grip_fixed" type="fixed">
+    <parent link="cereal_box_tuck_top_body"/><child link="cereal_box_tuck_top_body_grip"/>
+    <origin xyz="0 0 0.1595" rpy="0 0 0"/>
+  </joint>
+  <link name="cereal_box_tuck_top_lid_grip"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="cereal_box_tuck_top_lid_grip_fixed" type="fixed">
+    <parent link="cereal_box_tuck_top_lid"/><child link="cereal_box_tuck_top_lid_grip"/>
+    <origin xyz="0 -0.066 -0.002" rpy="0 0 0"/>
+  </joint>
+  <link name="cereal_box_tuck_top_pour_edge"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-06"/><inertia ixx="1e-12" ixy="0" ixz="0" iyy="1e-12" iyz="0" izz="1e-12"/></inertial></link>
+  <joint name="cereal_box_tuck_top_pour_edge_fixed" type="fixed">
+    <parent link="cereal_box_tuck_top_body"/><child link="cereal_box_tuck_top_pour_edge"/>
+    <origin xyz="0 -0.035 0.29" rpy="0 0 0"/>
+  </joint>
+</robot>
