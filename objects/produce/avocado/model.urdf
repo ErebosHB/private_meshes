@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<robot name="avocado">
+  <!-- The solid avocado of the CRAM avocado demos; see README.md. -->
+  <link name="avocado" />
+  <link name="avocado_skin">
+    <inertial>
+      <origin xyz="-1.86e-05 -9.25e-05 0.0456603" rpy="0 0 0" />
+      <mass value="0.034632" />
+      <inertia ixx="4.72042e-05" ixy="1.7789e-08" ixz="2.36838e-08" iyy="4.71306e-05" iyz="-1.73593e-08" izz="2.57453e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="assets/avocado_skin.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="assets/avocado_skin.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="avocado_skin_joint" type="fixed">
+    <parent link="avocado" />
+    <child link="avocado_skin" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="avocado_flesh">
+    <inertial>
+      <origin xyz="-0.0004788 -0.0004214 0.0441029" rpy="0 0 0" />
+      <mass value="0.190633" />
+      <inertia ixx="0.000169155" ixy="3.15744e-07" ixz="4.73034e-07" iyy="0.000168794" iyz="1.6824e-07" izz="8.78254e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="assets/avocado_flesh.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="assets/avocado_flesh.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="avocado_flesh_joint" type="fixed">
+    <parent link="avocado" />
+    <child link="avocado_flesh" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="avocado_pit">
+    <inertial>
+      <origin xyz="0.0029117 0.0019159 0.0480818" rpy="0 0 0" />
+      <mass value="0.032291" />
+      <inertia ixx="4.86506e-06" ixy="-2.64836e-08" ixz="2.77676e-08" iyy="4.69847e-06" iyz="4.07369e-08" izz="4.29174e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="assets/avocado_pit.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="assets/avocado_pit.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="avocado_pit_joint" type="fixed">
+    <parent link="avocado" />
+    <child link="avocado_pit" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+</robot>
